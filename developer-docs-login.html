@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer Docs Login | RacebookHQ</title>
+  <link rel="stylesheet" href="css/bootstrap.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #000000, #1a1a1a);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .login-container {
+      background: rgba(30, 30, 30, 0.95);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+      padding: 2.5rem 2rem 2rem 2rem;
+      max-width: 400px;
+      width: 100%;
+      margin: 3rem auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .login-container h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #fff;
+      text-align: center;
+    }
+    .login-container p {
+      color: #b3b3b3;
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+    }
+    .login-container h3 {
+      color: #FFFFFF;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .login-form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .login-form input[type="text"],
+    .login-form input[type="password"] {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid #000000;
+      border-radius: 6px;
+      color: #fff;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      outline: none;
+      transition: border 0.2s;
+    }
+    .login-form input[type="text"]:focus,
+    .login-form input[type="password"]:focus {
+      border: 1.5px solid #6fb98f;
+      background: rgba(255,255,255,0.13);
+    }
+    .login-form button {
+      background: linear-gradient(90deg, #232526 0%, #414345 100%);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+    .login-form button:hover {
+      background: linear-gradient(90deg, #414345 0%, #232526 100%);
+    }
+    /* Subtle inline button for 'Here' */
+    #openJiraWidget {
+      display: inline;
+      background: none;
+      border: none;
+      color: #000000;
+      font-weight: 600;
+      font-size: 1em;
+      padding: 0;
+      margin: 0 0.15em;
+      cursor: pointer;
+      text-decoration: underline;
+      transition: color 0.2s;
+    }
+    #openJiraWidget:hover {
+      color: #6fb98f;
+      text-decoration: underline;
+    }
+    @media (max-width: 500px) {
+      .login-container {
+        padding: 1.5rem 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="navbar-brand" href="index.html" style="position: absolute; top: 2rem; left: 2rem; display: flex; align-items: center; z-index: 10; text-decoration: none;">
+    <img src="images/RBHQ Logo 512px.png" alt="RacebookHQ Logo" height="40" class="mr-2">
+    <span style="color: #fff; font-weight: 700; font-size: 1.75rem; letter-spacing: 0.5px;">RacebookHQ</span>
+  </a>
+  <div class="login-container">
+    <h1>RBHQ Developer Docs Login</h1>
+    <p>Access the RacebookHQ Developer Documentation by logging in below. For access, please use credentials provided to you. If you do not have these contact us <button id="openJiraWidget">Here</button></p>
+    <h3>Sign in to your account</h3>
+    <form class="login-form" method="POST" action="/developer-docs-login">
+      <input type="text" name="username" placeholder="Username" required autocomplete="username">
+      <input type="password" name="password" placeholder="Password" required autocomplete="current-password">
+      <button type="submit">Login</button>
+    </form>
+  </div>
+  <!-- Atlassian JIRA Service Desk Widget -->
+  <script data-jsd-embedded data-key="a73b5ab3-139f-423c-b98d-db8fb681cd89" data-base-url="https://jsd-widget.atlassian.com" src="https://jsd-widget.atlassian.com/assets/embed.js"></script>
+  <script>
+    // Function to open the widget, enter a search phrase, and trigger the search button
+    function openJiraWidgetWithSearch() {
+        let iframe = document.querySelector('#jsd-widget');
+        if (iframe) {
+            let iframeContent = iframe.contentDocument || iframe.contentWindow.document;
+            if (iframeContent) {
+                let button = iframeContent.querySelector('#help-button');
+                if (button) {
+                    button.click();
+                    setTimeout(() => {
+                        let searchInput = iframeContent.querySelector('[placeholder="How can we help?"]');
+                        if (searchInput) {
+                            searchInput.value = "Request Developer Docs Credentials";
+                            searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+                            setTimeout(() => {
+                                let searchButton = iframeContent.querySelector('button.css-nhjtr1[type="submit"]');
+                                if (searchButton) {
+                                    searchButton.click();
+                                }
+                            }, 300);
+                        }
+                    }, 500);
+                }
+            }
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const openJiraWidget = document.getElementById('openJiraWidget');
+        if (openJiraWidget) {
+            openJiraWidget.addEventListener('click', function(e) {
+                e.preventDefault();
+                openJiraWidgetWithSearch();
+            });
+        }
+    });
+  </script>
+</body>
+</html>

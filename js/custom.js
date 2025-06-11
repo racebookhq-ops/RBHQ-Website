@@ -1,11 +1,11 @@
 // to get current year
-function getYear() {
-    var currentDate = new Date();
-    var currentYear = currentDate.getFullYear();
-    document.querySelector("#displayYear").innerHTML = currentYear;
-}
+// function getYear() {
+//     var currentDate = new Date();
+//     var currentYear = currentDate.getFullYear();
+//     document.querySelector("#displayYear").innerHTML = currentYear;
+// }
 
-getYear();
+// getYear();
 
 //service section owl carousel
 $(".service_owl-carousel").owlCarousel({
@@ -80,4 +80,47 @@ function myMap() {
 // nice select
 $(document).ready(function () {
     $('select').niceSelect();
+});
+
+let slideIndex = 0;
+const testimonialInterval = 8000; // Change testimonial every 5 seconds
+
+function showTestimonials() {
+  const testimonials = document.getElementsByClassName("testimonial");
+  const dots = document.getElementsByClassName("dot");
+  
+  // Remove active class from all testimonials and dots
+  for (let i = 0; i < testimonials.length; i++) {
+    testimonials[i].classList.remove("active");
+    dots[i].classList.remove("active");
+  }
+  
+  // Increment slide index
+  slideIndex++;
+  if (slideIndex > testimonials.length) {
+    slideIndex = 1;
+  }
+  
+  // Show current testimonial and activate corresponding dot
+  testimonials[slideIndex - 1].classList.add("active");
+  dots[slideIndex - 1].classList.add("active");
+}
+
+// Initialize testimonials rotation
+document.addEventListener("DOMContentLoaded", function() {
+  // Show first testimonial immediately
+  document.getElementsByClassName("testimonial")[0].classList.add("active");
+  document.getElementsByClassName("dot")[0].classList.add("active");
+  
+  // Start rotation
+  setInterval(showTestimonials, testimonialInterval);
+  
+  // Add click handlers for dots
+  const dots = document.getElementsByClassName("dot");
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].addEventListener("click", function() {
+      slideIndex = i;
+      showTestimonials();
+    });
+  }
 });
