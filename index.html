@@ -265,10 +265,29 @@
           <script src="js/global-advantage-map.js"></script>
           <script>
             document.addEventListener('DOMContentLoaded', function() {
-              const map = new GlobalAdvantageMap('chartdiv', {
+              let zoom = 2.5, minZoom = 1.0, maxZoom = 3.0;
+              if (window.innerWidth >= 992) { // Desktop/laptop
+                zoom = 1.95;
+                minZoom = 1.95;
+                maxZoom = 1.95;
+              } else if (window.innerWidth < 600) { // Mobile
+                zoom = 0.9;
+                minZoom = 0.9;
+                maxZoom = 0.9;
+              }
+              window.globalAdvantageMap = new GlobalAdvantageMap('chartdiv', {
                 center: [22, 10],
-                zoom: 2.5
+                zoom: zoom,
+                minZoom: minZoom,
+                maxZoom: maxZoom
               });
+            });
+            window.addEventListener('resize', function() {
+              if (window.globalAdvantageMap && typeof window.globalAdvantageMap.resizeAndCenter === 'function') {
+                setTimeout(function() {
+                  window.globalAdvantageMap.resizeAndCenter();
+                }, 300);
+              }
             });
           </script>
         </div>

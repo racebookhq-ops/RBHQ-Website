@@ -510,8 +510,24 @@ video {
 }
 
 @media (max-width: 992px) {
+  .about_section {
+    height: auto;
+    min-height: 120vh; /* Increase as needed to fit both columns stacked */
+    padding: 3rem 0;
+    display: block;
+  }
+  .about_section .row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
   #chartdiv {
-    height: 450px;
+    height: 350px; /* Increase map height for mobile if needed */
+    min-height: 250px;
+    margin-bottom: 2rem;
+  }
+  .key_benefits {
+    margin-bottom: 2rem;
   }
 }
 
@@ -2072,5 +2088,20 @@ html {
   .contact-split-left, .contact-split-right {
     padding: 32px 16px;
     min-width: unset;
+  }
+}
+
+@media (max-width: 600px) {
+  .country-marker-icon {
+    width: 14px !important;
+    height: 14px !important;
+  }
+  .country-marker-icon img {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  .stats-tooltip {
+    font-size: 10px !important;
+    padding: 4px 6px !important;
   }
 }

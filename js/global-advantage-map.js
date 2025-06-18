@@ -49,9 +49,9 @@ class GlobalAdvantageMap {
         // Initialize the map
         this.map = L.map(this.containerId, {
             center: this.options.center,
-            zoom: 1.95,
-            minZoom: 1.95,
-            maxZoom: 1.95,
+            zoom: this.options.zoom || 2.5,
+            minZoom: this.options.minZoom !== undefined ? this.options.minZoom : 1.0,
+            maxZoom: this.options.maxZoom !== undefined ? this.options.maxZoom : 3.0,
             dragging: false,
             zoomControl: false,
             attributionControl: false,
@@ -107,6 +107,17 @@ class GlobalAdvantageMap {
                 className: 'stats-tooltip'
             });
         });
+    }
+
+    resizeAndCenter() {
+        if (this.map) {
+            this.map.invalidateSize();
+            let zoom = this.options.zoom || 2.5;
+            if (window.innerWidth < 600) {
+                zoom = 1.2; // More zoomed out for mobile
+            }
+            this.map.setView(this.options.center, zoom, { animate: false });
+        }
     }
 }
 
