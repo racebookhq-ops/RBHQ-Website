@@ -271,16 +271,16 @@
                 minZoom = 1.95;
                 maxZoom = 1.95;
               } else if (window.innerWidth < 600) { // Mobile
-                zoom = 0.9;
-                minZoom = 0.9;
-                maxZoom = 0.9;
+                zoom = 0.7;
+                minZoom = 0.7;
+                maxZoom = 0.7;
               } else { // Laptop/small desktop
                 zoom = 1.2;
                 minZoom = 1.2;
                 maxZoom = 1.2;
               }
               window.globalAdvantageMap = new GlobalAdvantageMap('chartdiv', {
-                center: [22, 10],
+                center: [10, 20],
                 zoom: zoom,
                 minZoom: minZoom,
                 maxZoom: maxZoom
