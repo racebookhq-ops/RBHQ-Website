@@ -266,7 +266,7 @@
           <script>
             document.addEventListener('DOMContentLoaded', function() {
               let zoom = 2.5, minZoom = 1.0, maxZoom = 3.0;
-              if (window.innerWidth >= 992) { // Desktop/laptop
+              if (window.innerWidth >= 1200) { // Large desktop
                 zoom = 1.95;
                 minZoom = 1.95;
                 maxZoom = 1.95;
@@ -274,6 +274,10 @@
                 zoom = 0.9;
                 minZoom = 0.9;
                 maxZoom = 0.9;
+              } else { // Laptop/small desktop
+                zoom = 1.2;
+                minZoom = 1.2;
+                maxZoom = 1.2;
               }
               window.globalAdvantageMap = new GlobalAdvantageMap('chartdiv', {
                 center: [22, 10],

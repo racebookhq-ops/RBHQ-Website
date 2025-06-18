@@ -483,7 +483,7 @@ video {
 }
 
 .about_section {
-  height: 90vh;
+  height: 100%;
   background-color: #ffffff;
   -webkit-background-clip: text;
   background-clip: text;
@@ -2091,7 +2091,7 @@ html {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 600px), (max-height: 600px) {
   .country-marker-icon {
     width: 14px !important;
     height: 14px !important;
