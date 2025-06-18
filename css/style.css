@@ -422,6 +422,8 @@ video {
     grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
   }
+
+  
 }
 
 @media (max-width: 768px) {
@@ -1528,7 +1530,7 @@ html {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding-top: 4rem;
+  padding-top: 1rem;
   margin-top: 2rem;
 }
 
