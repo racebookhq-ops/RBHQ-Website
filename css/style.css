@@ -493,13 +493,109 @@ video {
 
 #chartdiv {
   width: 100%;
-  height: 400px;
+  height: 500px;
   margin: 2rem 0;
   border-radius: 10px;
   overflow: hidden;
   background: rgba(255, 255, 255, 0.05);
   position: relative;
   z-index: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  #chartdiv {
+    height: 500px;
+  }
+}
+
+@media (max-width: 992px) {
+  #chartdiv {
+    height: 450px;
+  }
+}
+
+@media (max-width: 768px) {
+  #chartdiv {
+    height: 400px;
+    margin: 1rem 0;
+  }
+}
+
+@media (max-width: 576px) {
+  #chartdiv {
+    height: 350px;
+    margin: 0.5rem 0;
+  }
+}
+
+/* Ensure Leaflet map container is visible */
+.leaflet-container {
+  width: 100% !important;
+  height: 90% !important;
+  background: transparent;
+}
+
+/* Style for country markers */
+.country-marker-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.country-marker-icon:hover {
+  transform: scale(1.25);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
+
+.country-marker-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Style for tooltips */
+.stats-tooltip {
+    background-color: #464081 !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3) !important;
+    border-radius: 5px !important;
+    padding: 8px 12px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    white-space: nowrap !important;
+    z-index: 1000 !important;
+    opacity: 1 !important;
+}
+
+.stats-tooltip .leaflet-tooltip-content {
+    line-height: 1.6 !important;
+    margin: 0 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+.leaflet-tooltip-top.stats-tooltip::before {
+    border-top-color: #464081 !important;
+}
+
+/* Ensure tooltips are above other elements */
+.leaflet-tooltip {
+    z-index: 1000 !important;
+    pointer-events: none !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+.leaflet-tooltip-pane {
+    z-index: 1000 !important;
 }
 
 .key_benefits {
@@ -1864,12 +1960,12 @@ html {
 /* Modern Contact Split Styles */
 .contact-split-modern {
   display: flex;
-  min-height: 70vh;
+  min-height: 60vh;
   background: #181c23;
   color: #fff;
   border-radius: 12px;
   overflow: hidden;
-  margin: 20vh auto;
+  margin: 10vh auto;
   max-width: 1100px;
   box-shadow: 0 8px 32px rgba(0,0,0,0.15);
 }
@@ -1898,8 +1994,8 @@ html {
   color: #bfc9d1;
   margin: 0;
 }
-.contact-link.green {
-  color: #00e676;
+.contact-link {
+  color: #bfc9d1;
   text-decoration: none;
   font-weight: 500;
   transition: color 0.2s;
@@ -1953,8 +2049,8 @@ html {
   min-height: 100px;
   resize: vertical;
 }
-.btn-green {
-  background: #00e676;
+.btn-submit {
+  background: #050505;
   color: #fff;
   border: none;
   padding: 14px 0;
@@ -1965,7 +2061,7 @@ html {
   transition: background 0.2s;
   margin-top: 8px;
 }
-.btn-green:hover {
+.btn-submit:hover {
   background: #00b05b;
 }
 @media (max-width: 900px) {

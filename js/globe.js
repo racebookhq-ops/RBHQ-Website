@@ -11,7 +11,7 @@ am5.ready(function () {
     }
     
     // Create root element
-    root = am5.Root.new("chartdiv");
+    // root = am5.Root.new("chartdiv");
     root._logo.dispose();
 
     // Set themes

@@ -89,7 +89,7 @@
     </div>
     <div class="contact-split-right">
       <h2>Send Us A Message</h2>
-      <form class="contact-form-modern">
+      <form class="contact-form-modern" id="contactForm">
         <div class="form-row">
           <input type="text" name="first_name" placeholder="First name" required>
           <input type="text" name="last_name" placeholder="Last name" required>
@@ -146,7 +146,51 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js" integrity="sha256-Zr3vByTlMGQhvMfgkQ5BtWRSKBGa2QlspKYJnkjZTmo=" crossorigin="anonymous"></script>
   <!-- custom js -->
   <script src="js/custom.js"></script>
+  <!-- Add EmailJS SDK before closing body tag -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Sending...';
+      submitBtn.disabled = true;
 
+      const formData = {
+        first_name: this.querySelector('[name="first_name"]').value,
+        last_name: this.querySelector('[name="last_name"]').value,
+        email: this.querySelector('[name="email"]').value,
+        phone: this.querySelector('[name="phone"]').value,
+        message: this.querySelector('[name="message"]').value
+      };
+
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(formData)
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          alert('Message sent successfully!');
+          this.reset();
+        } else {
+          throw new Error(data.error || 'Failed to send message');
+        }
+      } catch (error) {
+        alert('Failed to send message. Please try again.');
+        console.error('Error:', error);
+      } finally {
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
 </body>
 
 </html>
