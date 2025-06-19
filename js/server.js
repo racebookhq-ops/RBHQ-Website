@@ -30,13 +30,13 @@ app.post('/api/contact', async (req, res) => {
     },
     Message: {
       Subject: {
-        Data: `New Contact Form Submission from ${first_name} ${last_name}`,
+        Data: `New Contact From RBHQ Website`,
         Charset: 'UTF-8'
       },
       Body: {
         Html: {
           Data: `
-            <h3>New Contact Form Submission</h3>
+            <h3>New Contact From RBHQ Website</h3>
             <p><strong>Name:</strong> ${first_name} ${last_name}</p>
             <p><strong>Email:</strong> ${email}</p>
             <p><strong>Phone:</strong> ${phone}</p>
@@ -67,7 +67,7 @@ app.post('/api/contact', async (req, res) => {
   }
 });
 
-const PORT = process.env.PORT || 3000;
+const PORT = 3000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 }); 
