@@ -11,12 +11,13 @@ app.use(express.json());
 app.use(express.static('.')); // Serve your static files from current directory
 
 // Initialize SES client
+// No credentials block: AWS SDK will pick up the instance profile.
 const sesClient = new SESClient({
-  region: process.env.AWS_REGION,
-  credentials: {
-    accessKeyId: process.env.AWS_ACCESS_KEY_ID,
-    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY
-  }
+  region: process.env.AWS_REGION
+});
+
+app.get('/healthcheck', (req, res) => {
+  res.status(200).json({ status: 'OK' });
 });
 
 // Contact form endpoint
@@ -67,7 +68,7 @@ app.post('/api/contact', async (req, res) => {
   }
 });
 
-const PORT = 3000;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+const port = process.env.PORT || 3000;
+app.listen(port, () => {
+  console.log(`Server running on port ${port}`);
 }); 
