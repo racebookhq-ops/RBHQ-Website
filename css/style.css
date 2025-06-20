@@ -89,14 +89,15 @@ a:focus {
 .logo-carousel-track {
   display: flex;
   align-items: center;
-  gap: 5vw;
+  gap: 8vw;
   width: max-content;
   position: absolute;
-  left: 0;
-  right: 0;
+  left: 20px;
   bottom: 2rem;
   z-index: 2001;
   animation: logo-scroll 30s linear infinite;
+  /* Calculate exact width: 6 logos + 5 gaps = 11 total items, so we need 200% + gap adjustment */
+  min-width: calc(200% + 8vw);
 }
 
 @keyframes logo-scroll {
@@ -104,7 +105,7 @@ a:focus {
     transform: translateX(0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translateX(-50% );
   }
 }
 
@@ -141,6 +142,7 @@ a:focus {
   .logo-carousel-track {
     gap: 1.25rem;
     animation-duration: 20s;
+    min-width: calc(200% + 1.25rem);
   }
 }
 
@@ -2114,5 +2116,13 @@ html {
     max-width: 80vh !important;
     margin-left: auto;
     margin-right: auto;
+  }
+}
+
+@media (max-width: 576px) {
+  .logo-carousel-track {
+    gap: 1rem;
+    animation-duration: 15s;
+    min-width: calc(200% + 1rem);
   }
 }
