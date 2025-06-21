@@ -2,10 +2,13 @@
   "name": "racebookhq-website",
   "version": "1.0.0",
   "description": "RacebookHQ Website with Contact Form",
-  "main": "server.js",
+  "main": "js/server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "nodemon server.js"
+    "start": "node js/server.js",
+    "dev": "nodemon server.js",
+    "zip": "7z a -tzip deploy.zip js/server.js package.json package-lock.json node_modules\\*",
+     "prepare-deploy": "npm ci --only=production && npm prune --production && npm run zip"
+     
   },
   "dependencies": {
     "@aws-sdk/client-ses": "^3.830.0",
