@@ -12,7 +12,7 @@ class GlobalAdvantageMap {
         this.countries = [
             { name: "Canada", lat: 56.13, lng: -106.34, flag: 'ca.svg', stats: "Races: 9,000+<br>Venues: 15+" },
             { name: "USA", lat: 37.09, lng: -95.71, flag: 'us.svg', stats: "Races: 60,000+<br>Venues: 100+" },
-            { name: "Brazil", lat: -14.23, lng: -51.92, flag: 'br.svg', stats: "Races: 1,000+<br>Venues: 15+" },
+            { name: "Brazil", lat: -14.23, lng: -51.92, flag: 'br.svg', stats: "Races: 1,000+<br>Venues: 2+" },
             { name: "Argentina", lat: -38.41, lng: -63.61, flag: 'ar.svg', stats: "Races: 2000+<br>Venues: 2+" },
             { name: "Chile", lat: -35.67, lng: -71.54, flag: 'cl.svg', stats: "Races: 5,000+<br>Venues: 4+" },
             { name: "UK", lat: 55.37, lng: -3.43, flag: 'gb.svg', stats: "Races: 60,000+<br>Venues: 80+" },
