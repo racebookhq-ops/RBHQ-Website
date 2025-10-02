@@ -34,9 +34,6 @@
   <!-- Custom styles -->
   <link href="css/style.css" rel="stylesheet" />
   <link href="css/responsive.css" rel="stylesheet" />
-  
-  <!-- Google reCAPTCHA v3 -->
-  <script src="https://www.google.com/recaptcha/enterprise.js?render=6Lf0r9srAAAAAHJytvwsSBTFgk0l_fe9daM3PQfe"></script>
 </head>
 
 <body>
@@ -504,21 +501,6 @@
       return errors;
     }
 
-    // Get reCAPTCHA token
-    async function getRecaptchaToken() {
-      return new Promise((resolve) => {
-        if (typeof grecaptcha !== 'undefined' && grecaptcha.ready) {
-          grecaptcha.enterprise.ready(async () => {
-            grecaptcha.enterprise.execute('6Lf0r9srAAAAAHJytvwsSBTFgk0l_fe9daM3PQfe', { action: 'contact_form' })
-              .then(token => resolve(token))
-              .catch(() => resolve(null));
-          });
-        } else {
-          // If reCAPTCHA fails to load, continue without it
-          resolve(null);
-        }
-      });
-    }
 
     document.getElementById('contactForm').addEventListener('submit', async function(e) {
       e.preventDefault();
@@ -545,8 +527,6 @@
           throw new Error(validationErrors.join('. '));
         }
 
-        // Get reCAPTCHA token
-        const recaptchaToken = await getRecaptchaToken();
 
         // Prepare submission data
         const submissionData = {
@@ -555,7 +535,6 @@
           email: formData.email,
           phone: formData.phone,
           message: formData.message,
-          recaptcha_token: recaptchaToken
         };
 
         // Submit form
