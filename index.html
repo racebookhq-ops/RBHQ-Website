@@ -36,7 +36,7 @@
   <link href="css/responsive.css" rel="stylesheet" />
   
   <!-- Google reCAPTCHA v3 -->
-  <script src="https://www.google.com/recaptcha/api.js?render=YOUR_RECAPTCHA_SITE_KEY"></script>
+  <script src="https://www.google.com/recaptcha/enterprise.js?render=6LdEL9srAAAAAOHCTAUcFyyeU01FVrLDSYoHHCl-"></script>
 </head>
 
 <body>
@@ -509,7 +509,7 @@
       return new Promise((resolve) => {
         if (typeof grecaptcha !== 'undefined' && grecaptcha.ready) {
           grecaptcha.ready(() => {
-            grecaptcha.execute('YOUR_RECAPTCHA_SITE_KEY', { action: 'contact_form' })
+            grecaptcha.execute('6LdEL9srAAAAAOHCTAUcFyyeU01FVrLDSYoHHCl-', { action: 'contact_form' })
               .then(token => resolve(token))
               .catch(() => resolve(null));
           });
