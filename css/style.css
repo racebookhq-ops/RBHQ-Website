@@ -2069,6 +2069,56 @@ html {
   min-height: 100px;
   resize: vertical;
 }
+
+/* Anti-Spam Styles */
+.contact-form-modern input.error,
+.contact-form-modern textarea.error {
+  border-color: #ff4444;
+  box-shadow: 0 0 0 2px rgba(255, 68, 68, 0.2);
+}
+
+.field-error {
+  color: #ff4444;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+.recaptcha-container {
+  margin: 1rem 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* Honeypot field - completely hidden */
+.contact-form-modern input[name="website"] {
+  position: absolute !important;
+  left: -9999px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+/* Loading state for submit button */
+.btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Enhanced form validation feedback */
+.contact-form-modern input:valid:not(:placeholder-shown),
+.contact-form-modern textarea:valid:not(:placeholder-shown) {
+  border-color: #00e676;
+}
+
+.contact-form-modern input:invalid:not(:placeholder-shown),
+.contact-form-modern textarea:invalid:not(:placeholder-shown) {
+  border-color: #ff4444;
+}
 .btn-submit {
   background: #050505;
   color: #fff;

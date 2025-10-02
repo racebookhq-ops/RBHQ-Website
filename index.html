@@ -34,6 +34,9 @@
   <!-- Custom styles -->
   <link href="css/style.css" rel="stylesheet" />
   <link href="css/responsive.css" rel="stylesheet" />
+  
+  <!-- Google reCAPTCHA v3 -->
+  <script src="https://www.google.com/recaptcha/api.js?render=YOUR_RECAPTCHA_SITE_KEY"></script>
 </head>
 
 <body>
@@ -346,14 +349,23 @@
         <div class="contact-split-right">
           <h2>Send Us A Message</h2>
           <form class="contact-form-modern" id="contactForm">
-            <div class="form-row">
-              <input type="text" name="first_name" placeholder="First name" required>
-              <input type="text" name="last_name" placeholder="Last name" required>
+            <!-- Honeypot field - hidden from users but visible to bots -->
+            <div style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;" aria-hidden="true">
+              <input type="text" name="website" id="website" tabindex="-1" autocomplete="off">
             </div>
-            <input type="email" name="email" placeholder="Eg. example@email.com" required>
-            <input type="text" name="phone" placeholder="Eg. +1 800 000000">
-            <textarea name="message" placeholder="Write us a message" required></textarea>
-            <button type="submit" class="btn-submit">SEND MESSAGE</button>
+            
+            <div class="form-row">
+              <input type="text" name="first_name" placeholder="First name" required minlength="2" maxlength="50">
+              <input type="text" name="last_name" placeholder="Last name" required minlength="2" maxlength="50">
+            </div>
+            <input type="email" name="email" placeholder="Eg. example@email.com" required maxlength="100">
+            <input type="tel" name="phone" placeholder="Eg. +61 800 000000" maxlength="20" pattern="^[\+]?[0-9\s\-\(\)]{10,}$">
+            <textarea name="message" placeholder="Write us a message" required minlength="10" maxlength="1000"></textarea>
+            
+            <!-- reCAPTCHA container -->
+            <div id="recaptcha-container" class="recaptcha-container"></div>
+            
+            <button type="submit" class="btn-submit" id="submitBtn">SEND MESSAGE</button>
           </form>
         </div>
       </div>
@@ -448,8 +460,66 @@
   <script src="js/custom.js"></script>
   <script src="js/globe.js"></script>
   
-  <!-- Contact Form Script -->
+  <!-- Enhanced Contact Form Script with Anti-Spam -->
   <script>
+    // Enhanced form validation
+    function validateForm(formData) {
+      const errors = [];
+
+      // Check honeypot
+      if (formData.website && formData.website.trim() !== '') {
+        errors.push('Bot detected');
+      }
+
+      // Validate names
+      if (formData.first_name.length < 2 || formData.first_name.length > 50) {
+        errors.push('First name must be between 2-50 characters');
+      }
+      
+      if (formData.last_name.length < 2 || formData.last_name.length > 50) {
+        errors.push('Last name must be between 2-50 characters');
+      }
+
+      // Validate email
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(formData.email)) {
+        errors.push('Please enter a valid email address');
+      }
+
+      // Validate phone (if provided)
+      if (formData.phone && !/^[\+]?[0-9\s\-\(\)]{10,}$/.test(formData.phone)) {
+        errors.push('Please enter a valid phone number');
+      }
+
+      // Validate message
+      if (formData.message.length < 10) {
+        errors.push('Message must be at least 10 characters long');
+      }
+      
+      if (formData.message.length > 1000) {
+        errors.push('Message must be less than 1000 characters');
+      }
+
+
+      return errors;
+    }
+
+    // Get reCAPTCHA token
+    async function getRecaptchaToken() {
+      return new Promise((resolve) => {
+        if (typeof grecaptcha !== 'undefined' && grecaptcha.ready) {
+          grecaptcha.ready(() => {
+            grecaptcha.execute('YOUR_RECAPTCHA_SITE_KEY', { action: 'contact_form' })
+              .then(token => resolve(token))
+              .catch(() => resolve(null));
+          });
+        } else {
+          // If reCAPTCHA fails to load, continue without it
+          resolve(null);
+        }
+      });
+    }
+
     document.getElementById('contactForm').addEventListener('submit', async function(e) {
       e.preventDefault();
       
@@ -458,38 +528,117 @@
       submitBtn.textContent = 'Sending...';
       submitBtn.disabled = true;
 
-      const formData = {
-        first_name: this.querySelector('[name="first_name"]').value,
-        last_name: this.querySelector('[name="last_name"]').value,
-        email: this.querySelector('[name="email"]').value,
-        phone: this.querySelector('[name="phone"]').value,
-        message: this.querySelector('[name="message"]').value
-      };
-
       try {
+        // Get form data
+        const formData = {
+          first_name: this.querySelector('[name="first_name"]').value.trim(),
+          last_name: this.querySelector('[name="last_name"]').value.trim(),
+          email: this.querySelector('[name="email"]').value.trim(),
+          phone: this.querySelector('[name="phone"]').value.trim(),
+          message: this.querySelector('[name="message"]').value.trim(),
+          website: this.querySelector('[name="website"]').value // honeypot
+        };
+
+        // Validate form
+        const validationErrors = validateForm(formData);
+        if (validationErrors.length > 0) {
+          throw new Error(validationErrors.join('. '));
+        }
+
+        // Get reCAPTCHA token
+        const recaptchaToken = await getRecaptchaToken();
+
+        // Prepare submission data
+        const submissionData = {
+          first_name: formData.first_name,
+          last_name: formData.last_name,
+          email: formData.email,
+          phone: formData.phone,
+          message: formData.message,
+          recaptcha_token: recaptchaToken
+        };
+
+        // Submit form
         const response = await fetch('https://contactapi.racebookhq.com/api/contact', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify(formData)
+          body: JSON.stringify(submissionData)
         });
 
         const data = await response.json();
 
         if (response.ok) {
-          alert('Message sent successfully!');
+          alert('Message sent successfully! We\'ll get back to you soon.');
           this.reset();
         } else {
           throw new Error(data.error || 'Failed to send message');
         }
       } catch (error) {
-        alert('Failed to send message. Please try again.');
-        console.error('Error:', error);
+        alert('Error: ' + error.message);
+        console.error('Contact form error:', error);
       } finally {
         submitBtn.textContent = originalText;
         submitBtn.disabled = false;
       }
+    });
+
+    // Add real-time validation feedback
+    document.addEventListener('DOMContentLoaded', function() {
+      const inputs = document.querySelectorAll('#contactForm input, #contactForm textarea');
+      
+      inputs.forEach(input => {
+        input.addEventListener('blur', function() {
+          const value = this.value.trim();
+          let isValid = true;
+          let errorMessage = '';
+
+          switch(this.name) {
+            case 'first_name':
+            case 'last_name':
+              if (value.length < 2 || value.length > 50) {
+                isValid = false;
+                errorMessage = 'Name must be 2-50 characters';
+              }
+              break;
+            case 'email':
+              if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+                isValid = false;
+                errorMessage = 'Please enter a valid email';
+              }
+              break;
+            case 'phone':
+              if (value && !/^[\+]?[0-9\s\-\(\)]{10,}$/.test(value)) {
+                isValid = false;
+                errorMessage = 'Please enter a valid phone number';
+              }
+              break;
+            case 'message':
+              if (value.length < 10) {
+                isValid = false;
+                errorMessage = 'Message must be at least 10 characters';
+              }
+              break;
+          }
+
+          // Remove existing error styling
+          this.classList.remove('error');
+          const existingError = this.parentNode.querySelector('.field-error');
+          if (existingError) {
+            existingError.remove();
+          }
+
+          // Add error styling and message
+          if (!isValid && value) {
+            this.classList.add('error');
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'field-error';
+            errorDiv.textContent = errorMessage;
+            this.parentNode.appendChild(errorDiv);
+          }
+        });
+      });
     });
   </script>
 
@@ -576,6 +725,21 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+    // Select all nav links inside the collapse
+    const navLinks = document.querySelectorAll('.navbar-collapse .nav-link');
+    const navbarCollapse = document.querySelector('.navbar-collapse');
+
+    navLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (navbarCollapse.classList.contains('show')) {
+          // Use Bootstrap's collapse jQuery plugin to hide it
+          $('.navbar-collapse').collapse('hide');
+        }
+      });
+    });
+  });
 </script>
 </body>
 </html>
