@@ -20,50 +20,6 @@ app.get('/healthcheck', (req, res) => {
   res.status(200).json({ status: 'OK' });
 });
 
-function validateRecaptcha(token, secretKey, clientIP) {
-  return new Promise((resolve) => {
-    if (!token) {
-      resolve(false);
-      return;
-    }
-    
-    const https = require('https');
-    const postData = JSON.stringify({
-      secret: secretKey,
-      response: token,
-      remoteip: clientIP
-    });
-
-    const options = {
-      hostname: 'www.google.com',
-      port: 443,
-      path: '/recaptcha/api/siteverify',
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Content-Length': Buffer.byteLength(postData)
-      }
-    };
-
-    const req = https.request(options, (res) => {
-      let data = '';
-      res.on('data', (chunk) => data += chunk);
-      res.on('end', () => {
-        try {
-          const result = JSON.parse(data);
-          resolve(result.success && result.score > 0.5);
-        } catch (e) {
-          resolve(false);
-        }
-      });
-    });
-
-    req.on('error', () => resolve(false));
-    req.write(postData);
-    req.end();
-  });
-}
-
 
 function validateFormData(data) {
   const errors = [];
@@ -109,7 +65,6 @@ app.post('/api/contact', async (req, res) => {
       phone,
       message,
       website, // honeypot
-      recaptcha_token
     } = req.body;
 
     // Log submission attempt for monitoring
@@ -123,17 +78,6 @@ app.post('/api/contact', async (req, res) => {
         error: 'Invalid form data', 
         details: validationErrors 
       });
-    }
-
-    // Verify reCAPTCHA if token provided
-    if (process.env.RECAPTCHA_SECRET_KEY && recaptcha_token) {
-      const recaptchaValid = await validateRecaptcha(recaptcha_token, process.env.RECAPTCHA_SECRET_KEY, req.ip);
-      if (!recaptchaValid) {
-        console.log('reCAPTCHA verification failed');
-        return res.status(400).json({ 
-          error: 'reCAPTCHA verification failed' 
-        });
-      }
     }
 
     // Sanitize inputs
