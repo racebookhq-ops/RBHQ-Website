@@ -348,7 +348,7 @@
         </div>
         <div class="contact-split-right">
           <h2>Send Us A Message</h2>
-          <form class="contact-form-modern" id="contactForm">
+          <form class="contact-form-modern" id="contactForm" data-netlify-recaptcha="true">
             <!-- Honeypot field - hidden from users but visible to bots -->
             <div style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;" aria-hidden="true">
               <input type="text" name="website" id="website" tabindex="-1" autocomplete="off">
@@ -363,7 +363,7 @@
             <textarea name="message" placeholder="Write us a message" required minlength="10" maxlength="1000"></textarea>
             
             <!-- reCAPTCHA container -->
-            <div id="recaptcha-container" class="recaptcha-container"></div>
+            <div data-netlify-recaptcha="true"></div>
             
             <button type="submit" class="btn-submit" id="submitBtn">SEND MESSAGE</button>
           </form>
