@@ -34,6 +34,9 @@
   <!-- Custom styles -->
   <link href="css/style.css" rel="stylesheet" />
   <link href="css/responsive.css" rel="stylesheet" />
+  
+  <!-- Google reCAPTCHA v3 -->
+  <script src="https://www.google.com/recaptcha/enterprise.js?render=6LdEL9srAAAAAOHCTAUcFyyeU01FVrLDSYoHHCl-"></script>
 </head>
 
 <body>
@@ -450,6 +453,64 @@
   
   <!-- Contact Form Script -->
   <script>
+    // Enhanced form validation
+    function validateForm(formData) {
+      const errors = [];
+
+      // Check honeypot
+      if (formData.website && formData.website.trim() !== '') {
+        errors.push('Bot detected');
+      }
+
+      // Validate names
+      if (formData.first_name.length < 2 || formData.first_name.length > 50) {
+        errors.push('First name must be between 2-50 characters');
+      }
+      
+      if (formData.last_name.length < 2 || formData.last_name.length > 50) {
+        errors.push('Last name must be between 2-50 characters');
+      }
+
+      // Validate email
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(formData.email)) {
+        errors.push('Please enter a valid email address');
+      }
+
+      // Validate phone (if provided)
+      if (formData.phone && !/^[\+]?[0-9\s\-\(\)]{10,}$/.test(formData.phone)) {
+        errors.push('Please enter a valid phone number');
+      }
+
+      // Validate message
+      if (formData.message.length < 10) {
+        errors.push('Message must be at least 10 characters long');
+      }
+      
+      if (formData.message.length > 1000) {
+        errors.push('Message must be less than 1000 characters');
+      }
+
+
+      return errors;
+    }
+
+    // Get reCAPTCHA token
+    async function getRecaptchaToken() {
+      return new Promise((resolve) => {
+        if (typeof grecaptcha !== 'undefined' && grecaptcha.ready) {
+          grecaptcha.ready(() => {
+            grecaptcha.execute('6LdEL9srAAAAAOHCTAUcFyyeU01FVrLDSYoHHCl-', { action: 'contact_form' })
+              .then(token => resolve(token))
+              .catch(() => resolve(null));
+          });
+        } else {
+          // If reCAPTCHA fails to load, continue without it
+          resolve(null);
+        }
+      });
+    }
+
     document.getElementById('contactForm').addEventListener('submit', async function(e) {
       e.preventDefault();
       
