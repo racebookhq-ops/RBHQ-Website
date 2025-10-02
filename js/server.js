@@ -20,45 +20,171 @@ app.get('/healthcheck', (req, res) => {
   res.status(200).json({ status: 'OK' });
 });
 
-// Contact form endpoint
-app.post('/api/contact', async (req, res) => {
-  const { first_name, last_name, email, phone, message } = req.body;
+function validateRecaptcha(token, secretKey, clientIP) {
+  return new Promise((resolve) => {
+    if (!token) {
+      resolve(false);
+      return;
+    }
+    
+    const https = require('https');
+    const postData = JSON.stringify({
+      secret: secretKey,
+      response: token,
+      remoteip: clientIP
+    });
 
-  const params = {
-    Source: process.env.SENDER_EMAIL, // Must be verified in SES
-    Destination: {
-      ToAddresses: [process.env.RECIPIENT_EMAIL] // Where you want to receive the emails
-    },
-    Message: {
-      Subject: {
-        Data: `New Contact From RBHQ Website`,
-        Charset: 'UTF-8'
-      },
-      Body: {
-        Html: {
-          Data: `
-            <h3>New Contact From RBHQ Website</h3>
-            <p><strong>Name:</strong> ${first_name} ${last_name}</p>
-            <p><strong>Email:</strong> ${email}</p>
-            <p><strong>Phone:</strong> ${phone}</p>
-            <p><strong>Message:</strong> ${message}</p>
-          `,
-          Charset: 'UTF-8'
-        },
-        Text: {
-          Data: `
-            Name: ${first_name} ${last_name}
-            Email: ${email}
-            Phone: ${phone}
-            Message: ${message}
-          `,
-          Charset: 'UTF-8'
+    const options = {
+      hostname: 'www.google.com',
+      port: 443,
+      path: '/recaptcha/api/siteverify',
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(postData)
+      }
+    };
+
+    const req = https.request(options, (res) => {
+      let data = '';
+      res.on('data', (chunk) => data += chunk);
+      res.on('end', () => {
+        try {
+          const result = JSON.parse(data);
+          resolve(result.success && result.score > 0.5);
+        } catch (e) {
+          resolve(false);
         }
+      });
+    });
+
+    req.on('error', () => resolve(false));
+    req.write(postData);
+    req.end();
+  });
+}
+
+
+function validateFormData(data) {
+  const errors = [];
+
+  // Check honeypot
+  if (data.website && data.website.trim() !== '') {
+    errors.push('Bot detected via honeypot');
+  }
+
+  // Validate required fields
+  if (!data.first_name || data.first_name.trim().length < 2 || data.first_name.length > 50) {
+    errors.push('Invalid first name');
+  }
+  
+  if (!data.last_name || data.last_name.trim().length < 2 || data.last_name.length > 50) {
+    errors.push('Invalid last name');
+  }
+
+  if (!data.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+    errors.push('Invalid email address');
+  }
+
+  if (!data.message || data.message.trim().length < 10 || data.message.length > 1000) {
+    errors.push('Invalid message length');
+  }
+
+  // Validate phone if provided
+  if (data.phone && !/^[\+]?[0-9\s\-\(\)]{10,}$/.test(data.phone)) {
+    errors.push('Invalid phone number format');
+  }
+
+
+  return errors;
+}
+
+// Contact form endpoint with enhanced anti-spam
+app.post('/api/contact', async (req, res) => {
+  try {
+    const {
+      first_name,
+      last_name,
+      email,
+      phone,
+      message,
+      website, // honeypot
+      recaptcha_token
+    } = req.body;
+
+    // Log submission attempt for monitoring
+    console.log(`Contact form submission attempt from IP: ${req.ip}, User-Agent: ${req.headers['user-agent'] || 'Not provided'}`);
+
+    // Server-side validation
+    const validationErrors = validateFormData(req.body);
+    if (validationErrors.length > 0) {
+      console.log('Validation errors:', validationErrors);
+      return res.status(400).json({ 
+        error: 'Invalid form data', 
+        details: validationErrors 
+      });
+    }
+
+    // Verify reCAPTCHA if token provided
+    if (process.env.RECAPTCHA_SECRET_KEY && recaptcha_token) {
+      const recaptchaValid = await validateRecaptcha(recaptcha_token, process.env.RECAPTCHA_SECRET_KEY, req.ip);
+      if (!recaptchaValid) {
+        console.log('reCAPTCHA verification failed');
+        return res.status(400).json({ 
+          error: 'reCAPTCHA verification failed' 
+        });
       }
     }
-  };
 
-  try {
+    // Sanitize inputs
+    const sanitizedData = {
+      first_name: first_name.trim(),
+      last_name: last_name.trim(),
+      email: email.trim().toLowerCase(),
+      phone: phone ? phone.trim() : '',
+      message: message.trim()
+    };
+
+    // Prepare email content
+    const emailContent = `
+      <h3>New Contact From RBHQ Website</h3>
+      <p><strong>Name:</strong> ${sanitizedData.first_name} ${sanitizedData.last_name}</p>
+      <p><strong>Email:</strong> ${sanitizedData.email}</p>
+      <p><strong>Phone:</strong> ${sanitizedData.phone || 'Not provided'}</p>
+      <p><strong>Message:</strong></p>
+      <p>${sanitizedData.message.replace(/\n/g, '<br>')}</p>
+    `;
+
+    const params = {
+      Source: process.env.SENDER_EMAIL,
+      Destination: {
+        ToAddresses: [process.env.RECIPIENT_EMAIL]
+      },
+      Message: {
+        Subject: {
+          Data: `New Contact From RBHQ Website - ${sanitizedData.first_name} ${sanitizedData.last_name}`,
+          Charset: 'UTF-8'
+        },
+        Body: {
+          Html: {
+            Data: emailContent,
+            Charset: 'UTF-8'
+          },
+          Text: {
+            Data: `
+              New Contact From RBHQ Website
+              
+              Name: ${sanitizedData.first_name} ${sanitizedData.last_name}
+              Email: ${sanitizedData.email}
+              Phone: ${sanitizedData.phone || 'Not provided'}
+              Message: ${sanitizedData.message}
+            `,
+            Charset: 'UTF-8'
+          }
+        }
+      }
+    };
+
     const command = new SendEmailCommand(params);
     await sesClient.send(command);
     res.status(200).json({ message: 'Email sent successfully' });
