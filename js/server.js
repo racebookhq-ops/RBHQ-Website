@@ -9,6 +9,13 @@ const app = express();
 // Middleware
 app.use(cors());
 app.use(express.json());
+// Route for Project Archer
+app.get('/archer', (req, res) => {
+  const archerPath = path.join(__dirname, '../project-archer/project-archer.html');
+  res.sendFile(archerPath);
+});
+
+// ← Static middleware AFTER routes
 app.use(express.static('.')); // Serve your static files from current directory
 
 // Initialize SES client
@@ -137,12 +144,6 @@ app.post('/api/contact', async (req, res) => {
     console.error('Error sending email:', error);
     res.status(500).json({ error: 'Failed to send email' });
   }
-});
-
-// Route for Project Archer
-app.get('/archer', (req, res) => {
-  const archerPath = path.join(__dirname, '../project-archer/project-archer.html');
-  res.sendFile(archerPath);
 });
 
 const port = process.env.PORT || 3000;
