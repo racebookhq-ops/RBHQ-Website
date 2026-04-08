@@ -9,13 +9,6 @@ const app = express();
 // Middleware
 app.use(cors());
 app.use(express.json());
-// Route for Project Archer
-app.get('/archer', (req, res) => {
-  const archerPath = path.join(__dirname, '../project-archer/project-archer.html');
-  res.sendFile(archerPath);
-});
-
-// ← Static middleware AFTER routes
 app.use(express.static('.')); // Serve your static files from current directory
 
 // Initialize SES client
