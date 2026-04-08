@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Archer — RacebookHQ Company Briefing</title>
+  <style>
+    :root {
+      --bg:         #0c0f14;
+      --surface:    #141821;
+      --surface2:   #1c2230;
+      --border:     #252d3d;
+      --orange:     #4169e1;
+      --orange-dim: #2d4fad;
+      --gold:       #e8c44a;
+      --blue:       #4a9eff;
+      --green:      #3ecf8e;
+      --red:        #ff5c5c;
+      --purple:     #b87aff;
+      --text:       #e4e8f0;
+      --muted:      #7a8499;
+      --muted2:     #4a5568;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    /* ─── SLIDESHOW WRAPPER ─── */
+    .slideshow {
+      width: 100vw; height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ─── SLIDES ─── */
+    .slide {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      opacity: 0;
+      transform: translateX(60px);
+      transition: opacity .5s cubic-bezier(.4,0,.2,1), transform .5s cubic-bezier(.4,0,.2,1);
+      pointer-events: none;
+      overflow-y: auto;
+    }
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: all;
+    }
+    .slide.exit-left {
+      opacity: 0;
+      transform: translateX(-60px);
+    }
+
+    /* ─── PROGRESS BAR ─── */
+    .progress-bar {
+      position: fixed; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--border); z-index: 200;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--orange), var(--gold));
+      transition: width .4s ease;
+    }
+
+    /* ─── NAV BAR ─── */
+    .navbar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 40px;
+      background: rgba(12,15,20,.92);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      z-index: 200;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; }
+    .nav-logo {
+      width: 30px; height: 30px;
+      background: linear-gradient(135deg, var(--orange), var(--gold));
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 900; color: #000;
+      flex-shrink: 0;
+    }
+    .nav-title { font-size: 13px; font-weight: 700; color: var(--text); }
+    .nav-sub   { font-size: 11px; color: var(--muted); }
+
+    .nav-dots { display: flex; gap: 10px; align-items: center; }
+    .nav-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--muted2); cursor: pointer;
+      transition: all .25s; border: none;
+    }
+    .nav-dot.active { background: var(--orange); width: 24px; border-radius: 4px; }
+    .nav-dot:hover:not(.active) { background: var(--muted); }
+
+    .nav-controls { display: flex; gap: 10px; align-items: center; }
+    .nav-btn {
+      width: 38px; height: 38px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); font-size: 16px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .2s;
+    }
+    .nav-btn:hover { border-color: var(--orange-dim); color: var(--orange); }
+    .nav-btn:disabled { opacity: .3; cursor: not-allowed; }
+    .slide-counter { font-size: 12px; color: var(--muted); margin: 0 4px; min-width: 40px; text-align: center; }
+
+    /* ─── SLIDE INNER LAYOUT ─── */
+    .slide-inner {
+      flex: 1;
+      padding: 56px 80px 100px;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* ─── EYEBROW ─── */
+    .eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--orange); margin-bottom: 14px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .eyebrow::before { content: ''; display: block; width: 28px; height: 2px; background: var(--orange); border-radius: 2px; }
+
+    /* ─── SLIDE TITLE ─── */
+    .slide-title {
+      font-size: 54px; font-weight: 900; line-height: 1.0;
+      margin-bottom: 10px; letter-spacing: -1px;
+    }
+    .slide-title span { color: var(--orange); }
+    .slide-title .gold { color: var(--gold); }
+    .slide-subtitle {
+      font-size: 17px; color: var(--muted); line-height: 1.7;
+      max-width: 680px; margin-bottom: 48px;
+    }
+
+    /* ─── SLIDE 1: HERO ─── */
+    #slide-1 {
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 50%, rgba(65,105,225,.05) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(232,196,74,.04) 0%, transparent 70%),
+        var(--bg);
+    }
+    .hero-layout {
+      display: grid; grid-template-columns: 1fr 420px;
+      gap: 60px; align-items: center;
+    }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 16px; margin-top: 40px;
+    }
+    .h-stat {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px;
+    }
+    .h-stat-num { font-size: 32px; font-weight: 900; color: var(--gold); line-height: 1; margin-bottom: 4px; }
+    .h-stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .7px; }
+
+    .hero-right {
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .hero-badge {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px 24px;
+    }
+    .hero-badge-icon { font-size: 28px; margin-bottom: 10px; }
+    .hero-badge-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .hero-badge-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+    .named-after {
+      background: linear-gradient(135deg, rgba(232,196,74,.08), rgba(65,105,225,.04));
+      border: 1px solid rgba(232,196,74,.2);
+      border-radius: 14px; padding: 22px 24px;
+    }
+    .named-after-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); margin-bottom: 8px; }
+    .named-after-text { font-size: 13px; color: var(--muted); line-height: 1.6; font-style: italic; }
+    .named-after-text strong { color: var(--gold); font-style: normal; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 14px; border-radius: 20px;
+      background: rgba(62,207,142,.08); border: 1px solid rgba(62,207,142,.2);
+      font-size: 11px; font-weight: 700; color: var(--green);
+      letter-spacing: .5px; text-transform: uppercase; margin-bottom: 20px;
+    }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    /* ─── SLIDE 2: GOALS ─── */
+    #slide-2 {
+      background:
+        radial-gradient(ellipse 50% 50% at 15% 20%, rgba(74,158,255,.04) 0%, transparent 60%),
+        var(--bg);
+    }
+    .goals-grid {
+      display: grid; grid-template-columns: repeat(2,1fr);
+      gap: 20px;
+    }
+    .goal-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 32px;
+      position: relative; overflow: hidden;
+      transition: border-color .2s, transform .2s;
+    }
+    .goal-card:hover { transform: translateY(-2px); }
+    .goal-card-accent {
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    }
+    .goal-icon { font-size: 36px; margin-bottom: 16px; }
+    .goal-title { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+    .goal-desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 16px; }
+    .goal-bullets { list-style: none; padding: 0; }
+    .goal-bullets li {
+      font-size: 12px; color: var(--muted);
+      padding: 5px 0; border-top: 1px solid var(--border);
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .goal-bullets li::before { content: '→'; color: var(--orange); flex-shrink: 0; }
+    .gc-orange { border-color: rgba(65,105,225,.3); }
+    .gc-orange .goal-card-accent { background: linear-gradient(90deg, var(--orange), transparent); }
+    .gc-blue   { border-color: rgba(74,158,255,.25); }
+    .gc-blue   .goal-card-accent { background: linear-gradient(90deg, var(--blue), transparent); }
+    .gc-green  { border-color: rgba(62,207,142,.25); }
+    .gc-green  .goal-card-accent { background: linear-gradient(90deg, var(--green), transparent); }
+    .gc-purple { border-color: rgba(184,122,255,.25); }
+    .gc-purple .goal-card-accent { background: linear-gradient(90deg, var(--purple), transparent); }
+
+    /* ─── SLIDE 3: TEAMS ─── */
+    #slide-3 {
+      background:
+        radial-gradient(ellipse 40% 50% at 90% 10%, rgba(184,122,255,.04) 0%, transparent 60%),
+        var(--bg);
+    }
+    .teams-layout { display: flex; flex-direction: column; gap: 24px; }
+    .team-row {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px 28px;
+      display: grid; grid-template-columns: 200px 1fr;
+      gap: 28px; align-items: start;
+    }
+    .team-label { }
+    .team-label-icon { font-size: 26px; margin-bottom: 8px; }
+    .team-label-name { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+    .team-label-sub { font-size: 11px; color: var(--muted); line-height: 1.4; }
+    .team-divider { width: 1px; background: var(--border); align-self: stretch; display: none; }
+
+    .skills-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .skill-chip {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 16px;
+      flex: 0 0 auto; max-width: 260px;
+      transition: border-color .2s;
+    }
+    .skill-chip:hover { border-color: var(--muted2); }
+    .skill-chip-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+    .skill-chip-text { }
+    .skill-chip-name { font-size: 12px; font-weight: 700; margin-bottom: 2px; }
+    .skill-chip-desc { font-size: 11px; color: var(--muted); line-height: 1.4; }
+    .skill-chip-auto {
+      font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px;
+      display: inline-block; padding: 2px 6px; border-radius: 3px; margin-top: 5px;
+    }
+    .auto-live { background: rgba(62,207,142,.12); color: var(--green); }
+    .auto-sched { background: rgba(232,196,74,.12); color: var(--gold); }
+
+    .tr-orange { border-color: rgba(65,105,225,.2); }
+    .tr-blue   { border-color: rgba(74,158,255,.2); }
+    .tr-green  { border-color: rgba(62,207,142,.2); }
+    .tr-purple { border-color: rgba(184,122,255,.2); }
+
+    /* ─── TEAM USER AVATAR ─── */
+    .team-user {
+      display: flex; align-items: center; gap: 10px;
+      margin-top: 14px; padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .user-avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800; color: #fff;
+      flex-shrink: 0;
+    }
+    .user-name { font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.2; }
+    .user-role {
+      font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px;
+      color: #fff; background: #e74c3c; border-radius: 3px;
+      padding: 1px 5px; display: inline-block; margin-top: 2px;
+    }
+
+    .skill-chip-tbc {
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,.02); border: 1px dashed var(--muted2);
+      border-radius: 10px; padding: 14px 20px;
+      flex: 0 0 auto; width: 180px; height: 80px;
+    }
+    .skill-chip-tbc-text { font-size: 11px; color: var(--muted2); text-align: center; line-height: 1.5; }
+    .auto-tbc { background: rgba(122,132,153,.1); color: var(--muted); }
+
+    /* ─── SLIDE 4: FUTURE ─── */
+    #slide-4 {
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 80%, rgba(65,105,225,.04) 0%, transparent 70%),
+        var(--bg);
+    }
+    .future-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .future-left { display: flex; flex-direction: column; gap: 16px; }
+    .change-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px 24px;
+      display: flex; align-items: flex-start; gap: 16px;
+      transition: border-color .2s;
+    }
+    .change-card:hover { border-color: var(--muted2); }
+    .change-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .ci-orange { background: rgba(65,105,225,.12); }
+    .ci-green  { background: rgba(62,207,142,.10); }
+    .ci-blue   { background: rgba(74,158,255,.10); }
+    .ci-gold   { background: rgba(232,196,74,.10); }
+    .change-body { }
+    .change-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .change-desc  { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+    .future-right { display: flex; flex-direction: column; gap: 16px; }
+
+    .phases-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px; flex: 1;
+    }
+    .phases-title { font-size: 13px; font-weight: 700; margin-bottom: 18px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
+    .phase-item { display: flex; gap: 14px; margin-bottom: 18px; }
+    .phase-dot-col { display: flex; flex-direction: column; align-items: center; }
+    .phase-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      flex-shrink: 0; margin-top: 3px;
+    }
+    .pd-now { background: var(--orange); box-shadow: 0 0 8px rgba(65,105,225,.5); }
+    .pd-soon { background: var(--gold); }
+    .pd-future { background: var(--muted2); }
+    .phase-line { flex: 1; width: 1px; background: var(--border); margin: 4px auto 0; }
+    .phase-body { }
+    .phase-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .7px; margin-bottom: 2px; }
+    .pl-now    { color: var(--orange); }
+    .pl-soon   { color: var(--gold); }
+    .pl-future { color: var(--muted); }
+    .phase-name { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+    .phase-desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+    .closing-card {
+      background: linear-gradient(135deg, rgba(65,105,225,.1), rgba(232,196,74,.06));
+      border: 1px solid rgba(65,105,225,.3);
+      border-radius: 14px; padding: 24px;
+    }
+    .closing-title { font-size: 15px; font-weight: 800; color: var(--orange); margin-bottom: 8px; }
+    .closing-text { font-size: 12px; color: var(--muted); line-height: 1.7; }
+    .closing-sig { font-size: 12px; color: var(--muted2); margin-top: 12px; font-style: italic; }
+
+    /* ─── DECORATIVE SVG ─── */
+    .bg-svg {
+      position: fixed; bottom: 60px; right: -20px;
+      pointer-events: none; opacity: .07; z-index: 0;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+<!-- Bottom nav -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="nav-logo">R</div>
+    <div>
+      <div class="nav-title">Project Archer</div>
+      <div class="nav-sub">RacebookHQ AI Initiative · 2026</div>
+    </div>
+  </div>
+  <div class="nav-dots" id="dots"></div>
+  <div class="nav-controls">
+    <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>←</button>
+    <span class="slide-counter" id="counter">1 / 4</span>
+    <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">→</button>
+  </div>
+</nav>
+
+<!-- Decorative -->
+<svg class="bg-svg" width="500" height="500" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+  <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-size="420" fill="white">🏹</text>
+</svg>
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- SLIDE 1 — WHAT IS PROJECT ARCHER?                 -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="slide active" id="slide-1">
+  <div class="slide-inner">
+    <div class="eyebrow">RacebookHQ · Company Briefing · March 2026</div>
+
+    <div class="hero-layout">
+      <div>
+        <div class="status-pill"><span class="pulse"></span> Active — Phase 1 Underway</div>
+        <h1 class="slide-title">Meet<br><span>Project Archer</span></h1>
+        <p class="slide-subtitle">
+          Our company-wide AI initiative — using Claude Cowork to automate daily operations, democratise knowledge across departments, and ultimately create real value within the product itself. This is phase one of a longer ambition.
+        </p>
+
+        <div class="hero-stats">
+          <div class="h-stat">
+            <div class="h-stat-num">7+</div>
+            <div class="h-stat-label">Automations Live</div>
+          </div>
+          <div class="h-stat">
+            <div class="h-stat-num">4</div>
+            <div class="h-stat-label">Departments</div>
+          </div>
+          <div class="h-stat">
+            <div class="h-stat-num">5</div>
+            <div class="h-stat-label">Active Licenses</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="named-after">
+          <div class="named-after-label">Why "Archer"?</div>
+          <div class="named-after-text">Named for <strong>Australia's first Melbourne Cup champion</strong> — a horse that walked 800km to the starting line, then won. Precision. Endurance. Direction.</div>
+        </div>
+
+        <div class="hero-badge">
+          <div class="hero-badge-icon">🤖</div>
+          <div class="hero-badge-title" style="color: var(--blue);">Powered by an array of AI tools, be it Claude Cowork, ChatGPT, Google AI Studio or Stitch — our team leverages the right skill when needed.</div>
+          <div class="hero-badge-desc">Archer will help your develops forecasts, builds websites, provides strategic answers, designing emails and banners, optimising SEO and paid marketing as well as filling in your forms, updating results, logging into our systems, and handling the boring stuff — while you stay in control.</div>
+        </div>
+
+        <div class="hero-badge" style="border-color: rgba(232,196,74,.2); background: linear-gradient(135deg, rgba(232,196,74,.06), rgba(65,105,225,.03));">
+          <div class="hero-badge-icon">🔑</div>
+          <div class="hero-badge-title" style="color: var(--gold);">We launch with 5 Claude CoWork Licenses - Heads of Department</div>
+          <div class="hero-badge-desc">Currently, 5 licenses are held by the head of each department — to explore capability, build understanding, and create real value before broader rollout.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- SLIDE 2 — THE GOALS                               -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="slide" id="slide-2">
+  <div class="slide-inner">
+    <div class="eyebrow">What We're Trying to Achieve</div>
+    <h1 class="slide-title">Four <span>Goals</span></h1>
+    <p class="slide-subtitle">Project Archer isn't just about saving time — it's about fundamentally changing how we work as a team.</p>
+
+    <div class="goals-grid">
+
+      <div class="goal-card gc-orange">
+        <div class="goal-card-accent"></div>
+        <div class="goal-icon">⚡</div>
+        <div class="goal-title">Automate the Repetitive</div>
+        <div class="goal-desc">Every task that follows a predictable sequence — logging in, clicking buttons, filling forms, running reports — should be done by AI, not people.</div>
+        <ul class="goal-bullets">
+          <li>Manual GenWeb tasks replaced with one-word commands</li>
+          <li>Scheduled jobs run automatically without anyone triggering them</li>
+          <li>Error-prone human steps replaced with consistent automation</li>
+        </ul>
+      </div>
+
+      <div class="goal-card gc-blue">
+        <div class="goal-card-accent"></div>
+        <div class="goal-icon">🧠</div>
+        <div class="goal-title">Democratise Knowledge</div>
+        <div class="goal-desc">No more single points of failure. The know-how locked inside people's heads gets captured as skills anyone on the team can run.</div>
+        <ul class="goal-bullets">
+          <li>Runbooks and processes encoded as reusable AI skills</li>
+          <li>New starters can perform complex tasks from day one</li>
+          <li>Tribal knowledge becomes institutional memory</li>
+        </ul>
+      </div>
+
+      <div class="goal-card gc-green">
+        <div class="goal-card-accent"></div>
+        <div class="goal-icon">🔀</div>
+        <div class="goal-title">Build the Hybrid Role</div>
+        <div class="goal-desc">Merge four historically separate roles — Trading, Support, Data, and IT — into a single AI-capable hybrid role that can flex across all of them.</div>
+        <ul class="goal-bullets">
+          <li>Support staff can handle trading tasks using AI-guided skills</li>
+          <li>Trading team can resolve IT issues without waiting on a queue, and our customers can self service their own information requests.</li>
+          <li>One person, fully equipped — not four specialists siloed</li>
+        </ul>
+      </div>
+
+      <div class="goal-card gc-purple">
+        <div class="goal-card-accent"></div>
+        <div class="goal-icon">🚀</div>
+        <div class="goal-title">Create Value in the Product</div>
+        <div class="goal-desc">Beyond internal operations, the longer ambition is to use AI to enhance the product itself — improving how we serve customers and finding new ways to compete.</div>
+        <ul class="goal-bullets">
+          <li>AI-assisted pricing, market intelligence, and odds insights</li>
+          <li>Smarter customer interactions and personalised support</li>
+          <li>Data-driven decisions powered by automated analysis</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- SLIDE 3 — HOW TEAMS ARE USING IT                  -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="slide" id="slide-3">
+  <div class="slide-inner">
+    <div class="eyebrow">Real Skills, Running Today</div>
+    <h1 class="slide-title">Teams <span>Using It</span> Now</h1>
+    <p class="slide-subtitle">These aren't prototypes — they're live automations running across the business right now.</p>
+
+    <div class="teams-layout">
+
+      <!-- Trading -->
+      <div class="team-row tr-orange">
+        <div class="team-label">
+          <div class="team-label-icon">📊</div>
+          <div class="team-label-name" style="color:var(--orange);">Trading</div>
+          <div class="team-label-sub">ColossalBet / GenWeb market operations</div>
+          <div class="team-user">
+            <div class="user-avatar" style="background:#e74c3c;">C</div>
+            <div>
+              <div class="user-name">Chris</div>
+              <div class="user-role">ADMIN</div>
+            </div>
+          </div>
+        </div>
+        <div class="skills-row">
+          <div class="skill-chip">
+            <div class="skill-chip-icon">📉</div>
+            <div class="skill-chip-text">
+              <div class="skill-chip-name">Upcoming Odds Update</div>
+              <div class="skill-chip-desc">Auto-sets the best bookmaker odds for all matches in the next 12 hours with no odds set</div>
+              <span class="skill-chip-auto auto-live">● Live</span>
+            </div>
+          </div>
+          <div class="skill-chip">
+            <div class="skill-chip-icon">⛳</div>
+            <div class="skill-chip-text">
+              <div class="skill-chip-name">Golf Market Setup</div>
+              <div class="skill-chip-desc">Sets up Top 5 / Top 10 / Top 20 Finish markets for golf multi bets — runs weekly</div>
+              <span class="skill-chip-auto auto-live">● Live</span>
+            </div>
+          </div>
+          <div class="skill-chip">
+            <div class="skill-chip-icon">🏀</div>
+            <div class="skill-chip-text">
+              <div class="skill-chip-name">NBA Player Markets</div>
+              <div class="skill-chip-desc">Creates all 12 player prop market types for tomorrow's NBA games automatically</div>
+              <span class="skill-chip-auto auto-live">● Live</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IT & Support -->
+      <div class="team-row tr-blue">
+        <div class="team-label">
+          <div class="team-label-icon">🛠️</div>
+          <div class="team-label-name" style="color:var(--blue);">IT &amp; Support</div>
+          <div class="team-label-sub">System ops &amp; user support</div>
+          <div class="team-user">
+            <div class="user-avatar" style="background:#e74c3c;">T</div>
+            <div>
+              <div class="user-name">Tom</div>
+              <div class="user-role">ADMIN</div>
+            </div>
+          </div>
+        </div>
+        <div class="skills-row">
+          <div class="skill-chip">
+            <div class="skill-chip-icon">🔑</div>
+            <div class="skill-chip-text">
+              <div class="skill-chip-name">GenWeb Password Reset</div>
+              <div class="skill-chip-desc">Logs into the control panel and resets any user's password — triggered by a Slack message or direct request</div>
+              <span class="skill-chip-auto auto-live">● Live</span>
+            </div>
+          </div>
+          <div class="skill-chip">
+            <div class="skill-chip-icon">🔄</div>
+            <div class="skill-chip-text">
+              <div class="skill-chip-name">Racebook Feed Restart</div>
+              <div class="skill-chip-desc">Restarts any Racebook data feed (Betfair, Ladbrokes, Unibet, Digital API) via Nomad — no dev required</div>
+              <span class="skill-chip-auto auto-live">● Live</span>
+            </div>
+          </div>
+          <div class="skill-chip">
+            <div class="skill-chip-icon">📋</div>
+            <div class="skill-chip-text">
+              <div class="skill-chip-name">Jira Board Organiser</div>
+              <div class="skill-chip-desc">Audits the board, removes duplicates, restructures into Epics/Stories/Tasks, standardises ticket names</div>
+              <span class="skill-chip-auto auto-live">● Live</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customer Support -->
+      <div class="team-row tr-green">
+        <div class="team-label">
+          <div class="team-label-icon">💬</div>
+          <div class="team-label-name" style="color:var(--green);">Customer Support</div>
+          <div class="team-label-sub">Customer-facing operations</div>
+        </div>
+        <div class="skills-row">
+          <div class="skill-chip">
+            <div class="skill-chip-icon">🎁</div>
+            <div class="skill-chip-text">
+              <div class="skill-chip-name">Monthly Bonus Codes</div>
+              <div class="skill-chip-desc">Creates the full batch of next-month bonus codes in GenWeb — one command, end of month</div>
+              <span class="skill-chip-auto auto-live">● Live</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Finance -->
+      <div class="team-row" style="border-color: rgba(232,196,74,.2);">
+        <div class="team-label">
+          <div class="team-label-icon">💰</div>
+          <div class="team-label-name" style="color:var(--gold);">Finance</div>
+          <div class="team-label-sub">Budgeting, forecasting &amp; reporting</div>
+          <div class="team-user">
+            <div class="user-avatar" style="background:#e74c3c;">L</div>
+            <div>
+              <div class="user-name">Luke</div>
+              <div class="user-role">ADMIN</div>
+            </div>
+          </div>
+        </div>
+        <div class="skills-row">
+          <div class="skill-chip">
+            <div class="skill-chip-icon">🗂️</div>
+            <div class="skill-chip-text">
+              <div class="skill-chip-name">Project 1</div>
+              <div class="skill-chip-desc">Description</div>
+              <span class="skill-chip-auto auto-live">● Live</span>
+            </div>
+          </div>
+          <div class="skill-chip">
+            <div class="skill-chip-icon">🗂️</div>
+            <div class="skill-chip-text">
+              <div class="skill-chip-name">Project 2</div>
+              <div class="skill-chip-desc">Description</div>
+              <span class="skill-chip-auto auto-live">● Live</span>
+            </div>
+          </div>
+          <div class="skill-chip">
+            <div class="skill-chip-icon">✅</div>
+            <div class="skill-chip-text">
+              <div class="skill-chip-name">Project 3</div>
+              <div class="skill-chip-desc">Description</div>
+              <span class="skill-chip-auto auto-live">● Live</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin -->
+      <div class="team-row" style="border-color: rgba(255,92,92,.2);">
+        <div class="team-label">
+          <div class="team-label-icon">🛡️</div>
+          <div class="team-label-name" style="color:var(--red);">Admin</div>
+          <div class="team-label-sub">Operations, compliance &amp; team management</div>
+          <div class="team-user">
+            <div class="user-avatar" style="background:#e74c3c;">L</div>
+            <div>
+              <div class="user-name">Luke</div>
+              <div class="user-role">ADMIN</div>
+            </div>
+          </div>
+        </div>
+        <div class="skills-row">
+          <div class="skill-chip">
+            <div class="skill-chip-icon">📄</div>
+            <div class="skill-chip-text">
+              <div class="skill-chip-name">Document Processing</div>
+              <div class="skill-chip-desc">Auto-classify, extract &amp; route incoming documents</div>
+              <span class="skill-chip-auto auto-live">● Live</span>
+            </div>
+          </div>
+          <div class="skill-chip">
+            <div class="skill-chip-icon">🗓️</div>
+            <div class="skill-chip-text">
+              <div class="skill-chip-name">Meeting Scheduling</div>
+              <div class="skill-chip-desc">AI-assisted calendar coordination &amp; agenda prep</div>
+              <span class="skill-chip-auto auto-live">● Live</span>
+            </div>
+          </div>
+          <div class="skill-chip">
+            <div class="skill-chip-icon">📊</div>
+            <div class="skill-chip-text">
+              <div class="skill-chip-name">Report Generation</div>
+              <div class="skill-chip-desc">Automated weekly summaries &amp; performance dashboards</div>
+              <span class="skill-chip-auto auto-live">● Live</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data & Analytics -->
+      <div class="team-row tr-purple">
+        <div class="team-label">
+          <div class="team-label-icon">📈</div>
+          <div class="team-label-name" style="color:var(--orange);">Data &amp; Analytics</div>
+          <div class="team-label-sub">Reporting &amp; business intelligence</div>
+          <div class="team-user">
+            <div class="user-avatar" style="background:#e74c3c;">H</div>
+            <div>
+              <div class="user-name">Hem</div>
+              <div class="user-role">ADMIN</div>
+            </div>
+          </div>
+        </div>
+        <div class="skills-row">
+          <div class="skill-chip-tbc">
+            <div class="skill-chip-tbc-text">Skills in development<br><span style="color:var(--muted2)">Info TBC</span></div>
+          </div>
+          <div class="skill-chip-tbc">
+            <div class="skill-chip-tbc-text">Skills in development<br><span style="color:var(--muted2)">Info TBC</span></div>
+          </div>
+          <div class="skill-chip-tbc">
+            <div class="skill-chip-tbc-text">Skills in development<br><span style="color:var(--muted2)">Info TBC</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════════════ -->
+<!-- SLIDE 4 — WHAT CHANGES FOR YOU                    -->
+<!-- ══════════════════════════════════════════════════ -->
+<div class="slide" id="slide-4">
+  <div class="slide-inner">
+    <div class="eyebrow">The Impact on Day-to-Day Work</div>
+    <h1 class="slide-title">What <span>Changes</span><br>For <span class="gold">You</span></h1>
+
+    <div class="future-layout">
+      <div class="future-left">
+
+        <div class="change-card">
+          <div class="change-icon ci-orange">⚡</div>
+          <div class="change-body">
+            <div class="change-title">The tedious tasks disappear</div>
+            <div class="change-desc">Logging into GenWeb, clicking through menus, updating odds one by one — these jobs get replaced by a single message to Archer. What took 20 minutes now takes 20 seconds.</div>
+          </div>
+        </div>
+
+        <div class="change-card">
+          <div class="change-icon ci-green">🔀</div>
+          <div class="change-body">
+            <div class="change-title">You can work across all areas</div>
+            <div class="change-desc">Can't restart a data feed without calling someone? Not anymore. Need to reset a password but IT is flat out? Done in seconds. Skills make every team member capable across disciplines.</div>
+          </div>
+        </div>
+
+        <div class="change-card">
+          <div class="change-icon ci-blue">🧠</div>
+          <div class="change-body">
+            <div class="change-title">No more relying on one person</div>
+            <div class="change-desc">When knowledge lives in a person, it walks out the door when they go on leave. When it lives in a skill, it's available to everyone, always — day one for new starters too.</div>
+          </div>
+        </div>
+
+        <div class="change-card">
+          <div class="change-icon ci-gold">🎯</div>
+          <div class="change-body">
+            <div class="change-title">You focus on what matters</div>
+            <div class="change-desc">AI handles the routine. You handle the judgement calls — the things that actually need a human. That's the trade. Less grind, more impact.</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="future-right">
+
+        <div class="phases-card">
+          <div class="phases-title">Rollout Timeline</div>
+
+          <div class="phase-item">
+            <div class="phase-dot-col">
+              <div class="phase-dot pd-now"></div>
+              <div class="phase-line"></div>
+            </div>
+            <div class="phase-body">
+              <div class="phase-label pl-now">Now · Phase 1</div>
+              <div class="phase-name">High-Impact Automations</div>
+              <div class="phase-desc">Live skills across Trading, IT and Dev. Automations running daily. Company briefing underway.</div>
+            </div>
+          </div>
+
+          <div class="phase-item">
+            <div class="phase-dot-col">
+              <div class="phase-dot pd-soon"></div>
+              <div class="phase-line"></div>
+            </div>
+            <div class="phase-body">
+              <div class="phase-label pl-soon">Months 1–2 · Phase 2</div>
+              <div class="phase-name">Knowledge Migration</div>
+              <div class="phase-desc">Confluence trading knowledge migrated into skills. Cross-training skills built for all 4 role areas so anyone can cover any domain.</div>
+            </div>
+          </div>
+
+          <div class="phase-item" style="margin-bottom:0;">
+            <div class="phase-dot-col">
+              <div class="phase-dot pd-future"></div>
+            </div>
+            <div class="phase-body">
+              <div class="phase-label pl-future">Month 3 · Phase 3</div>
+              <div class="phase-name">Value Creation in the Product</div>
+              <div class="phase-desc">AI moves beyond internal operations — contributing directly to RBHQ's product. Smarter markets, better customer experiences, and data-driven decisions at scale.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="closing-card" style="background: linear-gradient(135deg, rgba(74,158,255,.08), rgba(184,122,255,.04)); border-color: rgba(74,158,255,.25);">
+          <div class="closing-title" style="color: var(--blue);">💬 A Note on How You Might See Archer</div>
+          <div class="closing-text">
+            During this phase, licenses are held by department heads — so if you see Claude responding to tasks, questions, or requests in Slack or other tools, it may be acting on behalf of that person's account. This is expected behaviour. Archer is operating under human oversight at all times.
+          </div>
+          <div class="closing-sig">Questions? Reach out to thomas.mcmahon@racebookhq.com.au</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  const TOTAL = 4;
+  let current = 0;
+
+  const slides = document.querySelectorAll('.slide');
+  const dotsContainer = document.getElementById('dots');
+  const counter = document.getElementById('counter');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const progress = document.getElementById('progress');
+
+  // Build dots
+  for (let i = 0; i < TOTAL; i++) {
+    const d = document.createElement('button');
+    d.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(d);
+  }
+
+  function updateUI() {
+    // Slides
+    slides.forEach((s, i) => {
+      s.classList.remove('active', 'exit-left');
+      if (i < current) s.classList.add('exit-left');
+      else if (i === current) s.classList.add('active');
+    });
+    // Dots
+    dotsContainer.querySelectorAll('.nav-dot').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+    });
+    // Counter
+    counter.textContent = `${current + 1} / ${TOTAL}`;
+    // Buttons
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === TOTAL - 1;
+    // Progress
+    progress.style.width = `${((current + 1) / TOTAL) * 100}%`;
+  }
+
+  function goTo(index) {
+    if (index < 0 || index >= TOTAL) return;
+    current = index;
+    updateUI();
+  }
+
+  function changeSlide(dir) { goTo(current + dir); }
+
+  // Keyboard navigation
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   changeSlide(-1);
+  });
+
+  // Touch / swipe
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) changeSlide(dx < 0 ? 1 : -1);
+  });
+
+  updateUI();
+</script>
+</body>
+</html>
