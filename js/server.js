@@ -141,7 +141,7 @@ app.post('/api/contact', async (req, res) => {
 
 // Route for Project Archer
 app.get('/archer', (req, res) => {
-  const archerPath = path.resolve(__dirname, '../project-archer/project-archer.html');
+  const archerPath = path.join(__dirname, '../project-archer/project-archer.html');
   res.sendFile(archerPath);
 });
 
