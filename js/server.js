@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 const { SESClient, SendEmailCommand } = require('@aws-sdk/client-ses');
 require('dotenv').config();
 
@@ -136,6 +137,12 @@ app.post('/api/contact', async (req, res) => {
     console.error('Error sending email:', error);
     res.status(500).json({ error: 'Failed to send email' });
   }
+});
+
+// Route for Project Archer
+app.get('/archer', (req, res) => {
+  const archerPath = path.resolve(__dirname, '../project-archer/project-archer.html');
+  res.sendFile(archerPath);
 });
 
 const port = process.env.PORT || 3000;
