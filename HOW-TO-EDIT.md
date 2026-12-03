@@ -17,7 +17,7 @@ You don't need to know code. Open a Claude Code session on this repository and d
 
 - **Home page (Racing Feeds):** `index.html`. Each part of the page starts with a comment like `<!-- SECTION: Pricing -->`, so it's easy to find.
 - **Feed prices in the "Build your racing stack" calculator:** at the top of `js/racing-feeds.js` (per-feed price, bundle price and currency). The prices written in the page text are in `index.html`, so change both.
-- **Contact form:** the form is in `index.html` (SECTION: Contact form). Submissions go to the existing RacebookHQ contact email service.
+- **Contact form:** the form is in `index.html` (SECTION: Contact form). Each enquiry is emailed to the team and also added to **Pipedrive** as a lead in the Leads Inbox (with the person, their company, and a note of what they're interested in). The Pipedrive key is stored in Netlify's environment variables as `PIPEDRIVE_API_TOKEN`, never in the site's files.
 - **Archer AI pages:** `archer.html` and `project-archer/project-archer.html`.
 - **Customer and partner logos:** `images/logos/`.
 

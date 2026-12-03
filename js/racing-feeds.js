@@ -10,7 +10,8 @@
   var FEED_PRICE = 4000;     // per feed, per month
   var BUNDLE_PRICE = 10000;  // all three feeds, per month
   var CURRENCY = '£';
-  var CONTACT_API = 'https://contactapi.racebookhq.com/api/contact';
+  var CONTACT_API = 'https://contactapi.racebookhq.com/api/contact';  // email alert
+  var PIPEDRIVE_API = '/.netlify/functions/pipedrive-lead';            // adds a lead in Pipedrive
 
   function money(n) { return CURRENCY + n.toLocaleString('en-GB'); }
 
@@ -131,25 +132,47 @@
     button.textContent = 'Sending…';
     setStatus('', '');
 
-    fetch(CONTACT_API, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        first_name: field('first_name').value.trim(),
-        last_name: field('last_name').value.trim(),
-        email: field('email').value.trim(),
+    var person = {
+      first_name: field('first_name').value.trim(),
+      last_name: field('last_name').value.trim(),
+      email: field('email').value.trim()
+    };
+
+    function post(url, payload) {
+      return fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        if (!res.ok) throw new Error('Request failed');
+        return true;
+      }).catch(function () { return false; });
+    }
+
+    // Send to the email alert and to Pipedrive at the same time.
+    // The enquiry counts as received if either one succeeds.
+    Promise.all([
+      post(CONTACT_API, {
+        first_name: person.first_name,
+        last_name: person.last_name,
+        email: person.email,
         phone: '',
         message: message
+      }),
+      post(PIPEDRIVE_API, {
+        first_name: person.first_name,
+        last_name: person.last_name,
+        email: person.email,
+        company: company,
+        interest: interest
       })
-    }).then(function (res) {
-      return res.json().catch(function () { return {}; }).then(function (data) {
-        if (!res.ok) throw new Error(data.error || 'Something went wrong');
-      });
-    }).then(function () {
-      form.reset();
-      setStatus('Thanks, we’ve got your details and will be in touch shortly.', 'success');
-    }).catch(function () {
-      setStatus('Sorry, your message didn’t send. Please try again, or email us directly.', 'error');
+    ]).then(function (results) {
+      if (results[0] || results[1]) {
+        form.reset();
+        setStatus('Thanks, we’ve got your details and will be in touch shortly.', 'success');
+      } else {
+        setStatus('Sorry, your message didn’t send. Please try again, or email us directly.', 'error');
+      }
     }).then(function () {
       button.disabled = false;
       button.textContent = label;
