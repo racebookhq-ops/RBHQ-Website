@@ -1,0 +1,158 @@
+// Interactive parts of the Racing Feeds home page (index.html):
+// 1. Feed preview tabs in the hero
+// 2. Simulated live odds ticker
+// 3. "Build your racing stack" price calculator
+// 4. Contact form (sends to the existing RacebookHQ contact API)
+(function () {
+  'use strict';
+
+  // ---- Prices for the calculator (edit these if pricing changes) ----
+  var FEED_PRICE = 4000;     // per feed, per month
+  var BUNDLE_PRICE = 10000;  // all three feeds, per month
+  var CURRENCY = '£';
+  var CONTACT_API = 'https://contactapi.racebookhq.com/api/contact';
+
+  function money(n) { return CURRENCY + n.toLocaleString('en-GB'); }
+
+  // ---- 1. Feed preview tabs ----
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.rf-tab'));
+  function selectTab(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !on;
+    });
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { selectTab(tab); });
+    tab.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+      if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (next) { e.preventDefault(); selectTab(next); next.focus(); }
+    });
+  });
+
+  // ---- 2. Simulated live odds ----
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.rf-runner'));
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (rows.length && !reduceMotion) {
+    setInterval(function () {
+      rows.forEach(function (r) { r.classList.remove('is-up', 'is-down'); r.querySelector('.rf-arrow').textContent = ''; });
+      var row = rows[Math.floor(Math.random() * rows.length)];
+      var win = parseFloat(row.getAttribute('data-win'));
+      var step = win < 4 ? 0.1 : (win < 10 ? 0.2 : 0.5);
+      var dir = Math.random() < 0.5 ? -1 : 1;
+      win = Math.max(1.6, Math.round((win + dir * step) * 100) / 100);
+      row.setAttribute('data-win', win);
+      row.querySelector('.rf-win').textContent = win.toFixed(2);
+      row.querySelector('.rf-place').textContent = (1 + (win - 1) / 3.6).toFixed(2);
+      row.querySelector('.rf-arrow').textContent = dir === -1 ? '▼' : '▲';
+      row.classList.add(dir === -1 ? 'is-down' : 'is-up');
+    }, 1100);
+  }
+
+  // ---- 3. Price calculator ----
+  var picks = Array.prototype.slice.call(document.querySelectorAll('.rf-pick'));
+  var totalEl = document.getElementById('rf-total');
+  var noteEl = document.getElementById('rf-note');
+  function updatePrice() {
+    var count = picks.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).length;
+    var total = count === 3 ? BUNDLE_PRICE : count * FEED_PRICE;
+    var saving = 3 * FEED_PRICE - BUNDLE_PRICE;
+    if (totalEl) totalEl.textContent = money(total);
+    if (noteEl) {
+      if (count === 0) noteEl.textContent = 'Pick at least one feed to get started.';
+      else if (count === 3) noteEl.textContent = 'Bundle price applied: you save ' + money(saving) + ' a month.';
+      else noteEl.textContent = 'Add all three for ' + money(BUNDLE_PRICE) + ' a month and save ' + money(saving) + '.';
+      noteEl.classList.toggle('is-bundle', count === 3);
+    }
+  }
+  picks.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') === 'true';
+      b.setAttribute('aria-pressed', on ? 'false' : 'true');
+      b.querySelector('.rf-box').textContent = on ? '' : '✓';
+      updatePrice();
+    });
+  });
+  if (picks.length) updatePrice();
+
+  // ---- 4. Contact form ----
+  var form = document.getElementById('contactForm');
+  if (!form) return;
+  var status = document.getElementById('contactStatus');
+
+  function setStatus(text, kind) {
+    status.textContent = text;
+    status.className = 'rf-form-status' + (kind ? ' is-' + kind : '');
+  }
+  function field(name) { return form.querySelector('[name="' + name + '"]'); }
+
+  function validate() {
+    var errors = [];
+    var checks = [
+      ['first_name', function (v) { return v.length >= 2 && v.length <= 50; }, 'First name must be 2 to 50 characters'],
+      ['last_name', function (v) { return v.length >= 2 && v.length <= 50; }, 'Last name must be 2 to 50 characters'],
+      ['email', function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }, 'Please enter a valid work email']
+    ];
+    checks.forEach(function (c) {
+      var el = field(c[0]);
+      var ok = c[1](el.value.trim());
+      el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      if (!ok) errors.push(c[2]);
+    });
+    return errors;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (field('website').value) return; // honeypot filled: almost certainly a bot
+
+    var errors = validate();
+    if (errors.length) {
+      setStatus(errors.join('. ') + '.', 'error');
+      var firstBad = form.querySelector('[aria-invalid="true"]');
+      if (firstBad) firstBad.focus();
+      return;
+    }
+
+    var company = field('company').value.trim();
+    var interest = field('interest').value;
+    var message = 'Website enquiry: Get the feeds.\n' +
+      'Company: ' + (company || 'Not given') + '\n' +
+      'Interested in: ' + interest;
+
+    var button = form.querySelector('button[type="submit"]');
+    var label = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    setStatus('', '');
+
+    fetch(CONTACT_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        first_name: field('first_name').value.trim(),
+        last_name: field('last_name').value.trim(),
+        email: field('email').value.trim(),
+        phone: '',
+        message: message
+      })
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (!res.ok) throw new Error(data.error || 'Something went wrong');
+      });
+    }).then(function () {
+      form.reset();
+      setStatus('Thanks, we’ve got your details and will be in touch shortly.', 'success');
+    }).catch(function () {
+      setStatus('Sorry, your message didn’t send. Please try again, or email us directly.', 'error');
+    }).then(function () {
+      button.disabled = false;
+      button.textContent = label;
+    });
+  });
+})();

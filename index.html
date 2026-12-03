@@ -1,725 +1,578 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <!-- Basic -->
-  <meta charset="utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <!-- Mobile Metas -->
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-  <!-- Site Metas -->
-  <meta name="keywords" content="RacebookHQ, Sports Betting, Trading Platform" />
-  <meta name="description" content="RacebookHQ - Advanced Sports Betting Trading Platform" />
-  <meta name="author" content="RacebookHQ" />
-  <link rel="shortcut icon" href="images/RBHQ Logo 512px.png" type="image/x-icon">
-  <title>RacebookHQ - Advanced Sports Betting Trading Platform</title>
-
-  <!-- bootstrap core css -->
-  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
-  <!-- Globe JS -->
-  <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
-  <script src="https://cdn.amcharts.com/lib/5/map.js"></script>
-  <script src="https://cdn.amcharts.com/lib/5/geodata/worldLow.js"></script>
-  <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
-  <!-- fonts style -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!--owl slider stylesheet -->
-  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
-  <!-- nice select -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css" integrity="sha256-mLBIhmBvigTFWPSCtvdu6a76T+3Xyt+K571hupeFLg4=" crossorigin="anonymous" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <!-- font awesome style -->
-  <link href="css/font-awesome.min.css" rel="stylesheet" />
-  <!-- Custom styles -->
-  <link href="css/style.css" rel="stylesheet" />
-  <link href="css/responsive.css" rel="stylesheet" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RacebookHQ | Racing Feeds: Race Day Control, Win/Place and Exotics Pricing</title>
+<meta name="description" content="Race Day Control, Win/Place Pricing and Exotics through one API. No revenue share, no lock-in. Start with a feed and graduate to Managed Trading Services.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RacebookHQ">
+<meta property="og:title" content="RacebookHQ | Racing feeds, priced to shock">
+<meta property="og:description" content="Race Day Control, Win/Place Pricing and Exotics through one API. No revenue share, no lock-in.">
+<meta property="og:image" content="https://www.racebookhq.com.au/images/RBHQ%20Logo%20512px.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0B0C10">
+<link rel="icon" href="images/RBHQ%20Logo%20512px.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="css/racing-feeds.css" rel="stylesheet">
 </head>
-
 <body>
-  <!-- header section -->
-  <header class="header_section">
-    <div class="header_bottom">
-      <div class="container-fluid">
-        <nav class="navbar navbar-expand-lg custom_nav-container">
-          <a class="navbar-brand" href="index.html">
-            <img src="images/RBHQ Logo 512px.png" alt="RacebookHQ Logo" height="40" class="mr-2">
-            RacebookHQ
-          </a>
-          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav">
-              <li class="nav-item active">
-                <a class="nav-link" href="index.html">Home</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#features">Features</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#solution">Solution</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#about">Benefits</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="#product">Contact Us</a>
-              </li>
-              <!-- <li class="nav-item">
-                <a class="nav-link" target="_blank" href="https://rbhqdocs.racebookhq.com/">Developer Docs</a>
-              </li> -->
-            </ul>
-          </div>
-        </nav>
-      </div>
-    </div>
-  </header>
+<a class="rf-skip" href="#main">Skip to content</a>
+<div id="top" style="font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; color: #F4F4F1; background: #0B0C10">
 
-  <!-- hero section -->
-  <div class="hero_area">
-    <div class="hero_bg_box">
-      <video autoplay loop muted playsinline preload="auto" webkit-playsinline="true">
-        <source src="RaceBookHQ Animation.webm" type="video/webm">
-        <img src="images/hero-bg.png" alt="RacebookHQ Background">
-      </video>
-    </div>
-    
-    <div class="logo-carousel-track">
-      <img src="images/stake-logo-white-1.png" alt="Stake Logo" class="stake_logo">
-      <img src="images/Bet_Right_Logo.svg" alt="Bet Right Logo" class="betright_logo">
-      <img src="images/cb-logo.svg" alt="CB Logo" class="logo">
-      <img src="images/RAS_logo_white_green.svg" alt="RAS Logo" class="logo">
-      <img src="images/Metric_Gaming_logo.png" alt="Metric Logo" class="logo">
-      <img src="images/inform-connect.svg" alt="Inform Connect Logo" class="logo">
-      
+<div style="background: #0B0C10; color: #F4F4F1; background-image: linear-gradient(#15161D 1px, transparent 1px), linear-gradient(90deg, #15161D 1px, transparent 1px); background-size: 56px 56px">
+<!-- SECTION: Top navigation -->
+<header>
+<nav aria-label="Main" style="max-width: 1240px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" aria-label="racebookHQ home" style="display: flex; align-items: center; gap: 4px; color: #F4F4F1; text-decoration: none; font-family: Poppins, sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -1px; line-height: 1"><span>racebook</span><span style="background: #9A9DFF; color: #0B0C10; border-radius: 8px; padding: 5px 8px 4px; font-size: 23px">HQ</span></a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
+<a href="#products" style="color: #A9ABB6; text-decoration: none">Products</a>
+<a href="#pricing" style="color: #A9ABB6; text-decoration: none">Pricing</a>
+<a href="#mts" style="color: #A9ABB6; text-decoration: none">Managed Trading Services</a>
+<a href="#integration" style="color: #A9ABB6; text-decoration: none">Integration</a>
+<a href="#customers" style="color: #A9ABB6; text-decoration: none">Customers</a>
+<a href="#field" style="color: #A9ABB6; text-decoration: none">Compare</a>
+<a href="#contact" style="background: #F4F4F1; color: #0B0C10; text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 8px">Get the feeds</a>
+</div>
+</nav>
+</header>
 
-      <img src="images/stake-logo-white-1.png" alt="Stake Logo" class="stake_logo">
-      <img src="images/Bet_Right_Logo.svg" alt="Bet Right Logo" class="betright_logo">
-      <img src="images/cb-logo.svg" alt="CB Logo" class="logo">
-      <img src="images/RAS_logo_white_green.svg" alt="RAS Logo" class="logo">
-      <img src="images/Metric_Gaming_logo.png" alt="Metric Logo" class="logo">
-      <img src="images/inform-connect.svg" alt="Inform Connect Logo" class="logo">
-      
-    </div>
-  </div>
+<!-- SECTION: Hero (headline and live feed preview) -->
+<section id="main" tabindex="-1" style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+<a href="#mts" style="align-self: flex-start; display: flex; align-items: center; gap: 10px; border: 1px solid #3A3D4E; background: #1C1E28; color: #D6D7DE; text-decoration: none; font-size: 14px; padding: 7px 14px; border-radius: 999px"><span style="background: #9A9DFF; color: #0B0C10; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px">NEW</span>Start with a feed, graduate to managed trading</a>
+<h1 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: clamp(44px, 5.6vw, 76px); line-height: 1.16; letter-spacing: -2px">Racing feeds,<br><span style="color: #9A9DFF">priced to shock.</span></h1>
+<p style="margin: 0; font-size: 20px; color: #A9ABB6; max-width: 520px">Race Day Control, Win/Place Pricing and Exotics through one API, from the world’s No.1 and most successful betting syndicate.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#contact" style="background: #9A9DFF; color: #0B0C10; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 8px">Get the feeds</a>
+<a href="#pricing" style="border: 1px solid #4A4D60; color: #F4F4F1; text-decoration: none; font-weight: 500; padding: 14px 24px; border-radius: 8px">Build your price</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 16px; overflow: hidden; align-self: flex-start">
+<div style="padding: 18px 24px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #A9ABB6">Any feed</span><span style="font-family: Poppins, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1px; line-height: 1.1">£4,000<span style="font-family: Inter, sans-serif; font-weight: 500; font-size: 16px; letter-spacing: 0; color: #A9ABB6"> /mo</span></span></div>
+<div style="padding: 18px 24px; display: flex; flex-direction: column; gap: 2px; background: #9A9DFF; color: #0B0C10"><span style="font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase">All three</span><span style="font-family: Poppins, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1px; line-height: 1.1">£10,000<span style="font-family: Inter, sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 0"> /mo</span></span></div>
+</div>
+<p style="margin: 0; font-size: 15px; color: #A9ABB6">No revenue share. No lock-in. The lowest price in racing.</p>
+</div>
 
-  <!-- features section -->
-  <section id="features" class="features_section">
-    <div class="features_container">
-      <h2 class="features_heading">Features</h2>
-      <div class="features_card">
-        <img src="images/Saas Icon.png" alt="SaaS Platform">
-        <h3>SaaS Platform</h3>
-        <div class="features_card_content">
-          <p>New! RBHQ Saas offers a unique experience to allow you to monitor and trade all 3 racing codes in real-time. Your traders, our platform, your risk management</p>
-        </div>
-      </div>
-      <div class="features_card">
-        <img src="images/Advanced Pricing.png" alt="Advanced Pricing">
-        <h3>Price Originators</h3>
-        <div class="features_card_content">
-          <p>The combination of sophisticated fundamental modelling with our technical trading capability ensure that your Sportsbook will have competitive pricing at all times.</p>
-        </div>
-      </div>
-      <div class="features_card">
-        <img src="images/horse_racing_icon.png" alt="Race Day Control">
-        <h3>Race Day Control</h3>
-        <div class="features_card_content">
-          <p>We've got you covered with automated event creation, status updates, resulting and dividends for over 300,000 racing events each year across 30 countries for all 3 racing codes!</p>
-        </div>
-      </div>
-      <div class="features_card">
-        <img src="images/3_People_Silhoutte-removebg-preview.png" alt="Managed Trading Services">
-        <h3>MTS Platform</h3>
-        <div class="features_card_content">
-          <p>Harness the power of seasoned trading experts and cutting-edge RBHQ AI with our pricing, traders, profiling and risk management to drive your sportsbook performance 24/7.</p>
-        </div>
-      </div>
-      <div class="features_card">
-        <img src="images/Bet Result Icon.png" alt="Dynamic Bet Control">
-        <h3>Dynamic Bet Control</h3>
-        <div class="features_card_content">
-          <p>At RBHQ we're prepared for all scenarios, with a dynamic bet control system that accepts 99.5% of bets automatically to ensure you always maximise customer satisfaction.</p>
-        </div>
-      </div>
-      <div class="features_card">
-        <img src="images/custom_pricing.png" alt="Customisable Pricing">
-        <h3>Generosity Recommendation</h3>
-        <div class="features_card_content">
-          <p>Leveraging our predictive modelling we ensure appropriate generosity is delivered to your customers to maximise lifetime value and optimize customer mix.</p>
+<div style="flex: 1 1 500px; min-width: 0; background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 16px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.45)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #3A3D4E">
+<div role="tablist" aria-label="Feed preview" style="display: flex; flex-wrap: wrap; gap: 4px">
+<button type="button" role="tab" id="rf-tab-rdc" class="rf-tab" data-tab="rdc" aria-controls="rf-panel-rdc" aria-selected="false" tabindex="-1">Race Day Control</button>
+<button type="button" role="tab" id="rf-tab-wp" class="rf-tab" data-tab="wp" aria-controls="rf-panel-wp" aria-selected="true" tabindex="0">Win/Place</button>
+<button type="button" role="tab" id="rf-tab-ex" class="rf-tab" data-tab="ex" aria-controls="rf-panel-ex" aria-selected="false" tabindex="-1">Exotics</button>
+</div>
+<span style="display: flex; align-items: center; gap: 8px; padding-right: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A9ABB6"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #9A9DFF"></span>LIVE · SIMULATED</span>
+</div>
 
-        </div>
-      </div>
-    </div>
-  </section>
+<div role="tabpanel" id="rf-panel-wp" class="rf-panel" aria-labelledby="rf-tab-wp">
+<div style="padding: 16px 20px 6px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600">RANDWICK · R6 · 1400m</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A9ABB6">OPEN · JUMPS 4m</span></div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 400px; border-collapse: collapse; font-size: 15px; color: #F4F4F1">
+<thead><tr style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 1px; color: #A9ABB6; text-align: left"><th scope="col" style="padding: 10px 20px; font-weight: 500">NO</th><th scope="col" style="padding: 10px 6px; font-weight: 500">RUNNER</th><th scope="col" style="padding: 10px 6px; font-weight: 500; text-align: right">WIN</th><th scope="col" style="padding: 10px 20px; font-weight: 500; text-align: right">PLACE</th></tr></thead>
+<tbody id="rf-runners">
+<tr class="rf-runner" data-win="3.40"><td style="padding: 11px 20px; font-family: 'JetBrains Mono', monospace; color: #A9ABB6">1</td><td style="padding: 11px 6px; font-weight: 500">Silent Order</td><td style="padding: 11px 6px; text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 600; white-space: nowrap"><span class="rf-arrow" aria-hidden="true"></span> <span class="rf-win">3.40</span></td><td style="padding: 11px 20px; text-align: right; font-family: 'JetBrains Mono', monospace; color: #D6D7DE"><span class="rf-place">1.67</span></td></tr>
+<tr class="rf-runner" data-win="5.00"><td style="padding: 11px 20px; font-family: 'JetBrains Mono', monospace; color: #A9ABB6">4</td><td style="padding: 11px 6px; font-weight: 500">Harbour Line</td><td style="padding: 11px 6px; text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 600; white-space: nowrap"><span class="rf-arrow" aria-hidden="true"></span> <span class="rf-win">5.00</span></td><td style="padding: 11px 20px; text-align: right; font-family: 'JetBrains Mono', monospace; color: #D6D7DE"><span class="rf-place">2.11</span></td></tr>
+<tr class="rf-runner" data-win="6.50"><td style="padding: 11px 20px; font-family: 'JetBrains Mono', monospace; color: #A9ABB6">2</td><td style="padding: 11px 6px; font-weight: 500">Copper Coast</td><td style="padding: 11px 6px; text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 600; white-space: nowrap"><span class="rf-arrow" aria-hidden="true"></span> <span class="rf-win">6.50</span></td><td style="padding: 11px 20px; text-align: right; font-family: 'JetBrains Mono', monospace; color: #D6D7DE"><span class="rf-place">2.53</span></td></tr>
+<tr class="rf-runner" data-win="8.50"><td style="padding: 11px 20px; font-family: 'JetBrains Mono', monospace; color: #A9ABB6">9</td><td style="padding: 11px 6px; font-weight: 500">Night Ledger</td><td style="padding: 11px 6px; text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 600; white-space: nowrap"><span class="rf-arrow" aria-hidden="true"></span> <span class="rf-win">8.50</span></td><td style="padding: 11px 20px; text-align: right; font-family: 'JetBrains Mono', monospace; color: #D6D7DE"><span class="rf-place">3.08</span></td></tr>
+<tr class="rf-runner" data-win="12.00"><td style="padding: 11px 20px; font-family: 'JetBrains Mono', monospace; color: #A9ABB6">6</td><td style="padding: 11px 6px; font-weight: 500">Quiet Verdict</td><td style="padding: 11px 6px; text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 600; white-space: nowrap"><span class="rf-arrow" aria-hidden="true"></span> <span class="rf-win">12.00</span></td><td style="padding: 11px 20px; text-align: right; font-family: 'JetBrains Mono', monospace; color: #D6D7DE"><span class="rf-place">4.06</span></td></tr>
+<tr class="rf-runner" data-win="17.00"><td style="padding: 11px 20px; font-family: 'JetBrains Mono', monospace; color: #A9ABB6">3</td><td style="padding: 11px 6px; font-weight: 500">Red Sky Run</td><td style="padding: 11px 6px; text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 600; white-space: nowrap"><span class="rf-arrow" aria-hidden="true"></span> <span class="rf-win">17.00</span></td><td style="padding: 11px 20px; text-align: right; font-family: 'JetBrains Mono', monospace; color: #D6D7DE"><span class="rf-place">5.44</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
 
-  <!-- solution section -->
-  <section id="solution" class="solution">
-    <div class="solution_container">
-      <h2 class="solution_heading">Solution</h2>
-      <div class="solution_product">
-        <img src="images/racebook demo app1.png" alt="RacebookHQ Platform Demo" class="racebook_app">
-      </div>
-      <p class="solution_description">Trader Connect is an industry cloud platform designed to manage race data, content, and trading operations seamlessly within a single interface. It integrates directly with your wagering host to optimize sportsbook performance.</p>
-      <div class="solution_tiles">
-        <div class="tile">
-          <img src="images/Global-data.png" alt="Personalization">
-          <h3>Global Data Integrated</h3>
-          <div class="tile_content">
-            <p>All global race day data integrated directly into your hosts for all 3 codes <br> (subject to your rights) <br></p>
-          </div>
-        </div>
-        <div class="tile">
-          <img src="images/raceday-control.png" alt="Personalization">
-          <h3>Race Day Control</h3>
-          <div class="tile_content">
-            <p>All race day functions including open, close, scratchings, results, dividends, and more. for all 3 codes.</p>
-          </div>
-        </div>
-        <div class="tile">
-          <img src="images/worldwide.png" alt="Personalization">
-          <h3>Global Content</h3>
-          <div class="tile_content">
-            <p>InForm Media power global form, comments, tips and Advanced content features</p>
-          </div>
-        </div>
-        <div class="tile">
-          <img src="images/personalization.png" alt="Personalization">
-          <h3>Personalization & Historical Data Insights</h3>
-          <div class="tile_content">
-            <p>Uses historical bets and customer performance data to offer personalized betting options.</p>
-          </div>
-        </div>
-        <div class="tile">
-          <img src="images/shield.png" alt="Industry Hosts">
-          <h3>Industry-Approved Hosts</h3>
-          <div class="tile_content">
-            <p>Seamlessly integrates with leading wagering hosts via open APIs.</p>
-          </div>
-        </div>
-        <div class="tile">
-          <img src="images/cloud-computing.png" alt="Personalization">
-          <h3>SAAS Platform</h3>
-          <div class="tile_content">
-            <p>We provide the platform and you provide the team and drive your racing performance.</p>
-          </div>
-        </div>
-        <div class="tile">
-          <img src="images/unified_trading.png" alt="Unified Trading">
-          <h3>MTS Platform</h3>
-          <div class="tile_content">
-            <p>We provide the complete end to end solution using our pricing, profiling, traders, risk management, and global network effects to drive your performance.</p>
-          </div>
-        </div>
-        <div class="tile">
-          <img src="images/AI.png" alt="Automated Trading">
-          <h3>Automated Trading & AI Agents</h3>
-          <div class="tile_content">
-            <p>Processes 99.5% of bets automatically, reducing manual intervention and enhancing efficiency.</p>
-          </div>
-        </div>
-        <div class="tile">
-          <img src="images/dynamic_bet.png" alt="Dynamic Bet">
-          <h3>Dynamic Bet Decision Engines</h3>
-          <div class="tile_content">
-            <p>Configurable at brand, event, race, or customer level.</p>
-          </div>
-        </div>
-        <div class="tile">
-          <img src="images/people.png" alt="Personalization">
-          <h3>Customer Profiling</h3>
-          <div class="tile_content">
-            <p>Our team specialises in providing simulated future yield performance to maximise your retention rates. Our results don't lie.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<div role="tabpanel" id="rf-panel-rdc" class="rf-panel" aria-labelledby="rf-tab-rdc" hidden>
+<ul style="list-style: none; margin: 0; padding: 8px 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #D6D7DE">
+<li style="display: flex; gap: 16px; padding: 12px 20px; border-bottom: 1px solid #2E3140"><span style="color: #A9ABB6">05:41:12</span><span style="color: #FFB547; font-weight: 600; min-width: 96px">SUSPEND</span><span>Randwick R6 · late scratching #7</span></li>
+<li style="display: flex; gap: 16px; padding: 12px 20px; border-bottom: 1px solid #2E3140"><span style="color: #A9ABB6">05:41:40</span><span style="color: #9A9DFF; font-weight: 600; min-width: 96px">REPRICE</span><span>Randwick R6 · deductions applied</span></li>
+<li style="display: flex; gap: 16px; padding: 12px 20px; border-bottom: 1px solid #2E3140"><span style="color: #A9ABB6">05:41:52</span><span style="color: #9A9DFF; font-weight: 600; min-width: 96px">OPEN</span><span>Randwick R6 · markets reopened</span></li>
+<li style="display: flex; gap: 16px; padding: 12px 20px; border-bottom: 1px solid #2E3140"><span style="color: #A9ABB6">05:43:05</span><span style="color: #F4F4F1; font-weight: 600; min-width: 96px">RESULT</span><span>Sandown R4 · 4-1-9 · dividends posted</span></li>
+<li style="display: flex; gap: 16px; padding: 12px 20px"><span style="color: #A9ABB6">05:44:30</span><span style="color: #F4F4F1; font-weight: 600; min-width: 96px">CREATE</span><span>Meadows R1 · greyhounds · 8 runners</span></li>
+</ul>
+</div>
 
-  <!-- about section -->
-  <section id="about" class="about_section">
-    <div class="container-fluid">
-      <div class="about_heading_container">
-        <h2>
-          Benefits
-        </h2>
-      </div>
-      <h3 class="detail_heading">
-        <span class="gradient-numbers">300,000</span> Events Per Year Across <span class="gradient-numbers">30</span> Countries
-      </h3>
-      <div class="row">
-        <div class="col-md-6">
-          <div class="key_benefits">
-            <ul>
-              <li class="benefit"><h3>Price Originators</h3><br> The worlds most sophisticated and sort after pricing models in the industry powered by the foremost global racing syndicate with over 30 years market experience.</li>
-              <li class="benefit"><h3>World Class Customer Profiling</h3><br> We predict the simulated yield of your customers into the future, to ensure the appropriate generosity is offered to maximise your yield for individual customers. Our performance in managing over $1.5 Billion turnover and achieving greater than 12% yield for our clients reflects this.</li>
-              <li class="benefit"><h3>Generosity Recomendations</h3><br> Leveraging our predictive modelling we ensure appropriate generosity is delivered to your customers to maximise lifetime value and optimize customer mix to drive greater retention and engagement for your sportsbook.</li>
-              <li class="benefit"><h3>No Host Solution</h3><br> Our plug and play integration allows bet by bet settlement for each individual customer. No requirement for disconnected Iframes or building complicated racing products in your sportsbook host. Just display racing with out API's and get fast deployment. The largest global sportsbook in the world deployed complete end-end solution in only 6 weeks using our no host solution.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div id="chartdiv"></div>
-          <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-          <script src="js/global-advantage-map.js"></script>
-          <script>
-            document.addEventListener('DOMContentLoaded', function() {
-              let zoom = 2.5, minZoom = 1.0, maxZoom = 3.0;
-              if (window.innerWidth >= 1200) { // Large desktop
-                zoom = 1.80;
-                minZoom = 1.80;
-                maxZoom = 1.80;
-              } else if (window.innerWidth < 600) { // Mobile
-                zoom = 0.6;
-                minZoom = 0.6;
-                maxZoom = 0.6;
-              } else { // Laptop/small desktop
-                zoom = 1.2;
-                minZoom = 1.2;
-                maxZoom = 1.2;
-              }
-              window.globalAdvantageMap = new GlobalAdvantageMap('chartdiv', {
-                center: [30, 15],
-                zoom: zoom,
-                minZoom: minZoom,
-                maxZoom: maxZoom
-              });
-            });
-            window.addEventListener('resize', function() {
-              if (window.globalAdvantageMap && typeof window.globalAdvantageMap.resizeAndCenter === 'function') {
-                setTimeout(function() {
-                  window.globalAdvantageMap.resizeAndCenter();
-                }, 300);
-              }
-            });
-          </script>
-        </div>
-      </div>
-      <script src="js/globe.js"></script>
-    </div>
-    
-    <script>document.addEventListener('DOMContentLoaded', function() {
-      const benefits = document.querySelectorAll('.key_benefits li');
-    
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      }, {
-        threshold: 0.1
-      });
-    
-      benefits.forEach(benefit => {
-        observer.observe(benefit);
-      });
+<div role="tabpanel" id="rf-panel-ex" class="rf-panel" aria-labelledby="rf-tab-ex" hidden>
+<div style="padding: 16px 20px 6px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap"><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600">RANDWICK · R6 · EXOTICS</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A9ABB6">FIXED ODDS</span></div>
+<ul style="list-style: none; margin: 0; padding: 4px 0 8px; font-size: 15px; color: #F4F4F1">
+<li style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 20px; border-top: 1px solid #2E3140"><span>Exacta · 1 → 4</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 600">14.20</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 20px; border-top: 1px solid #2E3140"><span>Quinella · 1 / 9</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 600">11.40</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 20px; border-top: 1px solid #2E3140"><span>Trifecta · 1 → 4 → 9</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 600">68.00</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 20px; border-top: 1px solid #2E3140"><span>Same-race multi · #1 win + #4 top 3</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 600">6.10</span></li>
+</ul>
+</div>
+<p style="margin: 0; padding: 12px 20px; border-top: 1px solid #3A3D4E; font-size: 13px; color: #A9ABB6">Illustrative data. One API for all three feeds.</p>
+</div>
+</section>
 
-      // Fade in inform-connect-diagram image
-      const informConnectImg = document.querySelector('.inform-connect-diagram');
-      if (informConnectImg) {
-        observer.observe(informConnectImg);
-      }
-    });
-    </script>
-  </section>
+<!-- SECTION: Customer logos -->
+<div aria-label="Trusted by" style="border-top: 1px solid #2E3140">
+<div style="max-width: 1240px; margin: 0 auto; padding: 36px 24px 44px; display: flex; flex-direction: column; gap: 24px">
+<span style="font-size: 14px; color: #A9ABB6">Trusted by</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); align-items: center; gap: 24px 32px">
+<div style="display: flex; align-items: center; justify-content: center; min-height: 120px"><img src="images/logos/stake.png" width="142" height="97" loading="lazy" decoding="async" alt="Stake" style="height: 88px; max-width: 100%; width: auto; object-fit: contain; border-radius: 10px"></div>
+<div style="display: flex; align-items: center; justify-content: center; min-height: 120px"><img src="images/logos/betright.png" width="282" height="87" loading="lazy" decoding="async" alt="BetRight" style="height: 64px; max-width: 100%; width: auto; object-fit: contain; border-radius: 10px"></div>
+<div style="display: flex; align-items: center; justify-content: center; min-height: 120px"><img src="images/logos/colossalbet.png" width="232" height="212" loading="lazy" decoding="async" alt="Colossal" style="height: 110px; max-width: 100%; width: auto; object-fit: contain; border-radius: 10px"></div>
+<div style="display: flex; align-items: center; justify-content: center; min-height: 120px"><img src="images/logos/news-corp.png" width="271" height="87" loading="lazy" decoding="async" alt="News Corp" style="height: 64px; max-width: 100%; width: auto; object-fit: contain; border-radius: 10px"></div>
+<div style="display: flex; align-items: center; justify-content: center; min-height: 120px"><img src="images/logos/picklebet.png" width="195" height="161" loading="lazy" decoding="async" alt="Picklebet" style="height: 96px; max-width: 100%; width: auto; object-fit: contain; border-radius: 10px"></div>
+<div style="display: flex; align-items: center; justify-content: center; min-height: 120px"><img src="images/logos/betzone.png" width="277" height="122" loading="lazy" decoding="async" alt="Betzone" style="height: 72px; max-width: 100%; width: auto; object-fit: contain; border-radius: 10px"></div>
+</div>
+</div>
+</div>
+</div>
 
-  <!-- Contact section -->
-  <section id="product" class="Product_section layout_padding">
-    <div class="container">
-      <div class="heading_container heading_center">
-        <h2>
-          Contact Us
-        </h2>
-      </div>
-      <div class="contact-split-modern">
-        <div class="contact-split-left">
-          <div class="contact-info-block">
-            <h3>Address</h3>
-            <p> Peveril Buildings, Peveril Square, Douglas, Isle of Man, IM99 1RZ.</p>
-          </div>
-          <!-- <div class="contact-info-block">
-            <h3>General Support</h3>
-            <a href="https://racebookhq.atlassian.net/servicedesk/customer/portal/3/group/-1" target="_blank" class="contact-link">Click Here</a>
-          </div> -->
-        </div>
-        <div class="contact-split-right">
-          <h2>Send Us A Message</h2>
-          <form class="contact-form-modern" id="contactForm" data-netlify-recaptcha="true">
-            <!-- Honeypot field - hidden from users but visible to bots -->
-            <div style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;" aria-hidden="true">
-              <input type="text" name="website" id="website" tabindex="-1" autocomplete="off">
-            </div>
-            
-            <div class="form-row">
-              <input type="text" name="first_name" placeholder="First name" required minlength="2" maxlength="50">
-              <input type="text" name="last_name" placeholder="Last name" required minlength="2" maxlength="50">
-            </div>
-            <input type="email" name="email" placeholder="Eg. example@email.com" required maxlength="100">
-            <input type="tel" name="phone" placeholder="Eg. +61 800 000000" maxlength="20" pattern="^[\+]?[0-9\s\-\(\)]{10,}$">
-            <textarea name="message" placeholder="Write us a message" required minlength="10" maxlength="1000"></textarea>
-            
-            <!-- reCAPTCHA container -->
-            <div data-netlify-recaptcha="true"></div>
-            
-            <button type="submit" class="btn-submit" id="submitBtn">SEND MESSAGE</button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
+<!-- SECTION: Results -->
+<section aria-label="Results" style="max-width: 1240px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 24px">
+<figure style="margin: 0; background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<figcaption style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px"><span style="font-family: Poppins, sans-serif; font-weight: 600; font-size: 26px; letter-spacing: -0.5px">Racing priced and traded in 30 countries</span><span style="color: #A9ABB6; font-size: 15px">Thoroughbreds, harness and greyhounds, 24/7</span></figcaption>
+<svg viewBox="0 0 1000 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="World map: arcs from RBHQ in the Isle of Man to the 30 countries where it prices and trades racing" style="display: block; width: 100%; height: auto"><g fill="#2E3140"><circle cx="6" cy="28" r="3.6"/><circle cx="391" cy="28" r="3.6"/><circle cx="402" cy="28" r="3.6"/><circle cx="413" cy="28" r="3.6"/><circle cx="424" cy="28" r="3.6"/><circle cx="435" cy="28" r="3.6"/><circle cx="446" cy="28" r="3.6"/><circle cx="457" cy="28" r="3.6"/><circle cx="468" cy="28" r="3.6"/><circle cx="6" cy="39" r="3.6"/><circle cx="369" cy="39" r="3.6"/><circle cx="380" cy="39" r="3.6"/><circle cx="391" cy="39" r="3.6"/><circle cx="402" cy="39" r="3.6"/><circle cx="413" cy="39" r="3.6"/><circle cx="424" cy="39" r="3.6"/><circle cx="435" cy="39" r="3.6"/><circle cx="446" cy="39" r="3.6"/><circle cx="457" cy="39" r="3.6"/><circle cx="633" cy="39" r="3.6"/><circle cx="710" cy="39" r="3.6"/><circle cx="721" cy="39" r="3.6"/><circle cx="6" cy="50" r="3.6"/><circle cx="17" cy="50" r="3.6"/><circle cx="50" cy="50" r="3.6"/><circle cx="61" cy="50" r="3.6"/><circle cx="391" cy="50" r="3.6"/><circle cx="402" cy="50" r="3.6"/><circle cx="413" cy="50" r="3.6"/><circle cx="424" cy="50" r="3.6"/><circle cx="435" cy="50" r="3.6"/><circle cx="446" cy="50" r="3.6"/><circle cx="611" cy="50" r="3.6"/><circle cx="644" cy="50" r="3.6"/><circle cx="677" cy="50" r="3.6"/><circle cx="688" cy="50" r="3.6"/><circle cx="699" cy="50" r="3.6"/><circle cx="710" cy="50" r="3.6"/><circle cx="721" cy="50" r="3.6"/><circle cx="732" cy="50" r="3.6"/><circle cx="743" cy="50" r="3.6"/><circle cx="754" cy="50" r="3.6"/><circle cx="765" cy="50" r="3.6"/><circle cx="798" cy="50" r="3.6"/><circle cx="6" cy="61" r="3.6"/><circle cx="17" cy="61" r="3.6"/><circle cx="28" cy="61" r="3.6"/><circle cx="39" cy="61" r="3.6"/><circle cx="50" cy="61" r="3.6"/><circle cx="61" cy="61" r="3.6"/><circle cx="72" cy="61" r="3.6"/><circle cx="83" cy="61" r="3.6"/><circle cx="94" cy="61" r="3.6"/><circle cx="105" cy="61" r="3.6"/><circle cx="116" cy="61" r="3.6"/><circle cx="391" cy="61" r="3.6"/><circle cx="402" cy="61" r="3.6"/><circle cx="413" cy="61" r="3.6"/><circle cx="424" cy="61" r="3.6"/><circle cx="435" cy="61" r="3.6"/><circle cx="556" cy="61" r="3.6"/><circle cx="567" cy="61" r="3.6"/><circle cx="578" cy="61" r="3.6"/><circle cx="611" cy="61" r="3.6"/><circle cx="622" cy="61" r="3.6"/><circle cx="633" cy="61" r="3.6"/><circle cx="644" cy="61" r="3.6"/><circle cx="655" cy="61" r="3.6"/><circle cx="666" cy="61" r="3.6"/><circle cx="677" cy="61" r="3.6"/><circle cx="688" cy="61" r="3.6"/><circle cx="699" cy="61" r="3.6"/><circle cx="710" cy="61" r="3.6"/><circle cx="721" cy="61" r="3.6"/><circle cx="732" cy="61" r="3.6"/><circle cx="743" cy="61" r="3.6"/><circle cx="754" cy="61" r="3.6"/><circle cx="765" cy="61" r="3.6"/><circle cx="776" cy="61" r="3.6"/><circle cx="787" cy="61" r="3.6"/><circle cx="798" cy="61" r="3.6"/><circle cx="809" cy="61" r="3.6"/><circle cx="820" cy="61" r="3.6"/><circle cx="831" cy="61" r="3.6"/><circle cx="842" cy="61" r="3.6"/><circle cx="853" cy="61" r="3.6"/><circle cx="864" cy="61" r="3.6"/><circle cx="875" cy="61" r="3.6"/><circle cx="886" cy="61" r="3.6"/><circle cx="6" cy="72" r="3.6"/><circle cx="17" cy="72" r="3.6"/><circle cx="28" cy="72" r="3.6"/><circle cx="39" cy="72" r="3.6"/><circle cx="50" cy="72" r="3.6"/><circle cx="61" cy="72" r="3.6"/><circle cx="72" cy="72" r="3.6"/><circle cx="83" cy="72" r="3.6"/><circle cx="94" cy="72" r="3.6"/><circle cx="116" cy="72" r="3.6"/><circle cx="391" cy="72" r="3.6"/><circle cx="402" cy="72" r="3.6"/><circle cx="457" cy="72" r="3.6"/><circle cx="556" cy="72" r="3.6"/><circle cx="567" cy="72" r="3.6"/><circle cx="578" cy="72" r="3.6"/><circle cx="589" cy="72" r="3.6"/><circle cx="600" cy="72" r="3.6"/><circle cx="611" cy="72" r="3.6"/><circle cx="622" cy="72" r="3.6"/><circle cx="633" cy="72" r="3.6"/><circle cx="644" cy="72" r="3.6"/><circle cx="655" cy="72" r="3.6"/><circle cx="666" cy="72" r="3.6"/><circle cx="677" cy="72" r="3.6"/><circle cx="688" cy="72" r="3.6"/><circle cx="699" cy="72" r="3.6"/><circle cx="710" cy="72" r="3.6"/><circle cx="721" cy="72" r="3.6"/><circle cx="732" cy="72" r="3.6"/><circle cx="743" cy="72" r="3.6"/><circle cx="754" cy="72" r="3.6"/><circle cx="765" cy="72" r="3.6"/><circle cx="776" cy="72" r="3.6"/><circle cx="787" cy="72" r="3.6"/><circle cx="798" cy="72" r="3.6"/><circle cx="809" cy="72" r="3.6"/><circle cx="820" cy="72" r="3.6"/><circle cx="831" cy="72" r="3.6"/><circle cx="842" cy="72" r="3.6"/><circle cx="853" cy="72" r="3.6"/><circle cx="864" cy="72" r="3.6"/><circle cx="875" cy="72" r="3.6"/><circle cx="886" cy="72" r="3.6"/><circle cx="6" cy="83" r="3.6"/><circle cx="17" cy="83" r="3.6"/><circle cx="28" cy="83" r="3.6"/><circle cx="50" cy="83" r="3.6"/><circle cx="61" cy="83" r="3.6"/><circle cx="556" cy="83" r="3.6"/><circle cx="567" cy="83" r="3.6"/><circle cx="578" cy="83" r="3.6"/><circle cx="589" cy="83" r="3.6"/><circle cx="600" cy="83" r="3.6"/><circle cx="611" cy="83" r="3.6"/><circle cx="622" cy="83" r="3.6"/><circle cx="633" cy="83" r="3.6"/><circle cx="644" cy="83" r="3.6"/><circle cx="655" cy="83" r="3.6"/><circle cx="666" cy="83" r="3.6"/><circle cx="677" cy="83" r="3.6"/><circle cx="688" cy="83" r="3.6"/><circle cx="699" cy="83" r="3.6"/><circle cx="710" cy="83" r="3.6"/><circle cx="721" cy="83" r="3.6"/><circle cx="732" cy="83" r="3.6"/><circle cx="743" cy="83" r="3.6"/><circle cx="754" cy="83" r="3.6"/><circle cx="765" cy="83" r="3.6"/><circle cx="776" cy="83" r="3.6"/><circle cx="787" cy="83" r="3.6"/><circle cx="798" cy="83" r="3.6"/><circle cx="809" cy="83" r="3.6"/><circle cx="820" cy="83" r="3.6"/><circle cx="831" cy="83" r="3.6"/><circle cx="842" cy="83" r="3.6"/><circle cx="853" cy="83" r="3.6"/><circle cx="875" cy="83" r="3.6"/><circle cx="886" cy="83" r="3.6"/><circle cx="28" cy="94" r="3.6"/><circle cx="556" cy="94" r="3.6"/><circle cx="567" cy="94" r="3.6"/><circle cx="578" cy="94" r="3.6"/><circle cx="589" cy="94" r="3.6"/><circle cx="600" cy="94" r="3.6"/><circle cx="611" cy="94" r="3.6"/><circle cx="622" cy="94" r="3.6"/><circle cx="633" cy="94" r="3.6"/><circle cx="644" cy="94" r="3.6"/><circle cx="655" cy="94" r="3.6"/><circle cx="666" cy="94" r="3.6"/><circle cx="677" cy="94" r="3.6"/><circle cx="688" cy="94" r="3.6"/><circle cx="699" cy="94" r="3.6"/><circle cx="710" cy="94" r="3.6"/><circle cx="721" cy="94" r="3.6"/><circle cx="732" cy="94" r="3.6"/><circle cx="743" cy="94" r="3.6"/><circle cx="754" cy="94" r="3.6"/><circle cx="765" cy="94" r="3.6"/><circle cx="776" cy="94" r="3.6"/><circle cx="787" cy="94" r="3.6"/><circle cx="798" cy="94" r="3.6"/><circle cx="809" cy="94" r="3.6"/><circle cx="820" cy="94" r="3.6"/><circle cx="875" cy="94" r="3.6"/><circle cx="17" cy="105" r="3.6"/><circle cx="567" cy="105" r="3.6"/><circle cx="578" cy="105" r="3.6"/><circle cx="589" cy="105" r="3.6"/><circle cx="600" cy="105" r="3.6"/><circle cx="611" cy="105" r="3.6"/><circle cx="622" cy="105" r="3.6"/><circle cx="633" cy="105" r="3.6"/><circle cx="644" cy="105" r="3.6"/><circle cx="655" cy="105" r="3.6"/><circle cx="666" cy="105" r="3.6"/><circle cx="677" cy="105" r="3.6"/><circle cx="688" cy="105" r="3.6"/><circle cx="699" cy="105" r="3.6"/><circle cx="710" cy="105" r="3.6"/><circle cx="721" cy="105" r="3.6"/><circle cx="732" cy="105" r="3.6"/><circle cx="743" cy="105" r="3.6"/><circle cx="754" cy="105" r="3.6"/><circle cx="765" cy="105" r="3.6"/><circle cx="776" cy="105" r="3.6"/><circle cx="787" cy="105" r="3.6"/><circle cx="798" cy="105" r="3.6"/><circle cx="809" cy="105" r="3.6"/><circle cx="820" cy="105" r="3.6"/><circle cx="831" cy="105" r="3.6"/><circle cx="886" cy="105" r="3.6"/><circle cx="534" cy="116" r="3.6"/><circle cx="545" cy="116" r="3.6"/><circle cx="567" cy="116" r="3.6"/><circle cx="578" cy="116" r="3.6"/><circle cx="589" cy="116" r="3.6"/><circle cx="600" cy="116" r="3.6"/><circle cx="611" cy="116" r="3.6"/><circle cx="622" cy="116" r="3.6"/><circle cx="633" cy="116" r="3.6"/><circle cx="644" cy="116" r="3.6"/><circle cx="655" cy="116" r="3.6"/><circle cx="666" cy="116" r="3.6"/><circle cx="677" cy="116" r="3.6"/><circle cx="688" cy="116" r="3.6"/><circle cx="699" cy="116" r="3.6"/><circle cx="710" cy="116" r="3.6"/><circle cx="721" cy="116" r="3.6"/><circle cx="732" cy="116" r="3.6"/><circle cx="743" cy="116" r="3.6"/><circle cx="754" cy="116" r="3.6"/><circle cx="765" cy="116" r="3.6"/><circle cx="776" cy="116" r="3.6"/><circle cx="787" cy="116" r="3.6"/><circle cx="798" cy="116" r="3.6"/><circle cx="809" cy="116" r="3.6"/><circle cx="820" cy="116" r="3.6"/><circle cx="831" cy="116" r="3.6"/><circle cx="842" cy="116" r="3.6"/><circle cx="853" cy="116" r="3.6"/><circle cx="523" cy="127" r="3.6"/><circle cx="545" cy="127" r="3.6"/><circle cx="556" cy="127" r="3.6"/><circle cx="567" cy="127" r="3.6"/><circle cx="600" cy="127" r="3.6"/><circle cx="611" cy="127" r="3.6"/><circle cx="622" cy="127" r="3.6"/><circle cx="644" cy="127" r="3.6"/><circle cx="655" cy="127" r="3.6"/><circle cx="666" cy="127" r="3.6"/><circle cx="677" cy="127" r="3.6"/><circle cx="688" cy="127" r="3.6"/><circle cx="699" cy="127" r="3.6"/><circle cx="710" cy="127" r="3.6"/><circle cx="721" cy="127" r="3.6"/><circle cx="732" cy="127" r="3.6"/><circle cx="743" cy="127" r="3.6"/><circle cx="754" cy="127" r="3.6"/><circle cx="765" cy="127" r="3.6"/><circle cx="776" cy="127" r="3.6"/><circle cx="787" cy="127" r="3.6"/><circle cx="798" cy="127" r="3.6"/><circle cx="809" cy="127" r="3.6"/><circle cx="820" cy="127" r="3.6"/><circle cx="831" cy="127" r="3.6"/><circle cx="842" cy="127" r="3.6"/><circle cx="556" cy="138" r="3.6"/><circle cx="567" cy="138" r="3.6"/><circle cx="611" cy="138" r="3.6"/><circle cx="622" cy="138" r="3.6"/><circle cx="644" cy="138" r="3.6"/><circle cx="655" cy="138" r="3.6"/><circle cx="666" cy="138" r="3.6"/><circle cx="677" cy="138" r="3.6"/><circle cx="688" cy="138" r="3.6"/><circle cx="699" cy="138" r="3.6"/><circle cx="710" cy="138" r="3.6"/><circle cx="721" cy="138" r="3.6"/><circle cx="732" cy="138" r="3.6"/><circle cx="743" cy="138" r="3.6"/><circle cx="754" cy="138" r="3.6"/><circle cx="765" cy="138" r="3.6"/><circle cx="776" cy="138" r="3.6"/><circle cx="787" cy="138" r="3.6"/><circle cx="798" cy="138" r="3.6"/><circle cx="809" cy="138" r="3.6"/><circle cx="820" cy="138" r="3.6"/><circle cx="831" cy="138" r="3.6"/><circle cx="842" cy="138" r="3.6"/><circle cx="479" cy="149" r="3.6"/><circle cx="556" cy="149" r="3.6"/><circle cx="622" cy="149" r="3.6"/><circle cx="644" cy="149" r="3.6"/><circle cx="655" cy="149" r="3.6"/><circle cx="666" cy="149" r="3.6"/><circle cx="677" cy="149" r="3.6"/><circle cx="688" cy="149" r="3.6"/><circle cx="699" cy="149" r="3.6"/><circle cx="710" cy="149" r="3.6"/><circle cx="721" cy="149" r="3.6"/><circle cx="732" cy="149" r="3.6"/><circle cx="743" cy="149" r="3.6"/><circle cx="754" cy="149" r="3.6"/><circle cx="765" cy="149" r="3.6"/><circle cx="776" cy="149" r="3.6"/><circle cx="787" cy="149" r="3.6"/><circle cx="798" cy="149" r="3.6"/><circle cx="809" cy="149" r="3.6"/><circle cx="831" cy="149" r="3.6"/><circle cx="512" cy="160" r="3.6"/><circle cx="523" cy="160" r="3.6"/><circle cx="600" cy="160" r="3.6"/><circle cx="611" cy="160" r="3.6"/><circle cx="622" cy="160" r="3.6"/><circle cx="633" cy="160" r="3.6"/><circle cx="644" cy="160" r="3.6"/><circle cx="655" cy="160" r="3.6"/><circle cx="666" cy="160" r="3.6"/><circle cx="677" cy="160" r="3.6"/><circle cx="688" cy="160" r="3.6"/><circle cx="699" cy="160" r="3.6"/><circle cx="710" cy="160" r="3.6"/><circle cx="721" cy="160" r="3.6"/><circle cx="732" cy="160" r="3.6"/><circle cx="743" cy="160" r="3.6"/><circle cx="754" cy="160" r="3.6"/><circle cx="765" cy="160" r="3.6"/><circle cx="776" cy="160" r="3.6"/><circle cx="787" cy="160" r="3.6"/><circle cx="798" cy="160" r="3.6"/><circle cx="809" cy="160" r="3.6"/><circle cx="479" cy="171" r="3.6"/><circle cx="490" cy="171" r="3.6"/><circle cx="501" cy="171" r="3.6"/><circle cx="512" cy="171" r="3.6"/><circle cx="523" cy="171" r="3.6"/><circle cx="534" cy="171" r="3.6"/><circle cx="600" cy="171" r="3.6"/><circle cx="611" cy="171" r="3.6"/><circle cx="622" cy="171" r="3.6"/><circle cx="633" cy="171" r="3.6"/><circle cx="644" cy="171" r="3.6"/><circle cx="655" cy="171" r="3.6"/><circle cx="666" cy="171" r="3.6"/><circle cx="677" cy="171" r="3.6"/><circle cx="688" cy="171" r="3.6"/><circle cx="699" cy="171" r="3.6"/><circle cx="721" cy="171" r="3.6"/><circle cx="732" cy="171" r="3.6"/><circle cx="743" cy="171" r="3.6"/><circle cx="754" cy="171" r="3.6"/><circle cx="765" cy="171" r="3.6"/><circle cx="776" cy="171" r="3.6"/><circle cx="787" cy="171" r="3.6"/><circle cx="798" cy="171" r="3.6"/><circle cx="809" cy="171" r="3.6"/><circle cx="820" cy="171" r="3.6"/><circle cx="479" cy="182" r="3.6"/><circle cx="490" cy="182" r="3.6"/><circle cx="501" cy="182" r="3.6"/><circle cx="512" cy="182" r="3.6"/><circle cx="523" cy="182" r="3.6"/><circle cx="534" cy="182" r="3.6"/><circle cx="545" cy="182" r="3.6"/><circle cx="556" cy="182" r="3.6"/><circle cx="567" cy="182" r="3.6"/><circle cx="578" cy="182" r="3.6"/><circle cx="589" cy="182" r="3.6"/><circle cx="622" cy="182" r="3.6"/><circle cx="644" cy="182" r="3.6"/><circle cx="655" cy="182" r="3.6"/><circle cx="666" cy="182" r="3.6"/><circle cx="677" cy="182" r="3.6"/><circle cx="688" cy="182" r="3.6"/><circle cx="721" cy="182" r="3.6"/><circle cx="732" cy="182" r="3.6"/><circle cx="743" cy="182" r="3.6"/><circle cx="754" cy="182" r="3.6"/><circle cx="765" cy="182" r="3.6"/><circle cx="776" cy="182" r="3.6"/><circle cx="787" cy="182" r="3.6"/><circle cx="798" cy="182" r="3.6"/><circle cx="809" cy="182" r="3.6"/><circle cx="820" cy="182" r="3.6"/><circle cx="468" cy="193" r="3.6"/><circle cx="479" cy="193" r="3.6"/><circle cx="490" cy="193" r="3.6"/><circle cx="501" cy="193" r="3.6"/><circle cx="512" cy="193" r="3.6"/><circle cx="523" cy="193" r="3.6"/><circle cx="534" cy="193" r="3.6"/><circle cx="545" cy="193" r="3.6"/><circle cx="556" cy="193" r="3.6"/><circle cx="567" cy="193" r="3.6"/><circle cx="578" cy="193" r="3.6"/><circle cx="589" cy="193" r="3.6"/><circle cx="666" cy="193" r="3.6"/><circle cx="677" cy="193" r="3.6"/><circle cx="688" cy="193" r="3.6"/><circle cx="743" cy="193" r="3.6"/><circle cx="765" cy="193" r="3.6"/><circle cx="776" cy="193" r="3.6"/><circle cx="787" cy="193" r="3.6"/><circle cx="798" cy="193" r="3.6"/><circle cx="809" cy="193" r="3.6"/><circle cx="820" cy="193" r="3.6"/><circle cx="281" cy="204" r="3.6"/><circle cx="457" cy="204" r="3.6"/><circle cx="468" cy="204" r="3.6"/><circle cx="479" cy="204" r="3.6"/><circle cx="490" cy="204" r="3.6"/><circle cx="501" cy="204" r="3.6"/><circle cx="512" cy="204" r="3.6"/><circle cx="523" cy="204" r="3.6"/><circle cx="534" cy="204" r="3.6"/><circle cx="545" cy="204" r="3.6"/><circle cx="556" cy="204" r="3.6"/><circle cx="567" cy="204" r="3.6"/><circle cx="578" cy="204" r="3.6"/><circle cx="589" cy="204" r="3.6"/><circle cx="655" cy="204" r="3.6"/><circle cx="754" cy="204" r="3.6"/><circle cx="765" cy="204" r="3.6"/><circle cx="776" cy="204" r="3.6"/><circle cx="787" cy="204" r="3.6"/><circle cx="798" cy="204" r="3.6"/><circle cx="809" cy="204" r="3.6"/><circle cx="831" cy="204" r="3.6"/><circle cx="303" cy="215" r="3.6"/><circle cx="457" cy="215" r="3.6"/><circle cx="468" cy="215" r="3.6"/><circle cx="479" cy="215" r="3.6"/><circle cx="490" cy="215" r="3.6"/><circle cx="501" cy="215" r="3.6"/><circle cx="512" cy="215" r="3.6"/><circle cx="523" cy="215" r="3.6"/><circle cx="534" cy="215" r="3.6"/><circle cx="545" cy="215" r="3.6"/><circle cx="556" cy="215" r="3.6"/><circle cx="567" cy="215" r="3.6"/><circle cx="578" cy="215" r="3.6"/><circle cx="589" cy="215" r="3.6"/><circle cx="600" cy="215" r="3.6"/><circle cx="655" cy="215" r="3.6"/><circle cx="765" cy="215" r="3.6"/><circle cx="776" cy="215" r="3.6"/><circle cx="787" cy="215" r="3.6"/><circle cx="248" cy="226" r="3.6"/><circle cx="457" cy="226" r="3.6"/><circle cx="468" cy="226" r="3.6"/><circle cx="479" cy="226" r="3.6"/><circle cx="490" cy="226" r="3.6"/><circle cx="501" cy="226" r="3.6"/><circle cx="512" cy="226" r="3.6"/><circle cx="523" cy="226" r="3.6"/><circle cx="534" cy="226" r="3.6"/><circle cx="545" cy="226" r="3.6"/><circle cx="556" cy="226" r="3.6"/><circle cx="567" cy="226" r="3.6"/><circle cx="578" cy="226" r="3.6"/><circle cx="589" cy="226" r="3.6"/><circle cx="600" cy="226" r="3.6"/><circle cx="622" cy="226" r="3.6"/><circle cx="633" cy="226" r="3.6"/><circle cx="644" cy="226" r="3.6"/><circle cx="765" cy="226" r="3.6"/><circle cx="776" cy="226" r="3.6"/><circle cx="787" cy="226" r="3.6"/><circle cx="798" cy="226" r="3.6"/><circle cx="259" cy="237" r="3.6"/><circle cx="457" cy="237" r="3.6"/><circle cx="468" cy="237" r="3.6"/><circle cx="479" cy="237" r="3.6"/><circle cx="490" cy="237" r="3.6"/><circle cx="501" cy="237" r="3.6"/><circle cx="512" cy="237" r="3.6"/><circle cx="523" cy="237" r="3.6"/><circle cx="534" cy="237" r="3.6"/><circle cx="545" cy="237" r="3.6"/><circle cx="556" cy="237" r="3.6"/><circle cx="567" cy="237" r="3.6"/><circle cx="578" cy="237" r="3.6"/><circle cx="589" cy="237" r="3.6"/><circle cx="600" cy="237" r="3.6"/><circle cx="611" cy="237" r="3.6"/><circle cx="776" cy="237" r="3.6"/><circle cx="787" cy="237" r="3.6"/><circle cx="798" cy="237" r="3.6"/><circle cx="270" cy="248" r="3.6"/><circle cx="281" cy="248" r="3.6"/><circle cx="292" cy="248" r="3.6"/><circle cx="303" cy="248" r="3.6"/><circle cx="314" cy="248" r="3.6"/><circle cx="325" cy="248" r="3.6"/><circle cx="468" cy="248" r="3.6"/><circle cx="479" cy="248" r="3.6"/><circle cx="490" cy="248" r="3.6"/><circle cx="501" cy="248" r="3.6"/><circle cx="512" cy="248" r="3.6"/><circle cx="523" cy="248" r="3.6"/><circle cx="534" cy="248" r="3.6"/><circle cx="545" cy="248" r="3.6"/><circle cx="556" cy="248" r="3.6"/><circle cx="567" cy="248" r="3.6"/><circle cx="578" cy="248" r="3.6"/><circle cx="589" cy="248" r="3.6"/><circle cx="600" cy="248" r="3.6"/><circle cx="611" cy="248" r="3.6"/><circle cx="622" cy="248" r="3.6"/><circle cx="633" cy="248" r="3.6"/><circle cx="776" cy="248" r="3.6"/><circle cx="831" cy="248" r="3.6"/><circle cx="853" cy="248" r="3.6"/><circle cx="292" cy="259" r="3.6"/><circle cx="303" cy="259" r="3.6"/><circle cx="314" cy="259" r="3.6"/><circle cx="325" cy="259" r="3.6"/><circle cx="336" cy="259" r="3.6"/><circle cx="347" cy="259" r="3.6"/><circle cx="479" cy="259" r="3.6"/><circle cx="490" cy="259" r="3.6"/><circle cx="501" cy="259" r="3.6"/><circle cx="523" cy="259" r="3.6"/><circle cx="534" cy="259" r="3.6"/><circle cx="545" cy="259" r="3.6"/><circle cx="556" cy="259" r="3.6"/><circle cx="567" cy="259" r="3.6"/><circle cx="578" cy="259" r="3.6"/><circle cx="589" cy="259" r="3.6"/><circle cx="600" cy="259" r="3.6"/><circle cx="611" cy="259" r="3.6"/><circle cx="622" cy="259" r="3.6"/><circle cx="633" cy="259" r="3.6"/><circle cx="281" cy="270" r="3.6"/><circle cx="292" cy="270" r="3.6"/><circle cx="303" cy="270" r="3.6"/><circle cx="314" cy="270" r="3.6"/><circle cx="336" cy="270" r="3.6"/><circle cx="347" cy="270" r="3.6"/><circle cx="534" cy="270" r="3.6"/><circle cx="545" cy="270" r="3.6"/><circle cx="556" cy="270" r="3.6"/><circle cx="567" cy="270" r="3.6"/><circle cx="578" cy="270" r="3.6"/><circle cx="589" cy="270" r="3.6"/><circle cx="600" cy="270" r="3.6"/><circle cx="611" cy="270" r="3.6"/><circle cx="622" cy="270" r="3.6"/><circle cx="776" cy="270" r="3.6"/><circle cx="831" cy="270" r="3.6"/><circle cx="281" cy="281" r="3.6"/><circle cx="292" cy="281" r="3.6"/><circle cx="303" cy="281" r="3.6"/><circle cx="534" cy="281" r="3.6"/><circle cx="545" cy="281" r="3.6"/><circle cx="556" cy="281" r="3.6"/><circle cx="567" cy="281" r="3.6"/><circle cx="578" cy="281" r="3.6"/><circle cx="589" cy="281" r="3.6"/><circle cx="600" cy="281" r="3.6"/><circle cx="611" cy="281" r="3.6"/><circle cx="787" cy="281" r="3.6"/><circle cx="809" cy="281" r="3.6"/><circle cx="820" cy="281" r="3.6"/><circle cx="875" cy="281" r="3.6"/><circle cx="281" cy="292" r="3.6"/><circle cx="292" cy="292" r="3.6"/><circle cx="534" cy="292" r="3.6"/><circle cx="545" cy="292" r="3.6"/><circle cx="556" cy="292" r="3.6"/><circle cx="567" cy="292" r="3.6"/><circle cx="578" cy="292" r="3.6"/><circle cx="589" cy="292" r="3.6"/><circle cx="600" cy="292" r="3.6"/><circle cx="611" cy="292" r="3.6"/><circle cx="886" cy="292" r="3.6"/><circle cx="897" cy="292" r="3.6"/><circle cx="908" cy="292" r="3.6"/><circle cx="930" cy="292" r="3.6"/><circle cx="281" cy="303" r="3.6"/><circle cx="292" cy="303" r="3.6"/><circle cx="545" cy="303" r="3.6"/><circle cx="556" cy="303" r="3.6"/><circle cx="567" cy="303" r="3.6"/><circle cx="578" cy="303" r="3.6"/><circle cx="589" cy="303" r="3.6"/><circle cx="600" cy="303" r="3.6"/><circle cx="809" cy="303" r="3.6"/><circle cx="897" cy="303" r="3.6"/><circle cx="908" cy="303" r="3.6"/><circle cx="292" cy="314" r="3.6"/><circle cx="303" cy="314" r="3.6"/><circle cx="314" cy="314" r="3.6"/><circle cx="545" cy="314" r="3.6"/><circle cx="556" cy="314" r="3.6"/><circle cx="567" cy="314" r="3.6"/><circle cx="578" cy="314" r="3.6"/><circle cx="589" cy="314" r="3.6"/><circle cx="600" cy="314" r="3.6"/><circle cx="611" cy="314" r="3.6"/><circle cx="292" cy="325" r="3.6"/><circle cx="303" cy="325" r="3.6"/><circle cx="314" cy="325" r="3.6"/><circle cx="325" cy="325" r="3.6"/><circle cx="545" cy="325" r="3.6"/><circle cx="556" cy="325" r="3.6"/><circle cx="567" cy="325" r="3.6"/><circle cx="578" cy="325" r="3.6"/><circle cx="589" cy="325" r="3.6"/><circle cx="600" cy="325" r="3.6"/><circle cx="611" cy="325" r="3.6"/><circle cx="303" cy="336" r="3.6"/><circle cx="314" cy="336" r="3.6"/><circle cx="325" cy="336" r="3.6"/><circle cx="336" cy="336" r="3.6"/><circle cx="534" cy="336" r="3.6"/><circle cx="545" cy="336" r="3.6"/><circle cx="556" cy="336" r="3.6"/><circle cx="567" cy="336" r="3.6"/><circle cx="578" cy="336" r="3.6"/><circle cx="589" cy="336" r="3.6"/><circle cx="600" cy="336" r="3.6"/><circle cx="633" cy="336" r="3.6"/><circle cx="314" cy="347" r="3.6"/><circle cx="325" cy="347" r="3.6"/><circle cx="336" cy="347" r="3.6"/><circle cx="545" cy="347" r="3.6"/><circle cx="556" cy="347" r="3.6"/><circle cx="567" cy="347" r="3.6"/><circle cx="578" cy="347" r="3.6"/><circle cx="589" cy="347" r="3.6"/><circle cx="622" cy="347" r="3.6"/><circle cx="633" cy="347" r="3.6"/><circle cx="347" cy="358" r="3.6"/><circle cx="545" cy="358" r="3.6"/><circle cx="556" cy="358" r="3.6"/><circle cx="567" cy="358" r="3.6"/><circle cx="589" cy="358" r="3.6"/><circle cx="622" cy="358" r="3.6"/><circle cx="545" cy="369" r="3.6"/><circle cx="17" cy="402" r="3.6"/><circle cx="963" cy="402" r="3.6"/><circle cx="17" cy="413" r="3.6"/><circle cx="952" cy="413" r="3.6"/><circle cx="17" cy="424" r="3.6"/><circle cx="930" cy="424" r="3.6"/><circle cx="358" cy="446" r="3.6"/></g><g fill="#5A5DA8"><circle cx="325" cy="28" r="3.6"/><circle cx="336" cy="28" r="3.6"/><circle cx="347" cy="28" r="3.6"/><circle cx="358" cy="28" r="3.6"/><circle cx="369" cy="28" r="3.6"/><circle cx="259" cy="39" r="3.6"/><circle cx="303" cy="39" r="3.6"/><circle cx="314" cy="39" r="3.6"/><circle cx="325" cy="39" r="3.6"/><circle cx="336" cy="39" r="3.6"/><circle cx="974" cy="39" r="3.6"/><circle cx="996" cy="39" r="3.6"/><circle cx="248" cy="50" r="3.6"/><circle cx="259" cy="50" r="3.6"/><circle cx="270" cy="50" r="3.6"/><circle cx="281" cy="50" r="3.6"/><circle cx="292" cy="50" r="3.6"/><circle cx="303" cy="50" r="3.6"/><circle cx="314" cy="50" r="3.6"/><circle cx="325" cy="50" r="3.6"/><circle cx="996" cy="50" r="3.6"/><circle cx="149" cy="61" r="3.6"/><circle cx="160" cy="61" r="3.6"/><circle cx="171" cy="61" r="3.6"/><circle cx="182" cy="61" r="3.6"/><circle cx="193" cy="61" r="3.6"/><circle cx="204" cy="61" r="3.6"/><circle cx="215" cy="61" r="3.6"/><circle cx="226" cy="61" r="3.6"/><circle cx="237" cy="61" r="3.6"/><circle cx="248" cy="61" r="3.6"/><circle cx="270" cy="61" r="3.6"/><circle cx="292" cy="61" r="3.6"/><circle cx="303" cy="61" r="3.6"/><circle cx="347" cy="61" r="3.6"/><circle cx="545" cy="61" r="3.6"/><circle cx="919" cy="61" r="3.6"/><circle cx="930" cy="61" r="3.6"/><circle cx="941" cy="61" r="3.6"/><circle cx="952" cy="61" r="3.6"/><circle cx="963" cy="61" r="3.6"/><circle cx="974" cy="61" r="3.6"/><circle cx="985" cy="61" r="3.6"/><circle cx="996" cy="61" r="3.6"/><circle cx="149" cy="72" r="3.6"/><circle cx="160" cy="72" r="3.6"/><circle cx="171" cy="72" r="3.6"/><circle cx="182" cy="72" r="3.6"/><circle cx="193" cy="72" r="3.6"/><circle cx="204" cy="72" r="3.6"/><circle cx="215" cy="72" r="3.6"/><circle cx="226" cy="72" r="3.6"/><circle cx="237" cy="72" r="3.6"/><circle cx="248" cy="72" r="3.6"/><circle cx="259" cy="72" r="3.6"/><circle cx="270" cy="72" r="3.6"/><circle cx="281" cy="72" r="3.6"/><circle cx="292" cy="72" r="3.6"/><circle cx="303" cy="72" r="3.6"/><circle cx="314" cy="72" r="3.6"/><circle cx="347" cy="72" r="3.6"/><circle cx="534" cy="72" r="3.6"/><circle cx="545" cy="72" r="3.6"/><circle cx="952" cy="72" r="3.6"/><circle cx="963" cy="72" r="3.6"/><circle cx="974" cy="72" r="3.6"/><circle cx="985" cy="72" r="3.6"/><circle cx="996" cy="72" r="3.6"/><circle cx="127" cy="83" r="3.6"/><circle cx="138" cy="83" r="3.6"/><circle cx="149" cy="83" r="3.6"/><circle cx="160" cy="83" r="3.6"/><circle cx="171" cy="83" r="3.6"/><circle cx="182" cy="83" r="3.6"/><circle cx="193" cy="83" r="3.6"/><circle cx="204" cy="83" r="3.6"/><circle cx="215" cy="83" r="3.6"/><circle cx="226" cy="83" r="3.6"/><circle cx="237" cy="83" r="3.6"/><circle cx="248" cy="83" r="3.6"/><circle cx="259" cy="83" r="3.6"/><circle cx="270" cy="83" r="3.6"/><circle cx="281" cy="83" r="3.6"/><circle cx="325" cy="83" r="3.6"/><circle cx="336" cy="83" r="3.6"/><circle cx="523" cy="83" r="3.6"/><circle cx="534" cy="83" r="3.6"/><circle cx="952" cy="83" r="3.6"/><circle cx="963" cy="83" r="3.6"/><circle cx="974" cy="83" r="3.6"/><circle cx="985" cy="83" r="3.6"/><circle cx="996" cy="83" r="3.6"/><circle cx="127" cy="94" r="3.6"/><circle cx="138" cy="94" r="3.6"/><circle cx="193" cy="94" r="3.6"/><circle cx="204" cy="94" r="3.6"/><circle cx="215" cy="94" r="3.6"/><circle cx="226" cy="94" r="3.6"/><circle cx="237" cy="94" r="3.6"/><circle cx="248" cy="94" r="3.6"/><circle cx="259" cy="94" r="3.6"/><circle cx="270" cy="94" r="3.6"/><circle cx="281" cy="94" r="3.6"/><circle cx="325" cy="94" r="3.6"/><circle cx="336" cy="94" r="3.6"/><circle cx="347" cy="94" r="3.6"/><circle cx="490" cy="94" r="3.6"/><circle cx="523" cy="94" r="3.6"/><circle cx="534" cy="94" r="3.6"/><circle cx="985" cy="94" r="3.6"/><circle cx="182" cy="105" r="3.6"/><circle cx="193" cy="105" r="3.6"/><circle cx="204" cy="105" r="3.6"/><circle cx="215" cy="105" r="3.6"/><circle cx="226" cy="105" r="3.6"/><circle cx="237" cy="105" r="3.6"/><circle cx="248" cy="105" r="3.6"/><circle cx="259" cy="105" r="3.6"/><circle cx="270" cy="105" r="3.6"/><circle cx="281" cy="105" r="3.6"/><circle cx="292" cy="105" r="3.6"/><circle cx="314" cy="105" r="3.6"/><circle cx="325" cy="105" r="3.6"/><circle cx="336" cy="105" r="3.6"/><circle cx="347" cy="105" r="3.6"/><circle cx="358" cy="105" r="3.6"/><circle cx="479" cy="105" r="3.6"/><circle cx="490" cy="105" r="3.6"/><circle cx="523" cy="105" r="3.6"/><circle cx="534" cy="105" r="3.6"/><circle cx="545" cy="105" r="3.6"/><circle cx="556" cy="105" r="3.6"/><circle cx="204" cy="116" r="3.6"/><circle cx="215" cy="116" r="3.6"/><circle cx="226" cy="116" r="3.6"/><circle cx="237" cy="116" r="3.6"/><circle cx="248" cy="116" r="3.6"/><circle cx="259" cy="116" r="3.6"/><circle cx="270" cy="116" r="3.6"/><circle cx="281" cy="116" r="3.6"/><circle cx="292" cy="116" r="3.6"/><circle cx="303" cy="116" r="3.6"/><circle cx="314" cy="116" r="3.6"/><circle cx="325" cy="116" r="3.6"/><circle cx="358" cy="116" r="3.6"/><circle cx="512" cy="116" r="3.6"/><circle cx="523" cy="116" r="3.6"/><circle cx="556" cy="116" r="3.6"/><circle cx="193" cy="127" r="3.6"/><circle cx="204" cy="127" r="3.6"/><circle cx="215" cy="127" r="3.6"/><circle cx="226" cy="127" r="3.6"/><circle cx="237" cy="127" r="3.6"/><circle cx="248" cy="127" r="3.6"/><circle cx="259" cy="127" r="3.6"/><circle cx="270" cy="127" r="3.6"/><circle cx="281" cy="127" r="3.6"/><circle cx="292" cy="127" r="3.6"/><circle cx="303" cy="127" r="3.6"/><circle cx="314" cy="127" r="3.6"/><circle cx="325" cy="127" r="3.6"/><circle cx="336" cy="127" r="3.6"/><circle cx="347" cy="127" r="3.6"/><circle cx="501" cy="127" r="3.6"/><circle cx="512" cy="127" r="3.6"/><circle cx="534" cy="127" r="3.6"/><circle cx="182" cy="138" r="3.6"/><circle cx="193" cy="138" r="3.6"/><circle cx="204" cy="138" r="3.6"/><circle cx="215" cy="138" r="3.6"/><circle cx="226" cy="138" r="3.6"/><circle cx="237" cy="138" r="3.6"/><circle cx="248" cy="138" r="3.6"/><circle cx="259" cy="138" r="3.6"/><circle cx="270" cy="138" r="3.6"/><circle cx="281" cy="138" r="3.6"/><circle cx="292" cy="138" r="3.6"/><circle cx="303" cy="138" r="3.6"/><circle cx="314" cy="138" r="3.6"/><circle cx="479" cy="138" r="3.6"/><circle cx="490" cy="138" r="3.6"/><circle cx="501" cy="138" r="3.6"/><circle cx="534" cy="138" r="3.6"/><circle cx="864" cy="138" r="3.6"/><circle cx="182" cy="149" r="3.6"/><circle cx="193" cy="149" r="3.6"/><circle cx="204" cy="149" r="3.6"/><circle cx="215" cy="149" r="3.6"/><circle cx="226" cy="149" r="3.6"/><circle cx="237" cy="149" r="3.6"/><circle cx="248" cy="149" r="3.6"/><circle cx="259" cy="149" r="3.6"/><circle cx="270" cy="149" r="3.6"/><circle cx="281" cy="149" r="3.6"/><circle cx="292" cy="149" r="3.6"/><circle cx="303" cy="149" r="3.6"/><circle cx="490" cy="149" r="3.6"/><circle cx="523" cy="149" r="3.6"/><circle cx="578" cy="149" r="3.6"/><circle cx="589" cy="149" r="3.6"/><circle cx="600" cy="149" r="3.6"/><circle cx="611" cy="149" r="3.6"/><circle cx="182" cy="160" r="3.6"/><circle cx="193" cy="160" r="3.6"/><circle cx="204" cy="160" r="3.6"/><circle cx="215" cy="160" r="3.6"/><circle cx="226" cy="160" r="3.6"/><circle cx="237" cy="160" r="3.6"/><circle cx="248" cy="160" r="3.6"/><circle cx="259" cy="160" r="3.6"/><circle cx="270" cy="160" r="3.6"/><circle cx="281" cy="160" r="3.6"/><circle cx="292" cy="160" r="3.6"/><circle cx="864" cy="160" r="3.6"/><circle cx="193" cy="171" r="3.6"/><circle cx="204" cy="171" r="3.6"/><circle cx="215" cy="171" r="3.6"/><circle cx="226" cy="171" r="3.6"/><circle cx="237" cy="171" r="3.6"/><circle cx="248" cy="171" r="3.6"/><circle cx="259" cy="171" r="3.6"/><circle cx="270" cy="171" r="3.6"/><circle cx="281" cy="171" r="3.6"/><circle cx="710" cy="171" r="3.6"/><circle cx="193" cy="182" r="3.6"/><circle cx="204" cy="182" r="3.6"/><circle cx="215" cy="182" r="3.6"/><circle cx="226" cy="182" r="3.6"/><circle cx="237" cy="182" r="3.6"/><circle cx="259" cy="182" r="3.6"/><circle cx="281" cy="182" r="3.6"/><circle cx="600" cy="182" r="3.6"/><circle cx="611" cy="182" r="3.6"/><circle cx="699" cy="182" r="3.6"/><circle cx="710" cy="182" r="3.6"/><circle cx="204" cy="193" r="3.6"/><circle cx="215" cy="193" r="3.6"/><circle cx="226" cy="193" r="3.6"/><circle cx="281" cy="193" r="3.6"/><circle cx="600" cy="193" r="3.6"/><circle cx="611" cy="193" r="3.6"/><circle cx="622" cy="193" r="3.6"/><circle cx="633" cy="193" r="3.6"/><circle cx="699" cy="193" r="3.6"/><circle cx="710" cy="193" r="3.6"/><circle cx="721" cy="193" r="3.6"/><circle cx="732" cy="193" r="3.6"/><circle cx="754" cy="193" r="3.6"/><circle cx="215" cy="204" r="3.6"/><circle cx="226" cy="204" r="3.6"/><circle cx="611" cy="204" r="3.6"/><circle cx="622" cy="204" r="3.6"/><circle cx="633" cy="204" r="3.6"/><circle cx="644" cy="204" r="3.6"/><circle cx="699" cy="204" r="3.6"/><circle cx="710" cy="204" r="3.6"/><circle cx="721" cy="204" r="3.6"/><circle cx="732" cy="204" r="3.6"/><circle cx="743" cy="204" r="3.6"/><circle cx="72" cy="215" r="3.6"/><circle cx="215" cy="215" r="3.6"/><circle cx="226" cy="215" r="3.6"/><circle cx="622" cy="215" r="3.6"/><circle cx="633" cy="215" r="3.6"/><circle cx="644" cy="215" r="3.6"/><circle cx="710" cy="215" r="3.6"/><circle cx="721" cy="215" r="3.6"/><circle cx="732" cy="215" r="3.6"/><circle cx="710" cy="226" r="3.6"/><circle cx="721" cy="226" r="3.6"/><circle cx="710" cy="237" r="3.6"/><circle cx="721" cy="237" r="3.6"/><circle cx="721" cy="248" r="3.6"/><circle cx="787" cy="259" r="3.6"/><circle cx="831" cy="259" r="3.6"/><circle cx="325" cy="270" r="3.6"/><circle cx="358" cy="270" r="3.6"/><circle cx="787" cy="270" r="3.6"/><circle cx="820" cy="270" r="3.6"/><circle cx="314" cy="281" r="3.6"/><circle cx="325" cy="281" r="3.6"/><circle cx="336" cy="281" r="3.6"/><circle cx="347" cy="281" r="3.6"/><circle cx="358" cy="281" r="3.6"/><circle cx="369" cy="281" r="3.6"/><circle cx="303" cy="292" r="3.6"/><circle cx="314" cy="292" r="3.6"/><circle cx="325" cy="292" r="3.6"/><circle cx="336" cy="292" r="3.6"/><circle cx="347" cy="292" r="3.6"/><circle cx="358" cy="292" r="3.6"/><circle cx="369" cy="292" r="3.6"/><circle cx="380" cy="292" r="3.6"/><circle cx="391" cy="292" r="3.6"/><circle cx="303" cy="303" r="3.6"/><circle cx="314" cy="303" r="3.6"/><circle cx="325" cy="303" r="3.6"/><circle cx="336" cy="303" r="3.6"/><circle cx="347" cy="303" r="3.6"/><circle cx="358" cy="303" r="3.6"/><circle cx="369" cy="303" r="3.6"/><circle cx="380" cy="303" r="3.6"/><circle cx="391" cy="303" r="3.6"/><circle cx="402" cy="303" r="3.6"/><circle cx="325" cy="314" r="3.6"/><circle cx="336" cy="314" r="3.6"/><circle cx="347" cy="314" r="3.6"/><circle cx="358" cy="314" r="3.6"/><circle cx="369" cy="314" r="3.6"/><circle cx="380" cy="314" r="3.6"/><circle cx="391" cy="314" r="3.6"/><circle cx="336" cy="325" r="3.6"/><circle cx="347" cy="325" r="3.6"/><circle cx="358" cy="325" r="3.6"/><circle cx="369" cy="325" r="3.6"/><circle cx="380" cy="325" r="3.6"/><circle cx="391" cy="325" r="3.6"/><circle cx="853" cy="325" r="3.6"/><circle cx="864" cy="325" r="3.6"/><circle cx="875" cy="325" r="3.6"/><circle cx="897" cy="325" r="3.6"/><circle cx="347" cy="336" r="3.6"/><circle cx="358" cy="336" r="3.6"/><circle cx="369" cy="336" r="3.6"/><circle cx="380" cy="336" r="3.6"/><circle cx="391" cy="336" r="3.6"/><circle cx="842" cy="336" r="3.6"/><circle cx="853" cy="336" r="3.6"/><circle cx="864" cy="336" r="3.6"/><circle cx="875" cy="336" r="3.6"/><circle cx="886" cy="336" r="3.6"/><circle cx="897" cy="336" r="3.6"/><circle cx="347" cy="347" r="3.6"/><circle cx="358" cy="347" r="3.6"/><circle cx="369" cy="347" r="3.6"/><circle cx="380" cy="347" r="3.6"/><circle cx="820" cy="347" r="3.6"/><circle cx="831" cy="347" r="3.6"/><circle cx="842" cy="347" r="3.6"/><circle cx="853" cy="347" r="3.6"/><circle cx="864" cy="347" r="3.6"/><circle cx="875" cy="347" r="3.6"/><circle cx="886" cy="347" r="3.6"/><circle cx="897" cy="347" r="3.6"/><circle cx="908" cy="347" r="3.6"/><circle cx="314" cy="358" r="3.6"/><circle cx="325" cy="358" r="3.6"/><circle cx="336" cy="358" r="3.6"/><circle cx="358" cy="358" r="3.6"/><circle cx="369" cy="358" r="3.6"/><circle cx="578" cy="358" r="3.6"/><circle cx="820" cy="358" r="3.6"/><circle cx="831" cy="358" r="3.6"/><circle cx="842" cy="358" r="3.6"/><circle cx="853" cy="358" r="3.6"/><circle cx="864" cy="358" r="3.6"/><circle cx="875" cy="358" r="3.6"/><circle cx="886" cy="358" r="3.6"/><circle cx="897" cy="358" r="3.6"/><circle cx="908" cy="358" r="3.6"/><circle cx="314" cy="369" r="3.6"/><circle cx="325" cy="369" r="3.6"/><circle cx="336" cy="369" r="3.6"/><circle cx="347" cy="369" r="3.6"/><circle cx="358" cy="369" r="3.6"/><circle cx="556" cy="369" r="3.6"/><circle cx="567" cy="369" r="3.6"/><circle cx="578" cy="369" r="3.6"/><circle cx="820" cy="369" r="3.6"/><circle cx="831" cy="369" r="3.6"/><circle cx="842" cy="369" r="3.6"/><circle cx="853" cy="369" r="3.6"/><circle cx="864" cy="369" r="3.6"/><circle cx="875" cy="369" r="3.6"/><circle cx="886" cy="369" r="3.6"/><circle cx="897" cy="369" r="3.6"/><circle cx="908" cy="369" r="3.6"/><circle cx="314" cy="380" r="3.6"/><circle cx="325" cy="380" r="3.6"/><circle cx="336" cy="380" r="3.6"/><circle cx="347" cy="380" r="3.6"/><circle cx="358" cy="380" r="3.6"/><circle cx="556" cy="380" r="3.6"/><circle cx="567" cy="380" r="3.6"/><circle cx="578" cy="380" r="3.6"/><circle cx="820" cy="380" r="3.6"/><circle cx="831" cy="380" r="3.6"/><circle cx="842" cy="380" r="3.6"/><circle cx="853" cy="380" r="3.6"/><circle cx="864" cy="380" r="3.6"/><circle cx="875" cy="380" r="3.6"/><circle cx="886" cy="380" r="3.6"/><circle cx="897" cy="380" r="3.6"/><circle cx="908" cy="380" r="3.6"/><circle cx="314" cy="391" r="3.6"/><circle cx="325" cy="391" r="3.6"/><circle cx="336" cy="391" r="3.6"/><circle cx="809" cy="391" r="3.6"/><circle cx="875" cy="391" r="3.6"/><circle cx="886" cy="391" r="3.6"/><circle cx="897" cy="391" r="3.6"/><circle cx="314" cy="402" r="3.6"/><circle cx="325" cy="402" r="3.6"/><circle cx="336" cy="402" r="3.6"/><circle cx="347" cy="402" r="3.6"/><circle cx="875" cy="402" r="3.6"/><circle cx="886" cy="402" r="3.6"/><circle cx="314" cy="413" r="3.6"/><circle cx="325" cy="413" r="3.6"/><circle cx="875" cy="413" r="3.6"/><circle cx="314" cy="424" r="3.6"/><circle cx="325" cy="424" r="3.6"/><circle cx="314" cy="435" r="3.6"/><circle cx="325" cy="435" r="3.6"/><circle cx="325" cy="446" r="3.6"/><circle cx="336" cy="457" r="3.6"/></g><g fill="none" stroke="#9A9DFF" stroke-width="1.6" stroke-linecap="round" opacity="0.9"><path d="M489,102 Q399,57 309,145"/><path d="M489,102 Q393,54 298,135"/><path d="M489,102 Q358,36 226,214"/><path d="M489,102 Q435,75 382,352"/><path d="M489,102 Q417,66 345,390"/><path d="M489,102 Q533,80 576,363"/><path d="M489,102 Q570,61 651,195"/><path d="M489,102 Q595,49 701,215"/><path d="M489,102 Q651,21 814,205"/><path d="M489,102 Q641,26 792,273"/><path d="M489,102 Q679,7 869,161"/><path d="M489,102 Q695,-1 902,388"/></g><g fill="#9A9DFF" stroke="#0B0C10" stroke-width="2"><circle cx="309" cy="145" r="5"/><circle cx="298" cy="135" r="5"/><circle cx="226" cy="214" r="5"/><circle cx="382" cy="352" r="5"/><circle cx="345" cy="390" r="5"/><circle cx="576" cy="363" r="5"/><circle cx="651" cy="195" r="5"/><circle cx="701" cy="215" r="5"/><circle cx="814" cy="205" r="5"/><circle cx="792" cy="273" r="5"/><circle cx="869" cy="161" r="5"/><circle cx="902" cy="388" r="5"/></g><circle cx="489" cy="102" r="14" fill="none" stroke="#F4F4F1" stroke-width="1.5"/><circle cx="489" cy="102" r="7" fill="#F4F4F1"/><text x="473" y="84" text-anchor="end" style="font-family: Inter, sans-serif; font-size: 15px; font-weight: 600" fill="#F4F4F1">RBHQ · Isle of Man</text></svg>
+</figure>
+<div style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 20px; padding: 36px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px 0">
+<div style="padding: 8px 28px 8px 0; border-right: 1px solid #3A3D4E"><p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 52px; letter-spacing: -1.5px; line-height: 1.1">$2bn+</p><p style="margin: 6px 0 0; color: #A9ABB6">turnover processed across global markets</p></div>
+<div style="padding: 8px 28px; border-right: 1px solid #3A3D4E"><p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 52px; letter-spacing: -1.5px; line-height: 1.1">15%+</p><p style="margin: 6px 0 0; color: #A9ABB6">GGR / hold / margin / yield</p></div>
+<div style="padding: 8px 28px; border-right: 1px solid #3A3D4E"><p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 52px; letter-spacing: -1.5px; line-height: 1.1">12%+</p><p style="margin: 6px 0 0; color: #A9ABB6">NGR / hold / margin / yield</p></div>
+<div style="padding: 8px 0 8px 28px"><p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 52px; letter-spacing: -1.5px; line-height: 1.1">300k</p><p style="margin: 6px 0 0; color: #A9ABB6">racing events a year, 30 countries</p></div>
+</div>
+</section>
 
-  <!-- client section -->
-  <section class="client_section layout_padding">
-    <div class="container">
-      <div class="heading_container heading_center">
-        <h2>Testimonials</h2>
-      </div>
-      <div class="testimonials-container">
-        <div class="testimonial fade">
-          <div class="testimonial-content">
-            <div class="img-box">
-              <img src="images/colossalbet_logo.jpg" alt="Client 1">
-            </div>
-            <div class="detail-box">
-              <h5>Mark Ryman</h5>
-              <p class="role">Managing Director, Licensee</p>
-              <p class="quote">"I was RacebookHQ's first client launching in March 2021. For the past 4 years they have managed over $500m of Turnover for my business, as my key partner.
-                InForm Connect now helps Colossalbet connect to a higher level of performance, by driving cost efficiency and scalable revenue growth, by leveraging News Corps unique insights into 17 million unique customers in Australia on their Intent Connect platform."</p>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial fade">
-          <div class="testimonial-content">
-            <div class="img-box">
-              <img src="images/Stake_logo.svg" alt="Client 2">
-            </div>
-            <div class="detail-box">
-              <h5>Liam Robinson</h5>
-              <p class="role">Trading Manager</p>
-              <p class="quote">"We selected RacebookHQ as our Racing Managed Trading Service partner, in 2024 and launched our racing product globally on the Stake platform in mid 2024 It has been a great success, and they made implementation of complicated product easy and seamless, with their expertise and knowledge.
-                Their understanding of pricing individual markets leveraging their fundamental and technical models when combined with their profiling of customers is world class and has led to a successful launch of our racing product globally with great yields. They bet by bet settlement functionality that they provided was a key value proposition and negated the need to go with a separate IFRAME solution that would have delivered an inferior user experience."</p>
-            </div>
-          </div>
-        </div>
-        <div class="dots-container">
-          <span class="dot"></span>
-          <span class="dot"></span>
-        </div>
-      </div>
-    </div>
-  </section>
+<!-- SECTION: Products (three feeds) -->
+<section id="products" style="border-top: 1px solid #3A3D4E">
+<div style="max-width: 1240px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 72px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 720px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #9A9DFF">Products</p>
+<h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.08; letter-spacing: -1.5px">Three feeds. One API.<br>No lock-in.</h2>
+<p style="margin: 0; color: #A9ABB6; font-size: 19px">Racing, greyhounds and harness, 24/7: take the one you need and add the rest as it proves out.</p>
+</div>
 
-  <!-- footer section -->
-  <footer class="footer_section">
-    <div class="container">
-      <div class="footer_content">
-        <div class="footer_logo">
-          <img src="images/RBHQ Logo 512px.png" alt="RacebookHQ Logo" height="50">
-          <h3>RacebookHQ</h3>
-        </div>
-        <div class="footer_links">
-          <div class="footer_column">
-            <h4>Company</h4>
-            <ul>
-              <li><a href="#features">Features</a></li>
-              <li><a href="#solution">Solution</a></li>
-              <li><a href="#about">Benefits</a></li>
-              <li><a href="#product">Contact Us</a></li>
-            </ul>
-          </div>
-          <div class="footer_column">
-            <h4>Resources</h4>
-            <ul>
-              <li><a href="https://rbhqdocs.racebookhq.com/" target="_blank">Developer Docs <br>(Requires Password)<br></a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="footer_bottom">
-        <p>&copy; 2025 RacebookHQ. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
+<article style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 22px; padding: 40px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9A9DFF; background: #1E2033; padding: 4px 10px; border-radius: 6px">RDC · FEED 01</span>
+<h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -1px">Race Day Control</h3>
+<p style="margin: 0; color: #A9ABB6; font-size: 18px">Race day run for you, 24/7: every meeting, scratching, result and dividend handled automatically.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; font-weight: 500">
+<li style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>Every meeting created, aligned to your rights</li>
+<li style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>Live status and scratchings</li>
+<li style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>Results and dividends</li>
+<li style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>Deductions handled</li>
+</ul>
+<p style="margin: 4px 0 0; font-size: 16px"><strong>£4,000</strong> <span style="color: #A9ABB6">per month · standalone</span></p>
+</div>
+<pre style="flex: 1 1 420px; min-width: 0; margin: 0; overflow-x: auto; background: #0B0C10; border: 1px solid #3A3D4E; color: #D6D7DE; border-radius: 14px; padding: 24px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.7"><span style="color: #A9ABB6">// race_status event · illustrative</span>
+{
+  "event": "race_status",
+  "meeting": "RANDWICK",
+  "race": 6,
+  "status": "SUSPENDED",
+  "reason": "LATE_SCRATCHING",
+  "runner": 7,
+  "deduction": { "win": 0.08, "place": 0.04 }
+}</pre>
+</article>
 
-  <!-- Scripts -->
-  <!-- jQery -->
-  <script src="js/jquery-3.4.1.min.js"></script>
-  <!-- popper js -->
-  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
-  <!-- bootstrap js -->
-  <script src="js/bootstrap.js"></script>
-  <!-- owl slider -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
-  <!-- nice select -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js" integrity="sha256-Zr3vByTlMGQhvMfgkQ5BtWRSKBGa2QlspKYJnkjZTmo=" crossorigin="anonymous"></script>
-  <!-- custom js -->
-  <script src="js/custom.js"></script>
-  <script src="js/globe.js"></script>
-  
-  <!-- Enhanced Contact Form Script with Anti-Spam -->
-  <script>
-    // Enhanced form validation
-    function validateForm(formData) {
-      const errors = [];
+<article style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 22px; padding: 40px; display: flex; flex-wrap: wrap-reverse; gap: 48px; align-items: center">
+<pre style="flex: 1 1 420px; min-width: 0; margin: 0; overflow-x: auto; background: #0B0C10; border: 1px solid #3A3D4E; color: #D6D7DE; border-radius: 14px; padding: 24px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.7"><span style="color: #A9ABB6">// price_update event · illustrative</span>
+{
+  "event": "price_update",
+  "market": "WIN_PLACE",
+  "race": 6,
+  "margin_profile": "brand_a",
+  "runners": [
+    { "no": 1, "win": 3.40, "place": 1.55 },
+    { "no": 4, "win": 5.00, "place": 1.95 }
+  ]
+}</pre>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9A9DFF; background: #1E2033; padding: 4px 10px; border-radius: 6px">W/P · FEED 02</span>
+<h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -1px">Win/Place Pricing</h3>
+<p style="margin: 0; color: #A9ABB6; font-size: 18px">The sharpest win and place prices in racing, built on 30+ years of AI and pricing pedigree.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; font-weight: 500">
+<li style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>AI-driven, 100+ signals</li>
+<li style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>Every runner, every race</li>
+<li style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>Your margin, your call</li>
+<li style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>Config by brand and market</li>
+</ul>
+<p style="margin: 4px 0 0; font-size: 16px"><strong>£4,000</strong> <span style="color: #A9ABB6">per month · standalone</span></p>
+</div>
+</article>
 
-      // Check honeypot
-      if (formData.website && formData.website.trim() !== '') {
-        errors.push('Bot detected');
-      }
+<article style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 22px; padding: 40px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9A9DFF; background: #1E2033; padding: 4px 10px; border-radius: 6px">EXOTICS · FEED 03</span>
+<h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -1px">Exotics Pricing</h3>
+<p style="margin: 0; color: #A9ABB6; font-size: 18px">Price anything, sell everything: every runner, every position, every race.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; font-weight: 500">
+<li style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>Exotics on demand</li>
+<li style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>Same-race multis (SRM)</li>
+<li style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>Higher-margin bets</li>
+<li style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>Consistent with W/P</li>
+</ul>
+<p style="margin: 4px 0 0; font-size: 16px"><strong>£4,000</strong> <span style="color: #A9ABB6">per month · standalone</span></p>
+</div>
+<pre style="flex: 1 1 420px; min-width: 0; margin: 0; overflow-x: auto; background: #0B0C10; border: 1px solid #3A3D4E; color: #D6D7DE; border-radius: 14px; padding: 24px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.7"><span style="color: #A9ABB6">// same-race multi · illustrative</span>
+{
+  "event": "price_update",
+  "market": "SAME_RACE_MULTI",
+  "race": 6,
+  "legs": [
+    { "runner": 1, "pos": "WIN" },
+    { "runner": 4, "pos": "TOP_3" }
+  ],
+  "price": 6.10
+}</pre>
+</article>
 
-      // Validate names
-      if (formData.first_name.length < 2 || formData.first_name.length > 50) {
-        errors.push('First name must be between 2-50 characters');
-      }
-      
-      if (formData.last_name.length < 2 || formData.last_name.length > 50) {
-        errors.push('Last name must be between 2-50 characters');
-      }
+<p style="margin: 0; padding: 18px 22px; background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 12px; color: #A9ABB6"><strong style="color: #F4F4F1">One engine, three feeds.</strong> RDC, Win/Place and Exotics run off one engine, so status, prices and results always agree.</p>
+</div>
+</section>
 
-      // Validate email
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(formData.email)) {
-        errors.push('Please enter a valid email address');
-      }
+<!-- SECTION: Pricing -->
+<section id="pricing" style="background: #0B0C10; border-top: 1px solid #3A3D4E; border-bottom: 1px solid #3A3D4E">
+<div style="max-width: 1240px; margin: 0 auto; padding: 104px 24px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #9A9DFF">Pricing</p>
+<h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.08; letter-spacing: -1.5px">The lowest price in racing.<br>By a distance.</h2>
+<p style="margin: 0; color: #A9ABB6; font-size: 18px">One flat monthly fee per feed, so as your business grows, your costs don’t.</p>
+<ul style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; color: #F4F4F1">
+<li style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>Buy direct from RBHQ</li>
+<li style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>No lock-in: add or drop feeds as you go</li>
+<li style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>One standard API, live in weeks</li>
+</ul>
+</div>
 
-      // Validate phone (if provided)
-      if (formData.phone && !/^[\+]?[0-9\s\-\(\)]{10,}$/.test(formData.phone)) {
-        errors.push('Please enter a valid phone number');
-      }
+<div style="flex: 1 1 460px; min-width: 0; background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-weight: 600">Build your racing stack</p>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button type="button" class="rf-pick" data-pick="rdc" aria-pressed="true"><span style="display: flex; align-items: center; gap: 12px"><span class="rf-box" aria-hidden="true">✓</span>Race Day Control</span><span style="font-family: 'JetBrains Mono', monospace">£4,000</span></button>
+<button type="button" class="rf-pick" data-pick="wp" aria-pressed="true"><span style="display: flex; align-items: center; gap: 12px"><span class="rf-box" aria-hidden="true">✓</span>Win/Place Pricing</span><span style="font-family: 'JetBrains Mono', monospace">£4,000</span></button>
+<button type="button" class="rf-pick" data-pick="ex" aria-pressed="false"><span style="display: flex; align-items: center; gap: 12px"><span class="rf-box" aria-hidden="true"></span>Exotics Pricing</span><span style="font-family: 'JetBrains Mono', monospace">£4,000</span></button>
+</div>
+<div style="border-top: 1px solid #3A3D4E; padding-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<span style="color: #A9ABB6">Your monthly fee</span>
+<span><span style="font-family: Poppins, sans-serif; font-weight: 600; font-size: 48px; letter-spacing: -1px" aria-live="polite"><span id="rf-total">£8,000</span></span><span style="color: #A9ABB6"> / month</span></span>
+</div>
+<p id="rf-note" class="rf-note" aria-live="polite">Add all three for £10,000 a month and save £2,000.</p>
+<a href="#contact" style="background: #9A9DFF; color: #0B0C10; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 8px; text-align: center">Get started</a>
+</div>
+</div>
+</section>
 
-      // Validate message
-      if (formData.message.length < 10) {
-        errors.push('Message must be at least 10 characters long');
-      }
-      
-      if (formData.message.length > 1000) {
-        errors.push('Message must be less than 1000 characters');
-      }
+<!-- SECTION: Managed Trading Services -->
+<section id="mts" style="background: #0B0C10; color: #F4F4F1">
+<div style="max-width: 1240px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 64px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #9A9DFF">Managed Trading Services</p>
+<h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.08; letter-spacing: -1.5px">Start with a feed.<br>Graduate to the full stack.</h2>
+<p style="margin: 0; color: #A9ABB6; font-size: 19px">Outsource 0–100% of your racing trading and risk when you’re ready: same supplier, same data, one contract.</p>
+</div>
 
+<ol aria-label="Your path with RBHQ" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px">
+<li style="flex: 1 1 200px; background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A9ABB6">STEP 1</span><span style="font-family: Poppins, sans-serif; font-weight: 600; font-size: 20px">One feed</span><span style="color: #A9ABB6; font-size: 15px">From £4,000 / month</span></li>
+<li aria-hidden="true" style="display: flex; align-items: center; color: #5A5C68"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></li>
+<li style="flex: 1 1 200px; background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A9ABB6">STEP 2</span><span style="font-family: Poppins, sans-serif; font-weight: 600; font-size: 20px">All three feeds</span><span style="color: #A9ABB6; font-size: 15px">£10,000 / month</span></li>
+<li aria-hidden="true" style="display: flex; align-items: center; color: #5A5C68"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></li>
+<li style="flex: 1 1 200px; background: #9A9DFF; color: #0B0C10; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600">STEP 3</span><span style="font-family: Poppins, sans-serif; font-weight: 600; font-size: 20px">Managed Trading Services</span><span style="font-size: 15px; color: #1C1D26">Racing run end to end, on a share of NGR or risk-free</span></li>
+</ol>
 
-      return errors;
-    }
+<div style="display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 32px">
+<div style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 16px; padding: 24px"><h3 style="margin: 0 0 6px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 19px">The sharpest prices in racing</h3><p style="margin: 0; color: #A9ABB6; font-size: 16px">Price anything, sell everything, plus positive-EV promotions that grow NGR.</p></div>
+<div style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 16px; padding: 24px"><h3 style="margin: 0 0 6px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 19px">World’s most powerful profiling</h3><p style="margin: 0; color: #A9ABB6; font-size: 16px">Five AI models read every customer’s value and risk, 24/7, so traders stop guessing.</p></div>
+<div style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 16px; padding: 24px"><h3 style="margin: 0 0 6px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 19px">Products customers have never seen</h3><p style="margin: 0; color: #A9ABB6; font-size: 16px">Personalised form, Pro Trades to follow the smart money live, and bet-slip price comparison.</p></div>
+<div style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 16px; padding: 24px"><h3 style="margin: 0 0 6px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 19px">Bonusing that fixes the leak</h3><p style="margin: 0; color: #A9ABB6; font-size: 16px">UK Tier 1s burn £100M+ a year on the wrong customers; we target every free bet 1:1 to value.</p></div>
+<div style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 16px; padding: 24px"><h3 style="margin: 0 0 6px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 19px">One connected engine</h3><p style="margin: 0; color: #A9ABB6; font-size: 16px">Trading and marketing share one data set, so traders stop cutting the customers marketing just acquired.</p></div>
+<div style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 16px; padding: 24px"><h3 style="margin: 0 0 6px; font-family: Poppins, sans-serif; font-weight: 600; font-size: 19px">Live in 6 weeks.</h3><p style="margin: 0; color: #A9ABB6; font-size: 16px">Most platform deals die in implementation; ours goes live in 6 weeks.</p></div>
+</div>
+<figure style="flex: 1 1 360px; min-width: 0; margin: 0; background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<svg aria-hidden="true" width="44" height="28" viewBox="0 0 56 36"><path d="M10 0h14L14 36H0zM40 0h14L44 36H30z" fill="#9A9DFF"></path></svg>
+<blockquote style="margin: 0; font-size: 18px; line-height: 1.6; color: #E4E5EA">We can definitely see the value in what you’ve built, it’s the nirvana for an operator, having CRM/Compliance/Bonusing and Trading all orchestrated centrally, the challenge is always for an operator like us getting to that stage requires a hell of a lot of operational and technical alignment as for years we have been building and working in almost the opposite of this…</blockquote>
+<figcaption style="margin-top: auto; font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #9A9DFF">One of the largest online and retail operators in Europe</figcaption>
+<p style="margin: 0; border-top: 1px solid #3A3D4E; padding-top: 16px; color: #F4F4F1; font-weight: 500">That’s exactly why you start with the feeds.</p>
+</figure>
+</div>
+<a href="#contact" style="align-self: flex-start; background: #9A9DFF; color: #0B0C10; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 8px">Talk to us about MTS</a>
+</div>
+</section>
 
+<!-- SECTION: Next-gen products -->
+<section id="nextgen" style="border-top: 1px solid #3A3D4E">
+<div style="max-width: 1240px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #9A9DFF">Next Gen Products</p>
+<h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.08; letter-spacing: -1.5px">Products your customers have never seen.</h2>
+<p style="margin: 0; color: #A9ABB6; font-size: 19px">Built on our pricing and trading data, and ready to drop into your race cards and bet slip.</p>
+</div>
 
-    document.getElementById('contactForm').addEventListener('submit', async function(e) {
-      e.preventDefault();
-      
-      const submitBtn = this.querySelector('button[type="submit"]');
-      const originalText = submitBtn.textContent;
-      submitBtn.textContent = 'Sending...';
-      submitBtn.disabled = true;
+<article style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 22px; padding: 40px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><span style="font-family: Poppins, sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 1px">PRICE COMPARISON IN THE BET SLIP</span><span style="border: 1px solid #9A9DFF; color: #9A9DFF; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px">Guaranteed*</span></div>
+<h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 36px; line-height: 1.1; letter-spacing: -1px">Best of the Big 3 or better.</h3>
+<p style="margin: 0; color: #A9ABB6; font-size: 18px">Every racing fixed-price win bet is checked live in the bet slip against the three biggest bookmakers in your market.</p>
+<p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 20px">The best of 4 bookmakers. One account. One-click.</p>
+<p style="margin: 0; color: #A9ABB6; font-size: 14px">*Terms and conditions apply.</p>
+</div>
+<div role="img" aria-label="Bet slip showing an odds check: your price 9.50 beats the predicted best of the Big 3 at 9.00" style="flex: 1 1 380px; min-width: 0; max-width: 460px; background: #0B0C10; border: 1px solid #3A3D4E; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px"><span style="font-weight: 600">Single bet</span><span style="color: #A9ABB6">R7 · Win fixed</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid #3A3D4E; border-radius: 12px; padding: 14px 16px"><span style="font-weight: 500">Harbour Line</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 600">9.50</span></div>
+<div style="border: 2px solid #9A9DFF; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="font-family: Poppins, sans-serif; font-weight: 700">Odds check</span><span style="background: #9A9DFF; color: #0B0C10; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px">BEST PRICE</span></div>
+<p style="margin: 0; font-size: 15px; color: #D6D7DE">Looks like your price is better than the Big 3.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="background: #1C1E28; border-radius: 10px; padding: 12px; text-align: center"><p style="margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #9A9DFF">BEST PRICE</p><p style="margin: 4px 0 0; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 22px">9.50</p></div>
+<div style="background: #1C1E28; border-radius: 10px; padding: 12px; text-align: center"><p style="margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #A9ABB6">PREDICTED BEST</p><p style="margin: 4px 0 0; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 22px; color: #A9ABB6">9.00</p></div>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; color: #A9ABB6"><span>Stake $50.00</span><span>Payout <strong style="color: #F4F4F1">$475.00</strong></span></div>
+</div>
+</article>
 
-      try {
-        // Get form data
-        const formData = {
-          first_name: this.querySelector('[name="first_name"]').value.trim(),
-          last_name: this.querySelector('[name="last_name"]').value.trim(),
-          email: this.querySelector('[name="email"]').value.trim(),
-          phone: this.querySelector('[name="phone"]').value.trim(),
-          message: this.querySelector('[name="message"]').value.trim(),
-          website: this.querySelector('[name="website"]').value // honeypot
-        };
+<article style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 22px; padding: 40px; display: flex; flex-wrap: wrap-reverse; gap: 48px; align-items: center">
+<div role="img" aria-label="Race card showing a Pro Trade on runner 1 with the pro's alias and strike rates" style="flex: 1 1 380px; min-width: 0; max-width: 460px; background: #0B0C10; border: 1px solid #3A3D4E; border-radius: 18px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; padding: 12px 18px; font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #A9ABB6; border-bottom: 1px solid #3A3D4E"><span>RUNNER</span><span style="display: flex; gap: 38px; padding-right: 14px"><span>WIN</span><span>PLC</span></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px"><div><p style="margin: 0; font-weight: 600; font-size: 15px">1. Silent Order (3)</p><p style="margin: 0; font-size: 13px; color: #A9ABB6">T: J. Hartley · J: M. Doyle</p></div><div style="display: flex; gap: 8px; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 14px"><span style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 8px; padding: 8px 12px">3.80</span><span style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 8px; padding: 8px 12px">1.45</span></div></div>
+<div style="margin: 0 14px 14px; background: #1C1E28; border: 1px solid #9A9DFF; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; letter-spacing: 1px"><span style="color: #9A9DFF">1 PRO TRADE</span><span style="color: #A9ABB6">WIN: 1 · PLACE: 0</span></div>
+<div style="display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: 14px"><span style="color: #A9ABB6">Pro trade</span><span style="font-weight: 600">Win</span><span style="color: #A9ABB6">Pro alias</span><span style="font-weight: 600">Wheat Frog</span></div>
+<div style="background: #0B0C10; border-radius: 10px; padding: 12px; display: grid; grid-template-columns: 1fr auto auto; gap: 6px 14px; font-size: 13px"><span style="grid-column: 1 / -1; font-weight: 600">Strike rates</span><span style="color: #A9ABB6">Thoroughbred</span><span>W: 24%</span><span>P: 72%</span><span style="color: #A9ABB6">Metro</span><span>W: 18%</span><span>P: 70%</span></div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-top: 1px solid #3A3D4E"><div><p style="margin: 0; font-weight: 600; font-size: 15px">2. Copper Coast (7)</p><p style="margin: 0; font-size: 13px; color: #A9ABB6">T: S. Moreau · J: B. Keane</p></div><div style="display: flex; gap: 8px; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 14px"><span style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 8px; padding: 8px 12px">15.00</span><span style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 8px; padding: 8px 12px">3.20</span></div></div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; letter-spacing: 1px">PRO TRADES</span>
+<h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 36px; line-height: 1.1; letter-spacing: -1px">Follow the pros. Real bets, real value.</h3>
+<p style="margin: 0; color: #A9ABB6; font-size: 18px">Why dabble with friends when your customers can back the same horses as the pros, live on the race card?</p>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="border-top: 1px solid #3A3D4E; padding-top: 14px"><dt style="font-weight: 600">What customers see</dt><dd style="margin: 4px 0 0; color: #A9ABB6; font-size: 16px">The Pro Trader’s pseudonym, their selection for an upcoming race, and their strike rate.</dd></div>
+<div style="border-top: 1px solid #3A3D4E; padding-top: 14px"><dt style="font-weight: 600">Who qualifies as a Pro Trader</dt><dd style="margin: 4px 0 0; color: #A9ABB6; font-size: 16px">At least 500 single fixed win or fixed place cash bets in that race type, and a place strike rate of 35% or more in it.</dd></div>
+<div style="border-top: 1px solid #3A3D4E; padding-top: 14px"><dt style="font-weight: 600">Where it runs</dt><dd style="margin: 4px 0 0; color: #A9ABB6; font-size: 16px">Every thoroughbred, greyhound and harness race, on the race card and individual races, across web and app.</dd></div>
+</dl>
+</div>
+</article>
 
-        // Validate form
-        const validationErrors = validateForm(formData);
-        if (validationErrors.length > 0) {
-          throw new Error(validationErrors.join('. '));
-        }
+<article style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 22px; padding: 40px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: Poppins, sans-serif; font-weight: 700; font-size: 28px; letter-spacing: 1px">PERSONALISED TIPS</span>
+<span style="align-self: flex-start; border: 1px solid #9A9DFF; color: #9A9DFF; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px">Included with Managed Trading Services</span>
+<h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 36px; line-height: 1.1; letter-spacing: -1px">Tips written for every customer in their unique form guide.</h3>
+<p style="margin: 0; color: #A9ABB6; font-size: 18px">Built from each customer’s own bet history, which we hold when we run your trading, and one tap turns the lot into a multi.</p>
+</div>
+<ul style="flex: 1 1 300px; min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-weight: 500">
+<li style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>Generated per customer, automatically</li>
+<li style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>Recalls runners they’ve backed before</li>
+<li style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>Multi the lot: every tip in one bet slip</li>
+</ul>
+</div>
 
+<div role="img" aria-label="Personalised tips panel for a customer called John, with four tips and a Multi the lot button" style="background: #0B0C10; border: 1px solid #3A3D4E; border-radius: 18px; overflow-x: auto">
+<div style="min-width: 760px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 24px; border-bottom: 1px solid #3A3D4E">
+<div><p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 20px">Personalised Tips for John</p><p style="margin: 2px 0 0; font-size: 13px; color: #A9ABB6">These tips are generated from your betting history and today’s form.</p></div>
+<span style="background: #9A9DFF; color: #0B0C10; font-weight: 600; font-size: 14px; padding: 10px 18px; border-radius: 8px; white-space: nowrap">Multi the lot · 4 legs</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr) minmax(0, 1.4fr) auto; align-items: center; gap: 16px; padding: 18px 24px; border-bottom: 1px solid #2E3140">
+<div><span style="font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #9A9DFF">MISSED BY A WHISKER</span><p style="margin: 4px 0 0; font-size: 14px; color: #D6D7DE">This won you $300 on 15/9/2026. Copper Coast went down by a nose last start and drops 2kg today.</p></div>
+<div style="font-size: 14px"><p style="margin: 0; font-weight: 600">Bathurst</p><p style="margin: 0; color: #A9ABB6">R6 · 14:05</p></div>
+<p style="margin: 0; font-weight: 600; font-size: 15px">2. Copper Coast</p>
+<span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 8px; padding: 8px 14px">4.20</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr) minmax(0, 1.4fr) auto; align-items: center; gap: 16px; padding: 18px 24px; border-bottom: 1px solid #2E3140">
+<div><span style="font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #9A9DFF">ON A HAT-TRICK</span><p style="margin: 4px 0 0; font-size: 14px; color: #D6D7DE">Night Ledger has won its last two starts and returns to a track where it has never been out of the placings.</p></div>
+<div style="font-size: 14px"><p style="margin: 0; font-weight: 600">Moonee Valley</p><p style="margin: 0; color: #A9ABB6">R5 · 15:20</p></div>
+<p style="margin: 0; font-weight: 600; font-size: 15px">5. Night Ledger</p>
+<span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 8px; padding: 8px 14px">3.10</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr) minmax(0, 1.4fr) auto; align-items: center; gap: 16px; padding: 18px 24px; border-bottom: 1px solid #2E3140">
+<div><span style="font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #9A9DFF">LAST RUN WINNER</span><p style="margin: 4px 0 0; font-size: 14px; color: #D6D7DE">Quiet Verdict won last start over the same distance. It paid you a win last time out.</p></div>
+<div style="font-size: 14px"><p style="margin: 0; font-weight: 600">Temora</p><p style="margin: 0; color: #A9ABB6">R3 · 13:40</p></div>
+<p style="margin: 0; font-weight: 600; font-size: 15px">7. Quiet Verdict</p>
+<span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 8px; padding: 8px 14px">5.50</span>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr) minmax(0, 1.4fr) auto; align-items: center; gap: 16px; padding: 18px 24px">
+<div><span style="font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #9A9DFF">LAST RUN WINNER</span><p style="margin: 4px 0 0; font-size: 14px; color: #D6D7DE">Red Sky Run broke its maiden last start and steps up in class with the same jockey.</p></div>
+<div style="font-size: 14px"><p style="margin: 0; font-weight: 600">Temora</p><p style="margin: 0; color: #A9ABB6">R5 · 14:50</p></div>
+<p style="margin: 0; font-weight: 600; font-size: 15px">3. Red Sky Run</p>
+<span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 8px; padding: 8px 14px">7.00</span>
+</div>
+</div>
+</div>
+</article>
+</div>
+</section>
 
-        // Prepare submission data
-        const submissionData = {
-          first_name: formData.first_name,
-          last_name: formData.last_name,
-          email: formData.email,
-          phone: formData.phone,
-          message: formData.message,
-        };
+<!-- SECTION: Integration -->
+<section id="integration" style="max-width: 1240px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #9A9DFF">Integration</p>
+<h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.08; letter-spacing: -1.5px">Live in weeks, not months.</h2>
+<p style="margin: 0; color: #A9ABB6; font-size: 18px">No Host, the industry’s first and built for Stake.com, removes the need for full integration for most operators.</p>
+</div>
+<div role="img" aria-label="Typical go-live: iFrame about 4 weeks; No Host about 8 weeks, Stake.com in 6; full integration 3 to 6 months" style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 26px; overflow-x: auto">
+<div style="min-width: 620px; display: flex; flex-direction: column; gap: 26px">
+<div style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; align-items: center">
+<div><p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 18px">iFrame</p><p style="margin: 0; color: #A9ABB6; font-size: 14px">Brand-aligned front end on your wallet</p></div>
+<div style="position: relative; height: 36px; background: #2E3140; border-radius: 8px"><div style="position: absolute; left: 0; top: 0; bottom: 0; width: 15%; background: #4B4E8F; border-radius: 8px"></div><span style="position: absolute; left: calc(15% + 12px); top: 7px; font-size: 14px; font-weight: 600">~4 weeks</span></div>
+</div>
+<div style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; align-items: center">
+<div><p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 18px">No Host <span style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #0B0C10; background: #9A9DFF; padding: 2px 8px; border-radius: 6px; vertical-align: middle">INDUSTRY FIRST</span></p><p style="margin: 0; color: #A9ABB6; font-size: 14px">We run racing inside your sportsbook</p></div>
+<div style="position: relative; height: 36px; background: #2E3140; border-radius: 8px"><div style="position: absolute; left: 0; top: 0; bottom: 0; width: 31%; background: #9A9DFF; border-radius: 8px"></div><div style="position: absolute; left: 23%; top: -6px; bottom: -6px; width: 2px; background: #F4F4F1"></div><span style="position: absolute; left: calc(31% + 12px); top: 7px; font-size: 14px; font-weight: 600">~8 weeks · Stake.com live in 6</span></div>
+</div>
+<div style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; align-items: center">
+<div><p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 18px">Full integration</p><p style="margin: 0; color: #A9ABB6; font-size: 14px">Your developers build racing into your host</p></div>
+<div style="position: relative; height: 36px; background: #2E3140; border-radius: 8px"><div style="position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: #4A4D60; border-radius: 8px"></div><span style="position: absolute; left: 12px; top: 7px; font-size: 14px; font-weight: 600">3–6 months</span></div>
+</div>
+<div style="display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A9ABB6"><span></span><div style="display: flex; justify-content: space-between"><span>0</span><span>1 month</span><span>2 months</span><span>3 months</span><span>6 months</span></div></div>
+</div>
+</div>
 
-        // Submit form
-        const response = await fetch('https://contactapi.racebookhq.com/api/contact', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(submissionData)
-        });
+<p style="margin: 0; color: #A9ABB6; font-size: 17px"><strong style="color: #F4F4F1">Your rights, our delivery.</strong> You hold the rights; we put the agreements in place and deliver data and vision through specialist partners.</p>
+</section>
 
-        const data = await response.json();
+<!-- SECTION: Customers and testimonials -->
+<section id="customers" style="background: #0B0C10; border-top: 1px solid #3A3D4E; border-bottom: 1px solid #3A3D4E">
+<div style="max-width: 1240px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 48px">
+<h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.08; letter-spacing: -1.5px; max-width: 760px">Don’t take our word for it.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px">
+<figure style="margin: 0; background: #1C1E28; border: 1px solid #3A3D6B; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px"><p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1px; line-height: 1">$500m+<span style="display: block; font-family: Inter, sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0; color: #A9ABB6; margin-top: 6px">turnover managed since 2021</span></p><img src="images/logos/colossalbet.png" width="232" height="212" loading="lazy" decoding="async" alt="Colossal" style="height: 52px; width: auto; border-radius: 8px"></div>
+<blockquote style="margin: 0; font-size: 18px; line-height: 1.6">“I was RacebookHQ’s first client, launching in March 2021. For the past four years they have managed over $500m of turnover for my business, as my key partner.”</blockquote>
+<figcaption style="margin-top: auto"><span style="font-weight: 600">Mark Ryman</span><span style="color: #A9ABB6"> · Managing Director, Colossalbet</span></figcaption>
+</figure>
+<figure style="margin: 0; background: #1C1E28; border: 1px solid #3A3D6B; border-radius: 18px; padding: 32px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px"><p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 40px; letter-spacing: -1px; line-height: 1">6 weeks<span style="display: block; font-family: Inter, sans-serif; font-weight: 500; font-size: 15px; letter-spacing: 0; color: #A9ABB6; margin-top: 6px">to a global launch on No Host</span></p><img src="images/logos/stake.png" width="142" height="97" loading="lazy" decoding="async" alt="Stake" style="height: 44px; width: auto; border-radius: 8px"></div>
+<blockquote style="margin: 0; font-size: 18px; line-height: 1.6">“Their understanding of pricing individual markets, combined with their profiling of customers, is world class and has led to a successful global launch of our racing product with great yields.”</blockquote>
+<figcaption style="margin-top: auto"><span style="font-weight: 600">Liam Robinson</span><span style="color: #A9ABB6"> · Trading Manager, Stake</span></figcaption>
+</figure>
+</div>
 
-        if (response.ok) {
-          alert('Message sent successfully! We\'ll get back to you soon.');
-          this.reset();
-        } else {
-          throw new Error(data.error || 'Failed to send message');
-        }
-      } catch (error) {
-        alert('Error: ' + error.message);
-        console.error('Contact form error:', error);
-      } finally {
-        submitBtn.textContent = originalText;
-        submitBtn.disabled = false;
-      }
-    });
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<div style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 19px">Syndicate-grade intelligence</h3><p style="margin: 0; color: #A9ABB6; font-size: 16px">Built with the world’s No.1 betting syndicate: the sharp side’s view of every race.</p></div>
+<div style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 19px">We run our own books</h3><p style="margin: 0; color: #A9ABB6; font-size: 16px">We operate Colossalbet and BetRight in Australia, so we know racing from the operator’s side.</p></div>
+<div style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 16px; padding: 26px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 19px">Racing expertise behind us</h3><p style="margin: 0; color: #A9ABB6; font-size: 16px">Our ownership group is involved in businesses including Matchbook, Newfield (IOM) and White Swan Data.</p><div style="display: flex; gap: 12px; margin-top: 6px"><img src="images/logos/matchbook.png" width="252" height="265" loading="lazy" decoding="async" alt="Matchbook" style="height: 52px; width: auto; border-radius: 8px"><img src="images/logos/white-swan-data.png" width="262" height="275" loading="lazy" decoding="async" alt="White Swan Data" style="height: 52px; width: auto; border-radius: 8px"></div></div>
+</div>
+</div>
+</section>
 
-    // Add real-time validation feedback
-    document.addEventListener('DOMContentLoaded', function() {
-      const inputs = document.querySelectorAll('#contactForm input, #contactForm textarea');
-      
-      inputs.forEach(input => {
-        input.addEventListener('blur', function() {
-          const value = this.value.trim();
-          let isValid = true;
-          let errorMessage = '';
+<!-- SECTION: Compare against the field -->
+<section id="field" style="border-top: 1px solid #3A3D4E">
+<div style="max-width: 1240px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #9A9DFF">Compare</p>
+<h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.08; letter-spacing: -1.5px">How we stack up against the field</h2>
+<p style="margin: 0; color: #A9ABB6; font-size: 19px">Most racing suppliers sell content or a SaaS tool and call it trading; we’ve run managed trading at scale since 2021.</p>
+</div>
 
-          switch(this.name) {
-            case 'first_name':
-            case 'last_name':
-              if (value.length < 2 || value.length > 50) {
-                isValid = false;
-                errorMessage = 'Name must be 2-50 characters';
-              }
-              break;
-            case 'email':
-              if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-                isValid = false;
-                errorMessage = 'Please enter a valid email';
-              }
-              break;
-            case 'phone':
-              if (value && !/^[\+]?[0-9\s\-\(\)]{10,}$/.test(value)) {
-                isValid = false;
-                errorMessage = 'Please enter a valid phone number';
-              }
-              break;
-            case 'message':
-              if (value.length < 10) {
-                isValid = false;
-                errorMessage = 'Message must be at least 10 characters';
-              }
-              break;
-          }
+<div style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 20px; padding: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 28px 24px">
+<div><p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 44px; letter-spacing: -1px; line-height: 1.1; color: #9A9DFF">300k</p><p style="margin: 6px 0 0; color: #A9ABB6; font-size: 15px">customers traded and profiled</p></div>
+<div><p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 44px; letter-spacing: -1px; line-height: 1.1; color: #9A9DFF">34m</p><p style="margin: 6px 0 0; color: #A9ABB6; font-size: 15px">bets managed</p></div>
+<div><p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 44px; letter-spacing: -1px; line-height: 1.1; color: #9A9DFF">$280m</p><p style="margin: 6px 0 0; color: #A9ABB6; font-size: 15px">revenue managed for operators</p></div>
+<div><p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 44px; letter-spacing: -1px; line-height: 1.1; color: #9A9DFF">99.5%</p><p style="margin: 6px 0 0; color: #A9ABB6; font-size: 15px">of bets accepted automatically</p></div>
+</div>
 
-          // Remove existing error styling
-          this.classList.remove('error');
-          const existingError = this.parentNode.querySelector('.field-error');
-          if (existingError) {
-            existingError.remove();
-          }
+<div style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 20px; overflow-x: auto">
+<table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 16px; text-align: left; color: #F4F4F1">
+<thead><tr><th scope="col" style="padding: 20px 24px; width: 26%; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #A9ABB6">Capability</th><th scope="col" style="padding: 20px 16px; width: 32%; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #A9ABB6">The typical racing supplier</th><th scope="col" style="padding: 20px 24px; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #9A9DFF; background: rgba(154,157,255,0.08)">RBHQ</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #3A3D4E"><th scope="row" style="padding: 16px 24px; font-weight: 600">Pricing</th><td style="padding: 16px; color: #A9ABB6"><span style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A5C68" stroke-width="3" stroke-linecap="round" style="flex: none"><path d="M6 12h12"></path></svg>Blended market signals</span></td><td style="padding: 16px 24px; font-weight: 500; background: rgba(154,157,255,0.08)"><span style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>Fundamental, syndicate-grade</span></td></tr>
+<tr style="border-top: 1px solid #3A3D4E"><th scope="row" style="padding: 16px 24px; font-weight: 600">Pricing models</th><td style="padding: 16px; color: #A9ABB6"><span style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A5C68" stroke-width="3" stroke-linecap="round" style="flex: none"><path d="M6 12h12"></path></svg>A handful</span></td><td style="padding: 16px 24px; font-weight: 500; background: rgba(154,157,255,0.08)"><span style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>250+ models and configurations</span></td></tr>
+<tr style="border-top: 1px solid #3A3D4E"><th scope="row" style="padding: 16px 24px; font-weight: 600">Price history</th><td style="padding: 16px; color: #A9ABB6"><span style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A5C68" stroke-width="3" stroke-linecap="round" style="flex: none"><path d="M6 12h12"></path></svg>Not kept</span></td><td style="padding: 16px 24px; font-weight: 500; background: rgba(154,157,255,0.08)"><span style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>Every move, every runner, every race</span></td></tr>
+<tr style="border-top: 1px solid #3A3D4E"><th scope="row" style="padding: 16px 24px; font-weight: 600">Race-day resilience</th><td style="padding: 16px; color: #A9ABB6"><span style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A5C68" stroke-width="3" stroke-linecap="round" style="flex: none"><path d="M6 12h12"></path></svg>One industry feed</span></td><td style="padding: 16px 24px; font-weight: 500; background: rgba(154,157,255,0.08)"><span style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>Multiple independent sources</span></td></tr>
+<tr style="border-top: 1px solid #3A3D4E"><th scope="row" style="padding: 16px 24px; font-weight: 600">Customer profiling</th><td style="padding: 16px; color: #A9ABB6"><span style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A5C68" stroke-width="3" stroke-linecap="round" style="flex: none"><path d="M6 12h12"></path></svg>Manual reviews</span></td><td style="padding: 16px 24px; font-weight: 500; background: rgba(154,157,255,0.08)"><span style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>Five AI models, fully automated</span></td></tr>
+<tr style="border-top: 1px solid #3A3D4E"><th scope="row" style="padding: 16px 24px; font-weight: 600">Generosity</th><td style="padding: 16px; color: #A9ABB6"><span style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A5C68" stroke-width="3" stroke-linecap="round" style="flex: none"><path d="M6 12h12"></path></svg>Generic promotions</span></td><td style="padding: 16px 24px; font-weight: 500; background: rgba(154,157,255,0.08)"><span style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>Targeted 1:1 by simulated yield</span></td></tr>
+<tr style="border-top: 1px solid #3A3D4E"><th scope="row" style="padding: 16px 24px; font-weight: 600">Wallet settlement</th><td style="padding: 16px; color: #A9ABB6"><span style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A5C68" stroke-width="3" stroke-linecap="round" style="flex: none"><path d="M6 12h12"></path></svg>iFrame only</span></td><td style="padding: 16px 24px; font-weight: 500; background: rgba(154,157,255,0.08)"><span style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>Every bet settled to your wallet</span></td></tr>
+<tr style="border-top: 1px solid #3A3D4E"><th scope="row" style="padding: 16px 24px; font-weight: 600">AI and reporting</th><td style="padding: 16px; color: #A9ABB6"><span style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A5C68" stroke-width="3" stroke-linecap="round" style="flex: none"><path d="M6 12h12"></path></svg>Static reports</span></td><td style="padding: 16px 24px; font-weight: 500; background: rgba(154,157,255,0.08)"><span style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>Archer AI plus full Tableau suite</span></td></tr>
+<tr style="border-top: 1px solid #3A3D4E"><th scope="row" style="padding: 16px 24px; font-weight: 600">Vision</th><td style="padding: 16px; color: #A9ABB6"><span style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A5C68" stroke-width="3" stroke-linecap="round" style="flex: none"><path d="M6 12h12"></path></svg>One generic feed</span></td><td style="padding: 16px 24px; font-weight: 500; background: rgba(154,157,255,0.08)"><span style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>Three packages in your branding</span></td></tr>
+<tr style="border-top: 1px solid #3A3D4E"><th scope="row" style="padding: 16px 24px; font-weight: 600">Commercial backing</th><td style="padding: 16px; color: #A9ABB6"><span style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5A5C68" stroke-width="3" stroke-linecap="round" style="flex: none"><path d="M6 12h12"></path></svg>Short-term pressure</span></td><td style="padding: 16px 24px; font-weight: 500; background: rgba(154,157,255,0.08)"><span style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9DFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 12l5 5L20 6"></path></svg>Private capital that can underwrite risk</span></td></tr>
+</tbody>
+</table>
+</div>
 
-          // Add error styling and message
-          if (!isValid && value) {
-            this.classList.add('error');
-            const errorDiv = document.createElement('div');
-            errorDiv.className = 'field-error';
-            errorDiv.textContent = errorMessage;
-            this.parentNode.appendChild(errorDiv);
-          }
-        });
-      });
-    });
-  </script>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 2 1 560px; min-width: 0; background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 24px">22 racing products, ready to switch on</h3>
+<ul aria-label="Products" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px">
+<li style="border: 1px solid #4A4D60; border-radius: 999px; padding: 6px 12px">Fixed Win</li>
+<li style="border: 1px solid #4A4D60; border-radius: 999px; padding: 6px 12px">Place 2nd / 3rd / 4th</li>
+<li style="border: 1px solid #4A4D60; border-radius: 999px; padding: 6px 12px">Each Way</li>
+<li style="border: 1px solid #4A4D60; border-radius: 999px; padding: 6px 12px">Fixed Place</li>
+<li style="border: 1px solid #4A4D60; border-radius: 999px; padding: 6px 12px">Odds &amp; Evens</li>
+<li style="border: 1px solid #4A4D60; border-radius: 999px; padding: 6px 12px">Jockey Challenge</li>
+<li style="border: 1px solid #4A4D60; border-radius: 999px; padding: 6px 12px">Trainer Challenge</li>
+<li style="border: 1px solid #4A4D60; border-radius: 999px; padding: 6px 12px">Same Race Multi &amp; Top 4</li>
+<li style="border: 1px solid #4A4D60; border-radius: 999px; padding: 6px 12px">Favourite vs Field</li>
+<li style="border: 1px solid #4A4D60; border-radius: 999px; padding: 6px 12px">Head to Head</li>
+<li style="border: 1px solid #4A4D60; border-radius: 999px; padding: 6px 12px">Tote Win</li>
+<li style="border: 1px solid #4A4D60; border-radius: 999px; padding: 6px 12px">Tote Place</li>
+<li style="border: 1px solid #4A4D60; border-radius: 999px; padding: 6px 12px">Exacta / Forecast</li>
+<li style="border: 1px solid #4A4D60; border-radius: 999px; padding: 6px 12px">Quinella / Duet</li>
+<li style="border: 1px solid #4A4D60; border-radius: 999px; padding: 6px 12px">Trifecta / Tricast</li>
+<li style="border: 1px solid #4A4D60; border-radius: 999px; padding: 6px 12px">First Four</li>
+<li style="border: 1px solid #4A4D60; border-radius: 999px; padding: 6px 12px">Early Quadrella</li>
+<li style="border: 1px solid #4A4D60; border-radius: 999px; padding: 6px 12px">Quadrella</li>
+<li style="border: 1px solid #4A4D60; border-radius: 999px; padding: 6px 12px">Running Double</li>
+<li style="border: 1px solid #4A4D60; border-radius: 999px; padding: 6px 12px">Daily Double</li>
+<li style="border: 1px solid #4A4D60; border-radius: 999px; padding: 6px 12px">Treble</li>
+<li style="border: 1px solid #4A4D60; border-radius: 999px; padding: 6px 12px">Big 6</li>
+</ul>
+<p style="margin: 0; color: #A9ABB6; font-size: 15px">Need a market we don’t list? Where pricing data exists, we’ll have it live within weeks.</p>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #9A9DFF">Bet Builder track record</p>
+<p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 44px; letter-spacing: -1px; line-height: 1.05">$100m+</p>
+<p style="margin: 0; color: #A9ABB6">same race multi turnover since 2021, built on true fundamental pricing per runner.</p>
+</div>
+</div>
+</div>
+</section>
 
-  <!-- Atlassian JIRA Service Desk Widget -->
-  <script> 
-    // Update the video event listener
-    document.addEventListener('DOMContentLoaded', function() {
-     const video = document.querySelector("video");
-     if (video) {
-         document.addEventListener("visibilitychange", () => {
-             if (document.hidden) {
-                 video.pause();
-             } else {
-                 video.play().catch(function(error) {
-                     console.log("Video play failed:", error);
-                 });
-             }
-         });
-     }
- });
- 
- // Update the Jira widget event listener
- document.addEventListener('DOMContentLoaded', function() {
-     const openJiraWidget = document.getElementById('openJiraWidget');
-     if (openJiraWidget) {
-         openJiraWidget.addEventListener('click', function() {
-             if (window.JSDWidget) {
-                 window.JSDWidget('open');
-             } else {
-                 console.error("JIRA Service Desk Widget not loaded.");
-             }
-         });
-     }
- });
- 
- 
-     </script>  
- <script>
-   // Add this to your main JavaScript file
- document.addEventListener('DOMContentLoaded', function() {
-     const observer = new IntersectionObserver((entries) => {
-         entries.forEach(entry => {
-             if (entry.isIntersecting) {
-                 entry.target.classList.add('visible');
-             }
-         });
-     }, {
-         threshold: 0.5
-     });
- 
-     // Observe the solution product image
-     const productImage = document.querySelector('.solution .solution_product img');
-     if (productImage) {
-         observer.observe(productImage);
-     }
- });
- </script>
+<!-- SECTION: Team -->
+<section id="team" style="max-width: 1240px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 40px">
+<h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.08; letter-spacing: -1.5px">Racing and trading people</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px">
+<article style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 22px">Patrick Jay</h3><p style="margin: 0; font-size: 14px; font-weight: 600; color: #9A9DFF">Sales</p><p style="margin: 0; color: #A9ABB6; font-size: 16px">Ex-Hong Kong Jockey Club, Ladbrokes, Evoke and PENN / ESPN BET.</p></article>
+<article style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 22px">Tony Quinn</h3><p style="margin: 0; font-size: 14px; font-weight: 600; color: #9A9DFF">Founder / Shareholder</p><p style="margin: 0; color: #A9ABB6; font-size: 16px">Ex-Tabcorp GM of Wagering, Telstra and Kodak.</p></article>
+<article style="background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 22px">“Z”</h3><p style="margin: 0; font-size: 14px; font-weight: 600; color: #9A9DFF">Founder / Shareholder</p><p style="margin: 0; color: #A9ABB6; font-size: 16px">The world’s most successful horse racing bettor for 30 years.</p></article>
+</div>
+</section>
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  const video = document.querySelector("video");
-  if (video) {
-    // Force play on load
-    video.play().catch(function(error) {
-      console.log("Video autoplay failed:", error);
-    });
+<!-- SECTION: Contact form -->
+<section id="contact" style="background: #0B0C10; color: #F4F4F1">
+<div style="max-width: 1240px; margin: 0 auto; padding: 104px 24px; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.08; letter-spacing: -1.5px">Already have a supplier?<br><span style="color: #9A9DFF">Run us alongside.</span></h2>
+<p style="margin: 0; color: #A9ABB6; font-size: 18px">Run us alongside your current supplier and we’ll take the “Pepsi Challenge” against anyone.</p>
+<p style="margin: 0; color: #A9ABB6">Or email <a href="mailto:patrick.jay@racebookhq.com" style="color: #9A9DFF">patrick.jay@racebookhq.com</a></p>
+</div>
+<form id="contactForm" aria-label="Get the feeds" novalidate style="flex: 1 1 460px; min-width: 0; background: #1C1E28; border: 1px solid #3A3D4E; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<!-- Honeypot field: hidden from people, catches spam bots -->
+<div class="rf-honeypot" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #D6D7DE">First name<input type="text" name="first_name" required minlength="2" maxlength="50" autocomplete="given-name" style="background: #0B0C10; border: 1px solid #4A4D60; border-radius: 8px; padding: 13px 14px; color: #F4F4F1; font: inherit; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #D6D7DE">Last name<input type="text" name="last_name" required minlength="2" maxlength="50" autocomplete="family-name" style="background: #0B0C10; border: 1px solid #4A4D60; border-radius: 8px; padding: 13px 14px; color: #F4F4F1; font: inherit; font-size: 16px"></label>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #D6D7DE">Work email<input type="email" name="email" required maxlength="254" autocomplete="email" style="background: #0B0C10; border: 1px solid #4A4D60; border-radius: 8px; padding: 13px 14px; color: #F4F4F1; font: inherit; font-size: 16px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #D6D7DE">Company<input type="text" name="company" maxlength="100" autocomplete="organization" style="background: #0B0C10; border: 1px solid #4A4D60; border-radius: 8px; padding: 13px 14px; color: #F4F4F1; font: inherit; font-size: 16px"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #D6D7DE">Interested in<select name="interest" style="background: #0B0C10; border: 1px solid #4A4D60; border-radius: 8px; padding: 13px 14px; color: #F4F4F1; font: inherit; font-size: 16px"><option>One feed</option><option>All three feeds</option><option>Managed Trading Services (MTS)</option><option>Not sure yet</option></select></label>
+<button type="submit" style="align-self: flex-start; background: #9A9DFF; color: #0B0C10; border: 0; font: inherit; font-weight: 600; padding: 14px 26px; border-radius: 8px; cursor: pointer">Take the “Pepsi Challenge”</button>
+<p id="contactStatus" class="rf-form-status" role="status" aria-live="polite"></p>
+</form>
+</div>
+<!-- SECTION: Footer -->
+<footer style="border-top: 1px solid #2E3140">
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 14px; color: #A9ABB6">
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px"><span aria-label="racebookHQ" style="display: inline-flex; align-items: center; gap: 3px; color: #F4F4F1; font-family: Poppins, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.5px; line-height: 1"><span>racebook</span><span style="background: #9A9DFF; color: #0B0C10; border-radius: 6px; padding: 4px 6px 3px; font-size: 16px">HQ</span></span><span>© 2026 RacebookHQ · Peveril Buildings, Peveril Square, Douglas, Isle of Man, IM99 1RZ</span></span>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<a href="https://rbhqdocs.racebookhq.com/" style="color: #A9ABB6">Developer docs</a>
+<a href="mailto:patrick.jay@racebookhq.com" style="color: #A9ABB6">Contact</a>
+<a href="#top" style="color: #A9ABB6">[Privacy]</a>
+</div>
+</div>
+</footer>
+</section>
 
-    // Handle visibility change
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        video.pause();
-      } else {
-        video.play().catch(function(error) {
-          console.log("Video play failed:", error);
-        });
-      }
-    });
-
-    // Handle page load
-    window.addEventListener('load', function() {
-      video.play().catch(function(error) {
-        console.log("Video play failed on load:", error);
-      });
-    });
-  }
-});
-
-document.addEventListener("DOMContentLoaded", function () {
-    // Select all nav links inside the collapse
-    const navLinks = document.querySelectorAll('.navbar-collapse .nav-link');
-    const navbarCollapse = document.querySelector('.navbar-collapse');
-
-    navLinks.forEach(function (link) {
-      link.addEventListener('click', function () {
-        if (navbarCollapse.classList.contains('show')) {
-          // Use Bootstrap's collapse jQuery plugin to hide it
-          $('.navbar-collapse').collapse('hide');
-        }
-      });
-    });
-  });
-</script>
+</div>
+<script src="js/racing-feeds.js" defer></script>
 </body>
 </html>
