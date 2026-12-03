@@ -1,0 +1,26 @@
+# How to edit the RacebookHQ website
+
+You don't need to know code. Open a Claude Code session on this repository and describe the change in plain English, for example:
+
+- "Change the headline on the home page to …"
+- "Update the price of each feed to £4,500"
+- "Add a new testimonial from …"
+
+## What happens next
+
+1. Claude makes the change on a separate copy (a "branch"), never on the live site.
+2. Claude opens a pull request, and Netlify builds a **preview link** of the site with your change.
+3. Open the preview on your phone and computer. Ask for tweaks if needed.
+4. When you're happy, say so. A reviewer approves the pull request and the change goes live.
+
+## Where things live
+
+- **Home page (Racing Feeds):** `index.html`. Each part of the page starts with a comment like `<!-- SECTION: Pricing -->`, so it's easy to find.
+- **Feed prices in the "Build your racing stack" calculator:** at the top of `js/racing-feeds.js` (per-feed price, bundle price and currency). The prices written in the page text are in `index.html`, so change both.
+- **Contact form:** the form is in `index.html` (SECTION: Contact form). Submissions go to the existing RacebookHQ contact email service.
+- **Archer AI pages:** `archer.html` and `project-archer/project-archer.html`.
+- **Customer and partner logos:** `images/logos/`.
+
+## If something goes wrong
+
+Ask Claude to "undo that". If a broken change is already live, the site owner can roll back in one click in Netlify (Deploys → pick an earlier deploy → "Publish deploy").
