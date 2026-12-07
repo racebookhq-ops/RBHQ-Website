@@ -236,26 +236,21 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .rf-int-bar span { display: block; height: 100%; border-radius: 999px; }
 .rf-int-note { margin: 0; font-size: 14px; font-weight: 600; color: var(--rf-accent); }
 
-/* ---------- Compare table ---------- */
-.rf-compare { min-width: 640px; }
-.rf-compare-wrap { overflow-x: auto; }
-/* On phones each capability becomes its own small card: no sideways scrolling. */
-@media (max-width: 700px) {
-  .rf-compare-wrap { overflow: visible; }
-  .rf-compare { min-width: 0; }
-  .rf-compare thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .rf-compare tbody, .rf-compare tr, .rf-compare th, .rf-compare td { display: block; width: 100%; }
-  .rf-compare tbody tr { padding: 16px 18px; }
-  .rf-compare tbody tr:first-child { border-top: 0 !important; }
-  .rf-compare tbody th { padding: 0 0 10px !important; font-size: 17px; }
-  .rf-compare tbody td { padding: 10px 12px !important; border-radius: 10px; }
-  .rf-compare tbody td::before {
-    display: block; margin-bottom: 4px; font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
-  }
-  .rf-compare tbody td:nth-of-type(1)::before { content: "Typical racing supplier"; color: var(--rf-muted); }
-  .rf-compare tbody td:nth-of-type(2) { margin-top: 6px; }
-  .rf-compare tbody td:nth-of-type(2)::before { content: "RBHQ"; color: var(--rf-accent); }
+/* ---------- Compare: RBHQ vs the typical supplier ---------- */
+.rf-vs {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;
 }
+.rf-vs-card {
+  background: var(--rf-card); border: 1px solid var(--rf-line); border-radius: 16px;
+  padding: 22px 24px; display: flex; flex-direction: column; gap: 12px;
+}
+.rf-vs-cap { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--rf-accent); }
+.rf-vs-us { margin: 0; display: flex; gap: 10px; align-items: flex-start; font-family: Poppins, sans-serif; font-weight: 600; font-size: 19px; line-height: 1.35; color: var(--rf-text); }
+.rf-vs-us svg { margin-top: 3px; }
+.rf-vs-them { margin: auto 0 0; padding-top: 12px; border-top: 1px solid #2E3140; font-size: 15px; color: var(--rf-muted); }
+.rf-vs-who { display: block; font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #6E7182; margin-bottom: 2px; }
+.rf-vs-us .rf-vs-who { color: var(--rf-muted); }
 
 /* ---------- Bet Builder track record strip ---------- */
 .rf-betbuilder { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding-top: 24px; padding-bottom: 24px; }
