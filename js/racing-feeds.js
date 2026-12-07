@@ -1,4 +1,5 @@
 // Interactive parts of the Racing Feeds home page (index.html):
+// 0. Mobile menu button
 // 1. Feed preview tabs in the hero
 // 2. Simulated live odds ticker
 // 3. "Build your racing stack" price calculator
@@ -14,6 +15,25 @@
   var PIPEDRIVE_API = '/.netlify/functions/pipedrive-lead';            // adds a lead in Pipedrive
 
   function money(n) { return CURRENCY + n.toLocaleString('en-GB'); }
+
+  // ---- 0. Mobile menu button ----
+  var navToggle = document.querySelector('.rf-nav-toggle');
+  var navLinks = document.getElementById('rf-nav-links');
+  if (navToggle && navLinks) {
+    var setMenu = function (open) {
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navLinks.classList.toggle('is-open', open);
+    };
+    navToggle.addEventListener('click', function () {
+      setMenu(navToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    navLinks.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && navLinks.classList.contains('is-open')) { setMenu(false); navToggle.focus(); }
+    });
+  }
 
   // ---- 1. Feed preview tabs ----
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.rf-tab'));
