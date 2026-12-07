@@ -275,5 +275,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .rf-odds th:first-child, .rf-odds td:first-child { padding-left: 16px !important; }
   .rf-odds th:last-child, .rf-odds td:last-child { padding-right: 16px !important; }
   .rf-price-item { padding: 16px 18px; }
+  .rf-stat-value { font-size: 32px; letter-spacing: -1px; }
   .rf-section-title { letter-spacing: -1.5px; }
 }
