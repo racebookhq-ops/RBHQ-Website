@@ -17,6 +17,9 @@ You don't need to know code. Open a Claude Code session on this repository and d
 
 - **Home page (Racing Feeds):** `index.html`. Each part of the page starts with a comment like `<!-- SECTION: Pricing -->`, so it's easy to find.
 - **Feed prices in the "Build your racing stack" calculator:** at the top of `js/racing-feeds.js` (per-feed price, bundle price and currency). The prices written in the page text are in `index.html`, so change both.
+- **Spacing between sections, card padding and the big section titles ("Products", "Pricing" …):** set once in `css/racing-feeds.css` under "Shared layout", so every section stays consistent on phone and desktop.
+- **Top menu:** the links are in `index.html` (SECTION: Top navigation). On phones they fold into a "Menu" button.
+- **Integration options (iFrame, No Host, Full integration):** three cards in `index.html` (SECTION: Integration). Each card has a name, a short description and a "Typical go-live" time.
 - **Contact form:** the form is in `index.html` (SECTION: Contact form). Each enquiry is emailed to the team and also added to **Pipedrive** as a lead in the Leads Inbox (with the person, their company, and a note of what they're interested in). The Pipedrive key is stored in Netlify's environment variables as `PIPEDRIVE_API_TOKEN`, never in the site's files.
 - **Archer AI pages:** `archer.html` and `project-archer/project-archer.html`.
 - **Customer and partner logos:** `images/logos/`.
