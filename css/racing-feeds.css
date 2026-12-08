@@ -271,6 +271,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .rf-section { padding: 28px 20px; }
   #team.rf-section { padding-bottom: 8px; }
   .rf-hero { padding: 16px 20px 16px; }
+  .rf-hero { gap: 28px !important; }
   .rf-results { padding: 16px 20px; }
   .rf-nav { padding: 16px 20px; }
   .rf-pad { padding: 22px; }
