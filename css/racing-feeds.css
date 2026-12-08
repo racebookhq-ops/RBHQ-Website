@@ -180,13 +180,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .rf-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
 }
 
-/* ---------- Product code examples ---------- */
-.rf-code {
-  flex: 1 1 420px; min-width: 0; margin: 0; overflow-x: auto;
-  background: var(--rf-bg); border: 1px solid var(--rf-line); color: #D6D7DE; border-radius: 14px;
-  padding: 24px; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.7;
-  -webkit-overflow-scrolling: touch;
+/* ---------- Products: "What the feed sends you" panel ---------- */
+.rf-sends {
+  flex: 1 1 420px; min-width: 0; background: var(--rf-bg); border: 1px solid var(--rf-line);
+  border-radius: 14px; padding: 26px; display: flex; flex-direction: column; gap: 18px;
 }
+.rf-sends-title { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--rf-accent); }
+.rf-sends-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+.rf-sends-list li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid #2E3140; }
+.rf-sends-list li:first-child { border-top: 0; padding-top: 0; }
+.rf-sends-list li:last-child { padding-bottom: 0; }
+.rf-sends-dot { flex: none; width: 10px; height: 10px; margin-top: 7px; border-radius: 50%; background: var(--rf-accent); }
+.rf-sends-item { margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 17px; color: var(--rf-text); }
+.rf-sends-desc { margin: 2px 0 0; font-size: 15px; color: var(--rf-muted); }
 
 /* ---------- Personalised tips panel ---------- */
 .rf-tips-head { padding: 20px 24px; }
@@ -271,7 +277,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .rf-pad-lg { padding: 22px; }
   .rf-int-card { padding: 22px; }
   .rf-int-card.is-highlight { padding: 21px; }
-  .rf-code { font-size: 12.5px; padding: 18px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .rf-sends { padding: 20px; }
   .rf-odds th:first-child, .rf-odds td:first-child { padding-left: 16px !important; }
   .rf-odds th:last-child, .rf-odds td:last-child { padding-right: 16px !important; }
   .rf-price-item { padding: 16px 18px; }
