@@ -85,9 +85,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* Space above and below each section. Change these numbers to
    tighten or loosen the whole page (phone sizes are near the bottom). */
-.rf-section { padding: 56px 24px; }
+.rf-section { padding: 36px 24px; }
 #team.rf-section { padding-bottom: 16px; }
-.rf-hero { padding: 56px 24px 72px; }
+.rf-hero { padding: 32px 24px 24px; }
 .rf-results { padding: 24px 24px 24px; }
 
 /* Card inner padding */
@@ -268,9 +268,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .rf-step-arrow { display: none !important; }
 }
 @media (max-width: 600px) {
-  .rf-section { padding: 40px 20px; }
+  .rf-section { padding: 28px 20px; }
   #team.rf-section { padding-bottom: 8px; }
-  .rf-hero { padding: 32px 20px 48px; }
+  .rf-hero { padding: 16px 20px 16px; }
   .rf-results { padding: 16px 20px; }
   .rf-nav { padding: 16px 20px; }
   .rf-pad { padding: 22px; }
