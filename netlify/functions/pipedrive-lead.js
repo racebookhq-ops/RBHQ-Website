@@ -51,6 +51,7 @@ function validate(input) {
     email: clean(input.email, 254).toLowerCase(),
     company: clean(input.company, 100),
     interest: clean(input.interest, 60),
+    source: clean(input.source, 60),
   };
   const errors = [];
   if (data.first_name.length < 2) errors.push('Invalid first name');
@@ -133,7 +134,7 @@ exports.handler = async (event) => {
     });
     await pd(token, 'POST', '/notes', {
       lead_id: lead.id,
-      content: `Website contact form (racebookhq)<br>Interested in: ${data.interest}<br>Company: ${data.company || 'Not given'}`,
+      content: `Website contact form (racebookhq)<br>Interested in: ${data.interest}<br>Company: ${data.company || 'Not given'}<br>Page: ${data.source || 'Home page'}`,
     });
     return respond(200, { ok: true });
   } catch (err) {
