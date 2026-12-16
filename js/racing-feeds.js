@@ -142,7 +142,8 @@
 
     var company = field('company').value.trim();
     var interest = field('interest').value;
-    var message = 'Website enquiry: Get the feeds.\n' +
+    var source = form.getAttribute('data-source') || 'Get the feeds';
+    var message = 'Website enquiry: ' + source + '.\n' +
       'Company: ' + (company || 'Not given') + '\n' +
       'Interested in: ' + interest;
 
@@ -184,7 +185,8 @@
         last_name: person.last_name,
         email: person.email,
         company: company,
-        interest: interest
+        interest: interest,
+        source: source
       })
     ]).then(function (results) {
       if (results[0] || results[1]) {
