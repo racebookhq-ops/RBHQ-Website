@@ -16,6 +16,7 @@ You don't need to know code. Open a Claude Code session on this repository and d
 ## Where things live
 
 - **Home page (Racing Feeds):** `index.html`. Each part of the page starts with a comment like `<!-- SECTION: Pricing -->`, so it's easy to find.
+- **Feeds and MTS landing pages:** `apis.html` and `mts.html`. Same form and notes as the ICE page.
 - **ICE Barcelona page:** `ice.html`. It uses the same contact form; the lead note in Pipedrive says which page it came from. Prices are written on this page too.
 - **Feed prices in the "Build your racing stack" calculator:** at the top of `js/racing-feeds.js` (per-feed price, bundle price and currency). The prices written in the page text are in `index.html`, so change both.
 - **Spacing between sections, card padding and the big section titles ("Products", "Pricing" …):** set once in `css/racing-feeds.css` under "Shared layout", so every section stays consistent on phone and desktop.
