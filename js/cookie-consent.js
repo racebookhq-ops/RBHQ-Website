@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Cookie banner and Google Tag Manager
+   Cookie banner, Google Tag Manager and LinkedIn Insight Tag
    --------------------------------------------------------------------------
-   Used on every page. Google Tag Manager (and the analytics cookies it sets)
-   only loads AFTER a visitor clicks "Accept" on the cookie banner, as our
+   Used on every page. Google Tag Manager and the LinkedIn Insight Tag (and the
+   cookies they set) only load AFTER a visitor clicks "Accept" on the cookie banner, as our
    privacy policy promises. Their choice is remembered in their browser.
 
    EASY EDITS:
@@ -10,15 +10,17 @@
    - Google Tag Manager container ID: see GTM_ID below.
    - Any link or button with  data-cookie-settings  on it (e.g. on the
      privacy page) re-opens the banner so a visitor can change their mind.
+   - LinkedIn Insight Tag partner ID: see LINKEDIN_PARTNER_ID below.
    ========================================================================== */
 
 (function () {
   'use strict';
 
   var GTM_ID = 'GTM-WM99CWH8';
+  var LINKEDIN_PARTNER_ID = '10591012';
 
   var BANNER_TEXT = {
-    message: 'We use cookies from Google to understand how visitors use our website so we can improve it. They are only set if you accept.',
+    message: 'We use cookies from Google and LinkedIn to understand how visitors use our website and to measure our LinkedIn ads. They are only set if you accept.',
     privacyLink: 'Privacy policy',
     accept: 'Accept',
     decline: 'Decline'
@@ -26,6 +28,7 @@
 
   var STORAGE_KEY = 'rbhq-cookie-consent';
   var gtmLoaded = false;
+  var linkedinLoaded = false;
 
   // Work out the path to privacy.html from this script's own location,
   // so the link works from pages in sub-folders too.
@@ -53,6 +56,24 @@
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM_ID);
+    document.head.appendChild(s);
+  }
+
+  // LinkedIn's standard Insight Tag loader, without its <noscript> picture,
+  // because that picture would load without consent.
+  function loadLinkedIn() {
+    if (linkedinLoaded) return;
+    linkedinLoaded = true;
+    window._linkedin_partner_id = LINKEDIN_PARTNER_ID;
+    window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+    window._linkedin_data_partner_ids.push(LINKEDIN_PARTNER_ID);
+    if (!window.lintrk) {
+      window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); };
+      window.lintrk.q = [];
+    }
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
     document.head.appendChild(s);
   }
 
@@ -134,14 +155,15 @@
       saveChoice('accepted');
       hideBanner();
       loadGtm();
+      loadLinkedIn();
     });
 
     decline.addEventListener('click', function () {
-      var wasLoaded = gtmLoaded;
+      var wasLoaded = gtmLoaded || linkedinLoaded;
       saveChoice('declined');
       removeGoogleCookies();
       hideBanner();
-      // If Google tags were already running on this page, reload so they stop.
+      // If Google or LinkedIn tags were already running on this page, reload so they stop.
       if (wasLoaded) window.location.reload();
     });
   }
@@ -150,6 +172,7 @@
     var choice = getChoice();
     if (choice === 'accepted') {
       loadGtm();
+      loadLinkedIn();
     } else if (choice !== 'declined') {
       showBanner();
     }
