@@ -26,7 +26,7 @@ You don't need to know code. Open a Claude Code session on this repository and d
 - **Contact form:** the form is in `index.html` (SECTION: Contact form). Each enquiry is emailed to the team and also added to **Pipedrive** as a lead in the Leads Inbox (with the person, their company, and a note of what they're interested in). The Pipedrive key is stored in Netlify's environment variables as `PIPEDRIVE_API_TOKEN`, never in the site's files.
 - **Archer AI pages:** `archer.html` and `project-archer/project-archer.html`.
 - **Customer and partner logos:** `images/logos/`.
-- **Cookie banner and Google Tag Manager:** one shared file, `js/cookie-consent.js`, used on every page. The banner wording and the Tag Manager ID (`GTM-WM99CWH8`) are at the top of that file. Google tags only load after a visitor clicks "Accept". Tags themselves (Google Analytics, conversions and so on) are managed in your Google Tag Manager account, not in the website files. If you change what Google tools you use, ask for the "Cookies" section of `privacy.html` to be updated too.
+- **Cookie banner, Google Tag Manager and LinkedIn Insight Tag:** one shared file, `js/cookie-consent.js`, used on every page. The banner wording, the Tag Manager ID (`GTM-WM99CWH8`) and the LinkedIn partner ID (`10591012`) are at the top of that file. Google and LinkedIn tags only load after a visitor clicks "Accept". Tags themselves (Google Analytics, conversions and so on) are managed in your Google Tag Manager account, not in the website files. If you change what Google tools you use, ask for the "Cookies" section of `privacy.html` to be updated too.
 
 ## If something goes wrong
 
