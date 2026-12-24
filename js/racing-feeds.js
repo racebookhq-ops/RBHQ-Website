@@ -16,16 +16,24 @@
 
   function money(n) { return CURRENCY + n.toLocaleString('en-GB'); }
 
-  // ---- Analytics events (sent through Google Tag Manager, which only loads after a visitor accepts cookies) ----
+  // ---- Analytics events (sent straight to the Google tag, only after a visitor accepts cookies) ----
   // get_started_click: someone clicked the pricing "Get started" button (interest only, not an enquiry)
   // generate_lead: the contact form was accepted by the site (an enquiry received, not yet qualified)
+  // Events go to the Google tag (GA4 measurement ID below) that Google Tag Manager loads after the
+  // visitor accepts cookies. If they have not accepted, nothing is sent or queued.
   // No names, emails or free text are ever sent. Tracking can never block the form.
+  var GA4_ID = 'G-ELDBL5LJNB';
+  function analyticsAccepted() {
+    try { return window.localStorage.getItem('rbhq-cookie-consent') === 'accepted'; } catch (err) { return false; }
+  }
   function track(eventName, params) {
     try {
+      if (!analyticsAccepted()) return;
       window.dataLayer = window.dataLayer || [];
-      var data = { event: eventName };
+      var data = { send_to: GA4_ID };
       for (var k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) data[k] = params[k]; }
-      window.dataLayer.push(data);
+      // Same format as Google's gtag('event', name, params) helper.
+      (function () { window.dataLayer.push(arguments); })('event', eventName, data);
     } catch (err) { /* ignore: tracking must never break the page */ }
   }
   document.addEventListener('click', function (e) {
