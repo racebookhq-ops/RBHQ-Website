@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Public pages only. Add a <url> block here when a new public page goes live. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://racebookhq.com/</loc>
+  </url>
+  <url>
+    <loc>https://racebookhq.com/apis</loc>
+  </url>
+  <url>
+    <loc>https://racebookhq.com/mts</loc>
+  </url>
+  <url>
+    <loc>https://racebookhq.com/privacy</loc>
+  </url>
+</urlset>
