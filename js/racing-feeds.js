@@ -16,6 +16,23 @@
 
   function money(n) { return CURRENCY + n.toLocaleString('en-GB'); }
 
+  // ---- Analytics events (sent through Google Tag Manager, which only loads after a visitor accepts cookies) ----
+  // get_started_click: someone clicked the pricing "Get started" button (interest only, not an enquiry)
+  // generate_lead: the contact form was accepted by the site (an enquiry received, not yet qualified)
+  // No names, emails or free text are ever sent. Tracking can never block the form.
+  function track(eventName, params) {
+    try {
+      window.dataLayer = window.dataLayer || [];
+      var data = { event: eventName };
+      for (var k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) data[k] = params[k]; }
+      window.dataLayer.push(data);
+    } catch (err) { /* ignore: tracking must never break the page */ }
+  }
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('[data-track="get-started-pricing"]');
+    if (link) track('get_started_click', { link_location: 'pricing_calculator' });
+  });
+
   // ---- 0. Mobile menu button ----
   var navToggle = document.querySelector('.rf-nav-toggle');
   var navLinks = document.getElementById('rf-nav-links');
@@ -190,6 +207,7 @@
       })
     ]).then(function (results) {
       if (results[0] || results[1]) {
+        track('generate_lead', { lead_source: source, feeds_interest: interest });
         form.reset();
         setStatus('Thanks, we’ve got your details and will be in touch shortly.', 'success');
       } else {
